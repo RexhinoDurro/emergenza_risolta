@@ -1,0 +1,39 @@
+import { Atkinson_Hyperlegible_Next, Barlow_Semi_Condensed } from 'next/font/google';
+import '@phosphor-icons/web/bold';
+import './site.css';
+import SiteBehaviour from '@/components/SiteBehaviour';
+import { ORIGIN } from '@/lib/site';
+
+/* Both families are downloaded at build time and served from this site: no request goes to Google. */
+const display = Barlow_Semi_Condensed({ subsets: ['latin'], weight: ['700', '800'], style: ['normal', 'italic'], variable: '--font-display', display: 'swap' });
+const text = Atkinson_Hyperlegible_Next({ subsets: ['latin'], weight: ['400', '700'], variable: '--font-text', display: 'swap', adjustFontFallback: false });
+
+export const metadata = {
+  metadataBase: new URL(ORIGIN),
+  manifest: '/site.webmanifest',
+  icons: {
+    icon: [
+      { url: '/assets/brand/favicon-32.png', type: 'image/png', sizes: '32x32' },
+      { url: '/assets/brand/favicon-48.png', type: 'image/png', sizes: '48x48' },
+      { url: '/assets/brand/icon-192.png', type: 'image/png', sizes: '192x192' }
+    ],
+    apple: '/assets/brand/apple-touch-icon.png'
+  }
+};
+
+export const viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover', themeColor: '#0E0E0E' };
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="it" className={`${display.variable} ${text.variable}`} suppressHydrationWarning>
+      <head>
+        {/* The stylesheet shows a few things only when scripts run (.js …): say so before the first paint. */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+      </head>
+      <body>
+        {children}
+        <SiteBehaviour />
+      </body>
+    </html>
+  );
+}

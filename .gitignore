@@ -1,7 +1,14 @@
 node_modules/
 .next/
 out/
+next-env.d.ts
 .env*
+.vercel/
+
+# written by "npm run generate" before every dev and build
+content/pages.json
+scripts/out/
+
 .DS_Store
 Thumbs.db
 *.log
