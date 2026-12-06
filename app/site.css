@@ -683,47 +683,57 @@ img.doc { width: 100%; max-width: 20rem; height: auto; border: 1px solid var(--l
 }
 
 /* ---------- a trade page's first screen: words on the left, the film on the right, faded into the black ----------
-   Client decision, December 2026 (the type rules ban hero video, autoplay and gradients by default). The film has
-   no frame and no button: it runs to the edge of the screen, loops silently, and a mask fades it out towards the
-   words. A phone cannot hold two columns, so there the film is a band across the top that fades downwards into the
-   headline. The film itself has no words: content/media.js, heroFilm. */
-.page-hero.with-film { position: relative; overflow: hidden; padding-top: 0; }
-.page-hero.with-film .hero-grid { display: flex; flex-direction: column; }
-.hero-blend { order: -1; margin-inline: calc(-1 * var(--gutter)); }
-.hero-blend .film-frame { width: 100%; aspect-ratio: 4 / 3; max-height: 22rem; }
-.hero-blend video {
-  display: block; width: 100%; height: 100%; object-fit: cover; object-position: 78% 40%;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 50%, transparent 100%);
-  mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 50%, transparent 100%);
+   Client decision, December 2026 (the type rules ban hero video, autoplay and gradients by default). On a wide
+   screen the film has no frame and no button: it runs to the edge of the screen, loops silently, and a mask fades
+   it out towards the words. That film has no words of its own: content/media.js, heroFilm.
+   A phone cannot hold two columns. Client decision, the same month: there the order is headline, film, buttons,
+   and the film is the trade's film with its words, whole, from edge to edge (the same <video> gets it
+   through a <source media>). The words of the first screen are one block in the markup, so on a phone that block
+   is opened up (display: contents) and the film is ordered in between its lead and its buttons.
+   The still shown before the film starts is the frame's background, one for each film. */
+.page-hero.with-film { position: relative; overflow: hidden; }
+.hero-blend video { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 899.98px) {
+  .page-hero.with-film .hero-grid, .first.with-film .first-grid { display: flex; flex-direction: column; gap: 0; }
+  .page-hero.with-film .hero-grid > div:first-child, .first.with-film .promise { display: contents; }
+  .hero-blend { order: 1; margin: var(--s5) calc(-1 * var(--gutter)) 0; }
+  /* it has no visible border: it runs to both edges of the screen, and its top and foot fade into the black
+     (the film's own words stand between 14% and 86% of its height, clear of the fade) */
+  .hero-blend .film-frame {
+    width: 100%; aspect-ratio: 16 / 9; background: var(--poster-phone) 50% 50% / cover no-repeat;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 86%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 86%, transparent 100%);
+  }
+  .page-hero.with-film .actions, .page-hero.with-film .fee-now,
+  .first.with-film .promise > .actions, .first.with-film .promise > .fee-now { order: 2; }
+  .first.with-film .problems { order: 3; margin-top: var(--s7); }
 }
-.page-hero.with-film .hero-grid > div:first-child { position: relative; z-index: 1; margin-top: calc(-1 * var(--s8)); }
 @media (min-width: 900px) {
   .page-hero.with-film { padding-top: var(--s6); }
   .page-hero.with-film .hero-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: stretch; min-height: 30rem; }
-  .page-hero.with-film .hero-grid > div:first-child { margin-top: 0; align-self: center; }
-  .hero-blend { order: 0; margin: 0; }
-  .hero-blend .film-frame { position: absolute; inset: 0 0 0 auto; width: min(60%, 56rem); max-height: none; aspect-ratio: auto; }
-  .hero-blend video {
-    object-position: 70% 50%;
+  .page-hero.with-film .hero-grid > div:first-child { position: relative; z-index: 1; align-self: center; }
+  .hero-blend .film-frame {
+    position: absolute; inset: 0 0 0 auto; width: min(60%, 56rem);
+    background: var(--poster) 70% 50% / cover no-repeat;
     -webkit-mask-image: linear-gradient(to right, transparent 0, #000 46%);
     mask-image: linear-gradient(to right, transparent 0, #000 46%);
   }
+  .hero-blend video { object-position: 70% 50%; }
 }
 
 /* The home page's first screen, the same way: the promise on the left, the film of the nine trades on the right.
-   "Cosa si è rotto?" moves under them and takes the whole width, three across. */
-.first.with-film { position: relative; overflow: hidden; padding-top: 0; }
-.first.with-film .promise { position: relative; z-index: 1; margin-top: calc(-1 * (var(--s8) + var(--s7))); }
+   "Cosa si è rotto?" moves under them and takes the whole width, three across. On a phone: headline, the film
+   with its words, buttons, then the list (the rules are in the block above). */
+.first.with-film { position: relative; overflow: hidden; }
 @media (min-width: 900px) {
+  .first.with-film { padding-top: 0; }
   .first.with-film .first-grid { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: stretch; row-gap: var(--s7); }
-  .first.with-film .promise { grid-column: 1; grid-row: 1; margin-top: 0; padding-block: var(--s7) var(--s6); }
+  .first.with-film .promise { position: relative; z-index: 1; grid-column: 1; grid-row: 1; padding-block: var(--s7) var(--s6); }
   .first.with-film .hero-blend { grid-column: 2; grid-row: 1; position: relative; }
   .first.with-film .hero-blend .film-frame {
     top: 0; bottom: 0; left: -10rem; width: auto;
     right: calc(-1 * (var(--gutter) + max(0px, (100vw - var(--max)) / 2)));
-  }
-  /* it ends above the list, not at the foot of the black: it fades out downwards too */
-  .first.with-film .hero-blend video {
+    /* it ends above the list, not at the foot of the black: it fades out downwards too */
     -webkit-mask-image: linear-gradient(to right, transparent 0, #000 46%), linear-gradient(to bottom, #000 72%, transparent 100%);
     mask-image: linear-gradient(to right, transparent 0, #000 46%), linear-gradient(to bottom, #000 72%, transparent 100%);
     -webkit-mask-composite: source-in; mask-composite: intersect;

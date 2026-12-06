@@ -46,7 +46,7 @@ pages.push({
   wa: WA_HOME, noindex: false, ld: LD,
   /* {HERO_FILM}: the brand film in the first screen of content/home.html */
   html: relink(fs.readFileSync(path.join(__dirname, 'home.html'), 'utf8').replace(
-    '{HERO_FILM}', M.heroFilm('home')
+    '{HERO_FILM}', M.heroFilm('home', 'emergenza-risolta-16x9-it', 'video-poster')
   ))
 });
 function page({ dir, file = 'index.html', title, desc, wa, main }) {
@@ -178,7 +178,7 @@ for (const t of TRADES) {
   ${crumbs([['Home', ''], ['Servizi', 'servizi/'], [t.name]])}
 
   <!-- 1. Hero -->
-  ${hero({ h1: t.h1, lead: t.lead, actions: `${callBtn(true)}\n        ${waBtn(t.waLabel || 'Manda una foto su WhatsApp')}`, fee: feeNow('Vale per Milano e tutta la provincia.'), media: M.heroFilm(t.slug, `Filmato: ${t.name}`) })}
+  ${hero({ h1: t.h1, lead: t.lead, actions: `${callBtn(true)}\n        ${waBtn(t.waLabel || 'Manda una foto su WhatsApp')}`, fee: feeNow('Vale per Milano e tutta la provincia.'), media: M.heroFilm(t.slug) })}
 
   <!-- 2. Safety steps (S4 + S1) -->
   ${section('now', t.nowTitle, `<ol class="now-steps">
