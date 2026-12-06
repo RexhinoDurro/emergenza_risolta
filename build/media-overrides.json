@@ -1,0 +1,304 @@
+{
+  "dims": {
+    "video-poster": [
+      1280,
+      720
+    ],
+    "idraulico-poster-it": [
+      1280,
+      720
+    ],
+    "elettricista-poster-it": [
+      1280,
+      720
+    ],
+    "fabbro-serramenti-poster-it": [
+      1280,
+      720
+    ],
+    "spurghi-poster-it": [
+      1280,
+      720
+    ],
+    "cambio-gomma-poster-it": [
+      1280,
+      720
+    ],
+    "disinfestazione-poster-it": [
+      1280,
+      720
+    ],
+    "climatizzazione-poster-it": [
+      1280,
+      720
+    ],
+    "carpenteria-metallica-poster-it": [
+      1280,
+      720
+    ],
+    "sgombero-poster-it": [
+      1280,
+      720
+    ],
+    "home-night-v4-ai": [
+      1376,
+      588
+    ],
+    "home-night-portrait-v4-ai": [
+      768,
+      960
+    ],
+    "home-area-v2-ai": [
+      1150,
+      766
+    ],
+    "servizi-hero-ai": [
+      1150,
+      766
+    ],
+    "svc-spurghi-lavoro-2-ai": [
+      1150,
+      766
+    ],
+    "svc-disinfestazione-lavoro-2-ai": [
+      1150,
+      766
+    ],
+    "svc-climatizzazione-v4-ai": [
+      1150,
+      766
+    ],
+    "svc-climatizzazione-lavoro-1-v4-ai": [
+      1150,
+      766
+    ],
+    "svc-climatizzazione-lavoro-2-ai": [
+      1150,
+      766
+    ],
+    "svc-carpenteria-metallica-lavoro-1-v4-ai": [
+      1150,
+      766
+    ],
+    "svc-carpenteria-metallica-lavoro-2-ai": [
+      1150,
+      766
+    ],
+    "svc-sgombero-v4-ai": [
+      1150,
+      766
+    ],
+    "svc-sgombero-lavoro-2-ai": [
+      1150,
+      766
+    ],
+    "svc-elettricista-lavoro-1-v5-ai": [
+      1150,
+      766
+    ],
+    "svc-elettricista-lavoro-2-ai": [
+      1150,
+      766
+    ],
+    "contatti-hero-v4-ai": [
+      1150,
+      766
+    ],
+    "careers-hero-v4-ai": [
+      1364,
+      766
+    ],
+    "careers-hero-portrait-v4-ai": [
+      768,
+      960
+    ],
+    "video-hero-v4-ai": [
+      1364,
+      766
+    ],
+    "prezzi-hero-ai": [
+      1150,
+      766
+    ],
+    "news-hero-ai": [
+      1150,
+      766
+    ],
+    "recensioni-hero-ai": [
+      1150,
+      766
+    ],
+    "chiami-ai": [
+      768,
+      1024
+    ],
+    "contatti-dopo-ai": [
+      896,
+      1194
+    ]
+  },
+  "alt": {
+    "home-night-v4-ai": "Di notte, sul pianerottolo, un tecnico in ginocchio lavora alla serratura di una porta alla luce della torcia frontale",
+    "home-night-portrait-v4-ai": "Un tecnico con la torcia frontale, in ginocchio davanti a una porta, lavora alla serratura di notte",
+    "home-area-v2-ai": "Il cortile di una casa di ringhiera a Milano all’alba, con una sola finestra accesa",
+    "servizi-hero-ai": "Gli attrezzi dei nove mestieri in ordine su un telo grigio: chiave per tubi, tester, cilindro, sonda, chiave a croce, spruzzatore, manometro, maschera da saldatore, cinghia",
+    "svc-spurghi-lavoro-2-ai": "Un chiusino aperto in un cortile milanese: nel pozzetto l’acqua scorre di nuovo libera",
+    "svc-disinfestazione-lavoro-2-ai": "Una fila di piccole postazioni di controllo nere lungo il muro di una cantina pulita; sullo sfondo un tecnico posa l’ultima",
+    "svc-climatizzazione-v4-ai": "Un tecnico sfila il filtro da un condizionatore a parete; accanto a lui, lo sgabello e la borsa degli attrezzi",
+    "svc-climatizzazione-lavoro-1-v4-ai": "Un tecnico, accovacciato su un balcone, legge il manometro collegato all’unità esterna di un condizionatore",
+    "svc-climatizzazione-lavoro-2-ai": "Una mano guantata stringe il raccordo del tubo blu sulle valvole dell’unità esterna di un condizionatore",
+    "svc-carpenteria-metallica-lavoro-1-v4-ai": "Un tecnico con occhiali e cuffie di protezione leviga con la smerigliatrice una saldatura su un telaio di ferro",
+    "svc-carpenteria-metallica-lavoro-2-ai": "Un cancello in ferro nero, appena montato nell’arco d’ingresso di un cortile milanese; una mano guantata lo accosta",
+    "svc-sgombero-v4-ai": "Due tecnici portano giù per le scale un armadio avvolto nelle coperte da trasloco",
+    "svc-sgombero-lavoro-2-ai": "Una stanza vuota e pulita dopo lo sgombero, con il parquet a spina di pesce e una scopa appoggiata alla porta",
+    "svc-elettricista-lavoro-1-v5-ai": "Un’elettricista con i guanti isolanti misura con il tester i fili dietro un interruttore smontato, alla luce della torcia",
+    "svc-elettricista-lavoro-2-ai": "Un’elettricista accovacciata in un corridoio riavvolge i puntali del tester; su un panno, il tester e un cacciavite",
+    "contatti-hero-v4-ai": "Di notte, a una scrivania illuminata da una lampada, una mano alza la cornetta del telefono e l’altra tiene la penna sul quaderno",
+    "careers-hero-v4-ai": "Tre tecnici di spalle, con il logo Emergenza Risolta sulla schiena, camminano in una via di Milano con le borse degli attrezzi",
+    "careers-hero-portrait-v4-ai": "Tre tecnici in nero, di spalle sotto un arco, entrano in un cortile di ringhiera con le borse degli attrezzi",
+    "video-hero-v4-ai": "Una tecnica con le cuffie, seduta a una scrivania, indica sullo smartphone quello che vede in videochiamata e prende appunti",
+    "prezzi-hero-ai": "Una tecnica accovacciata nell’ingresso di casa scrive su un foglio appoggiato al ginocchio; la borsa degli attrezzi accanto è ancora chiusa",
+    "news-hero-ai": "Due sifoni su un telo grigio: a sinistra quello vecchio, incrostato di calcare; a destra quello nuovo",
+    "recensioni-hero-ai": "Di notte, la porta di casa è di nuovo chiusa e il tecnico, di spalle, scende le scale con la borsa degli attrezzi",
+    "chiami-ai": "Una tecnica accovacciata davanti al mobile del lavello illumina i tubi con una torcia; la borsa degli attrezzi è ancora chiusa",
+    "contatti-dopo-ai": "Di notte un tecnico carica la borsa degli attrezzi nel furgone nero, dalla portiera laterale aperta"
+  },
+  "caption": {
+    "home-night-v4-ai": "Ore 2:40, un pianerottolo a Milano: la chiave non girava più.",
+    "home-night-portrait-v4-ai": "Ore 2:40: prima il prezzo, poi il lavoro.",
+    "home-area-v2-ai": "Ore 5:50: un cortile di ringhiera, una finestra già accesa.",
+    "servizi-hero-ai": "Ore 7:30: gli attrezzi di nove mestieri, controllati prima di partire.",
+    "svc-spurghi-lavoro-2-ai": "Ore 8:20: il pozzetto è libero e l’acqua scorre.",
+    "svc-disinfestazione-lavoro-2-ai": "Ore 11:00: le postazioni di controllo lungo il muro della cantina.",
+    "svc-climatizzazione-v4-ai": "Ore 13:15: il filtro era pieno di polvere.",
+    "svc-climatizzazione-lavoro-1-v4-ai": "Ore 13:40: la pressione si controlla sull’unità esterna.",
+    "svc-climatizzazione-lavoro-2-ai": "I tubi del manometro sulle valvole di servizio.",
+    "svc-carpenteria-metallica-lavoro-1-v4-ai": "La saldatura viene levigata prima della vernice.",
+    "svc-carpenteria-metallica-lavoro-2-ai": "Ore 17:20: il cancello chiude di nuovo.",
+    "svc-sgombero-v4-ai": "Ore 17:00: l’armadio scende quattro piani, un gradino alla volta.",
+    "svc-sgombero-lavoro-2-ai": "Ore 18:30: la stanza è vuota e spazzata.",
+    "svc-elettricista-lavoro-1-v5-ai": "Ore 19:40: il guasto si cerca con il tester, non a occhio.",
+    "svc-elettricista-lavoro-2-ai": "Lavoro finito: il tester torna nella borsa.",
+    "contatti-hero-v4-ai": "Ore 23:30: al telefono risponde una persona.",
+    "careers-hero-v4-ai": "Ore 7:45: inizia il turno di giorno.",
+    "careers-hero-portrait-v4-ai": "Ore 7:45: tre mestieri, lo stesso portone.",
+    "video-hero-v4-ai": "Ore 10:15: prima guarda il guasto con te, in videochiamata.",
+    "prezzi-hero-ai": "Ore 9:10: il prezzo arriva prima del lavoro. La borsa è ancora chiusa.",
+    "news-hero-ai": "Prima e dopo: il sifone tolto e quello nuovo.",
+    "recensioni-hero-ai": "Ore 3:05: la porta chiude. Com’è andata lo racconti tu.",
+    "chiami-ai": "Ore 9:05: prima guarda, poi ti dice il prezzo.",
+    "contatti-dopo-ai": "Ore 23:40: parte il tecnico giusto per il tuo problema."
+  },
+  "films": {
+    "emergenza-risolta-16x9-it": {
+      "w": 1280,
+      "h": 720,
+      "sound": false,
+      "captions": false,
+      "label": "Emergenza Risolta in 34 secondi",
+      "desc": "Animazione senza audio, 34 secondi. Su fondo nero, un orologio segna le 2:40 e una chiave prova a girare nella serratura, senza riuscirci. La scritta dice «La chiave non gira.» Il fondo diventa bianco: compare il numero 02 8088 9678 e un pulsante rosso con una cornetta; la chiamata viene presa e la scritta dice «Risponde una persona.» Poi, su fondo nero, la scritta «Uscita a prezzo fisso.» e tre righe con il prezzo dell’uscita, IVA inclusa: giorno 61 euro, sera 97,60 euro, notte 122 euro; la riga della notte è segnata «Adesso». Su fondo bianco, due riquadri: nel primo il simbolo dell’euro con un segno di spunta e la scritta «Prima il prezzo.», nel secondo una chiave inglese che si muove e la scritta «Poi il lavoro.» Su fondo nero, nove riquadri con i simboli dei nove mestieri e la scritta «Nove mestieri.»; i riquadri si uniscono in un solo riquadro rosso con una cornetta e la scritta diventa «Un numero.» Su fondo bianco, un segnaposto rosso su Milano con due cerchi intorno e la scritta «Milano e provincia.», poi un quadrante con il sole e la luna e la scritta «Giorno e notte.» Alla fine, su fondo nero, il logo Emergenza Risolta e il numero 02 8088 9678."
+    },
+    "idraulico-it": {
+      "w": 1280,
+      "h": 720,
+      "sound": false,
+      "captions": false,
+      "label": "Filmato: Idraulico",
+      "desc": "Animazione senza audio, 17 secondi. Su fondo nero, un tubo con un raccordo da cui cadono gocce: sul pavimento si allarga una pozza. La scritta dice «Il raccordo perde.» Il fondo diventa bianco: la leva della valvola gira e le gocce si fermano. Scritte: «Chiudi la valvola.», «Chiama.», «Il prezzo lo senti prima.», con un cartellino rosso con il simbolo dell’euro. Poi un quadrante di 24 ore, prima su fondo bianco con il sole in alto e poi su fondo nero con la luna in alto, con una goccia al centro e le scritte «Idraulico urgente a Milano.» e «Giorno e notte.»"
+    },
+    "elettricista-it": {
+      "w": 1280,
+      "h": 720,
+      "sound": false,
+      "captions": false,
+      "label": "Filmato: Elettricista",
+      "desc": "Animazione senza audio, 17 secondi. Una lampada accesa e un quadro elettrico su fondo bianco. Un interruttore scatta: il fondo diventa nero, la lampada si spegne e l’interruttore scattato resta color ambra. La scritta dice «Salta la corrente.» Poi, su fondo bianco, una presa con un cavo rovinato e un triangolo di avvertimento. Scritte: «Non toccare prese e fili.», «Chiama.», «Il prezzo lo senti prima.» Poi un quadrante di 24 ore, prima su fondo bianco con il sole in alto e poi su fondo nero con la luna in alto, con un fulmine al centro e le scritte «Elettricista urgente a Milano.» e «Giorno e notte.»"
+    },
+    "fabbro-serramenti-it": {
+      "w": 1280,
+      "h": 720,
+      "sound": false,
+      "captions": false,
+      "label": "Filmato: Fabbro e serramenti",
+      "desc": "Animazione senza audio, 17 secondi. Su fondo nero, una chiave infilata nella serratura di una porta: prova a girare tre volte e non gira. La scritta dice «2:40. Chiuso fuori.» Il fondo diventa bianco e sopra la chiave compare un triangolo di avvertimento. Scritte: «Non forzarla.», «Chiama.», «Il prezzo lo senti prima.», con un cartellino rosso con il simbolo dell’euro. Poi un quadrante di 24 ore, prima su fondo bianco con il sole in alto e poi su fondo nero con la luna in alto, con una chiave al centro e le scritte «Fabbro urgente a Milano.» e «Giorno e notte.»"
+    },
+    "spurghi-it": {
+      "w": 1280,
+      "h": 720,
+      "sound": false,
+      "captions": false,
+      "label": "Filmato: Spurghi",
+      "desc": "Animazione senza audio, 17 secondi. Su fondo nero, un lavandino visto in sezione: il rubinetto è aperto, l’acqua sale e nel sifone c’è un’ostruzione color ambra. La scritta dice «L’acqua non scende.» Il fondo diventa bianco: il rubinetto si chiude e il getto si ferma. Scritte: «Non versare altra acqua.», «Chiama.», «Il prezzo lo senti prima.» Poi un quadrante di 24 ore, prima su fondo bianco con il sole in alto e poi su fondo nero con la luna in alto, e le scritte «Spurghi a Milano.» e «Giorno e notte.»"
+    },
+    "cambio-gomma-it": {
+      "w": 1280,
+      "h": 720,
+      "sound": false,
+      "captions": false,
+      "label": "Filmato: Cambio gomma",
+      "desc": "Animazione senza audio, 17 secondi. Su fondo nero, la ruota di un’auto si sgonfia e si appoggia a terra. Scritte: «Gomma a terra.», poi «Quattro frecce. Giubbotto.», mentre due frecce color ambra lampeggiano. Il fondo diventa bianco: compare un segnaposto rosso e la scritta «Ti raggiungiamo dove sei.»; l’auto è sul cric, si monta il ruotino e i cinque bulloni si stringono uno dopo l’altro. La scritta dice «Montiamo il tuo ruotino.» Poi un quadrante di 24 ore, prima su fondo bianco con il sole in alto e poi su fondo nero con la luna in alto, con una ruota al centro e le scritte «Cambio gomma a Milano.» e «Giorno e notte.»"
+    },
+    "disinfestazione-it": {
+      "w": 1280,
+      "h": 720,
+      "sound": false,
+      "captions": false,
+      "label": "Filmato: Disinfestazione",
+      "desc": "Animazione senza audio, 17 secondi. Su fondo nero, una fila di formiche scende dalla finestra e cammina sul piano della cucina fino a un barattolo. La scritta dice «Dalla finestra alla cucina.» Il fondo diventa bianco: una lente rossa si ferma sulla fila e la ingrandisce. Scritte: «Dicci cosa hai visto.», poi «Ti spieghiamo come interveniamo.» Poi un quadrante di 24 ore, prima su fondo bianco con il sole in alto e poi su fondo nero con la luna in alto, con un insetto al centro e le scritte «Disinfestazione a Milano.» e «Vespe, topi, insetti.»"
+    },
+    "climatizzazione-it": {
+      "w": 1280,
+      "h": 720,
+      "sound": false,
+      "captions": false,
+      "label": "Filmato: Climatizzazione",
+      "desc": "Animazione senza audio, 17 secondi. Su fondo nero, un condizionatore soffia aria calda, disegnata color ambra, e la colonnina di un termometro sale. La scritta dice «Non raffredda.» Il fondo diventa bianco: la spia si spegne e l’aria si ferma. Scritte: «Spegnilo.», «Raccontaci cosa fa.», con un fumetto di chi sta scrivendo, poi «Per un guasto, chiama.» Poi un quadrante di 24 ore, prima su fondo bianco con il sole in alto e poi su fondo nero con la luna in alto, con un fiocco di neve al centro e le scritte «Condizionatori a Milano.» e «Riparazione, ricarica, installazione.»"
+    },
+    "carpenteria-metallica-it": {
+      "w": 1280,
+      "h": 720,
+      "sound": false,
+      "captions": false,
+      "label": "Filmato: Carpenteria metallica",
+      "desc": "Animazione senza audio, 17 secondi. Su fondo nero, un cancello di ferro: la cerniera in alto si rompe e il cancello resta appeso, inclinato. La scritta dice «La cerniera è rotta.» Il fondo diventa bianco. Scritte: «Non forzarlo.», poi «Mandaci una foto.», mentre un mirino rosso inquadra la cerniera rotta e ne esce una fotografia con un segno di spunta, poi «Ti diciamo come procedere.» Poi un quadrante di 24 ore, prima su fondo bianco con il sole in alto e poi su fondo nero con la luna in alto, con un martello al centro e le scritte «Cancelli, inferriate, ringhiere.» e «Riparati o su misura.»"
+    },
+    "sgombero-it": {
+      "w": 1280,
+      "h": 720,
+      "sound": false,
+      "captions": false,
+      "label": "Filmato: Sgombero",
+      "desc": "Animazione senza audio, 17 secondi. Su fondo nero, una cantina: un armadio, un materasso e scatoloni che si impilano fino a riempirla. La scritta dice «Una cantina piena.» Il fondo diventa bianco: compare un foglio con il preventivo e un segno di spunta. Scritte: «Prima il preventivo.», poi «Poi decidi tu.», mentre le cose escono una dopo l’altra e la cantina resta vuota. Poi un quadrante di 24 ore, prima su fondo bianco con il sole in alto e poi su fondo nero con la luna in alto, con un furgone al centro e le scritte «Sgombero a Milano.» e «Case, cantine, uffici.»"
+    }
+  },
+  "focus": {
+    "home-night-v4-ai": "97% 50%",
+    "home-night-portrait-v4-ai": "50% 50%",
+    "servizi-hero-ai": "50% 50%",
+    "svc-spurghi-lavoro-2-ai": "85% 50%",
+    "svc-disinfestazione-lavoro-2-ai": "45% 50%",
+    "svc-climatizzazione-v4-ai": "100% 50%",
+    "svc-climatizzazione-lavoro-1-v4-ai": "50% 50%",
+    "svc-climatizzazione-lavoro-2-ai": "93% 50%",
+    "svc-carpenteria-metallica-lavoro-1-v4-ai": "50% 50%",
+    "svc-carpenteria-metallica-lavoro-2-ai": "70% 50%",
+    "svc-sgombero-v4-ai": "50% 50%",
+    "svc-sgombero-lavoro-2-ai": "50% 50%",
+    "svc-elettricista-lavoro-1-v5-ai": "100% 50%",
+    "svc-elettricista-lavoro-2-ai": "65% 50%",
+    "contatti-hero-v4-ai": "50% 50%",
+    "careers-hero-portrait-v4-ai": "50% 50%",
+    "video-hero-v4-ai": "50% 50%",
+    "prezzi-hero-ai": "80% 50%",
+    "news-hero-ai": "50% 50%",
+    "recensioni-hero-ai": "50% 50%",
+    "chiami-ai": "50% 50%",
+    "contatti-dopo-ai": "50% 40%"
+  },
+  "wide": {
+    "servizi-hero-ai": true,
+    "video-hero-v4-ai": true,
+    "news-hero-ai": true,
+    "prezzi-hero-ai": true
+  }
+}
