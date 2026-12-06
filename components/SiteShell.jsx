@@ -1,17 +1,39 @@
-import CallBar from './CallBar';
+import { Fragment } from 'react';
+import BlogStrip from './BlogStrip';
+import BottomBar from './BottomBar';
 import Footer from './Footer';
 import Header from './Header';
 
+/* Where a page's HTML asks for the latest posts: <!--BLOG_STRIP--> (any) or <!--BLOG_STRIP:idraulico--> (one trade). */
+const STRIP = /<!--BLOG_STRIP(?::([a-z-]+))?-->/;
+
+/* The page's HTML, with the blog strip (a live component) where the HTML marks it.
+   The HTML around it sits in wrappers with display: contents, so the sections stay direct children of <main>. */
+function Content({ html }) {
+  const parts = html.split(STRIP); // [html, trade?, html, ...]
+  if (parts.length === 1) return <main id="main" dangerouslySetInnerHTML={{ __html: html }} />;
+  return (
+    <main id="main">
+      {parts.map((part, index) =>
+        index % 2 === 0
+          ? <div key={index} style={{ display: 'contents' }} dangerouslySetInnerHTML={{ __html: part }} />
+          : <Fragment key={index}><BlogStrip trade={part || undefined} /></Fragment>
+      )}
+    </main>
+  );
+}
+
 /* Everything around a page's content. The content itself is HTML written by content/generate.js.
    Links are plain <a> on purpose: each page loads as a document, so lib/enhance.js always finds a fresh page. */
-export default function SiteShell({ page }) {
+export default function SiteShell({ page, children }) {
   return (
     <>
       <a className="skip" href="#main">Vai al contenuto</a>
       <Header />
-      <main id="main" dangerouslySetInnerHTML={{ __html: page.html }} />
+      {/* The blog pages are written in JSX (children); every other page is HTML. */}
+      {children ? <main id="main">{children}</main> : <Content html={page.html} />}
       <Footer wa={page.wa} />
-      <CallBar wa={page.wa} />
+      <BottomBar wa={page.wa} slug={page.slug} />
     </>
   );
 }

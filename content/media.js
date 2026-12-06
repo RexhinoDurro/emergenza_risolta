@@ -121,22 +121,50 @@ const photo = (n, caption = '', cls = '', eager = false) => {
         </figure>`;
 };
 
-/* The live site's films are silent animations. No autoplay: the visitor starts them.
+/* The live site's films are silent animations. No autoplay: the visitor starts them (website rules: no
+   autoplay, no video weighing on the first screen). preload="none": only the poster loads with the page.
    A film remade with a voice (listed in media-overrides.json) is not muted, carries Italian captions,
-   and takes its size, label and description from there. */
-const film = (file, poster, label, desc, w = 1080, h = 1080) => {
+   and takes its size, label and description from there.
+   The "Guarda il filmato" button and tapping the poster are enhancements (lib/enhance.js); without script the controls work.
+   `cls` places it: " hero-photo hero-film" in a page's first screen, " first-photo hero-film" on the home page. */
+const film = (file, poster, label, desc, w = 1080, h = 1080, cls = '') => {
   const o = OVR.films[file] || {};
-  return `<figure class="film${o.sound ? ' voiced' : ''}">
-          <video controls${o.sound ? '' : ' muted'} playsinline preload="none" poster="assets/photos/${poster}.webp" width="${o.w || w}" height="${o.h || h}" aria-label="${esc(o.label || label)}">
-            <source src="assets/video/${file}.mp4" type="video/mp4">${o.captions ? `
-            <track kind="captions" src="assets/video/${file}.vtt" srclang="it" label="Italiano" default>` : ''}
-          </video>
-          <figcaption><details class="film-desc"><summary>Descrizione del filmato</summary><p>${o.desc || desc}</p></details></figcaption>
+  const name = esc(o.label || label);
+  return `<figure class="film${o.sound ? ' voiced' : ''}${cls}">
+          <div class="film-frame">
+            <video controls${o.sound ? '' : ' muted'} playsinline preload="none" poster="assets/photos/${poster}.webp" width="${o.w || w}" height="${o.h || h}" aria-label="${name}">
+              <source src="assets/video/${file}.mp4" type="video/mp4">${o.captions ? `
+              <track kind="captions" src="assets/video/${file}.vtt" srclang="it" label="Italiano" default>` : ''}
+            </video>
+          </div>
+          <figcaption class="film-caption">
+            <button class="film-play" type="button" aria-label="Guarda il filmato: ${name.replace(/^Filmato: /, '')}"><i class="ph-bold ph-play ph" aria-hidden="true"></i>Guarda il filmato</button>
+            <details class="film-desc"><summary>Descrizione del filmato</summary><p>${o.desc || desc}</p></details></figcaption>
         </figure>`;
 };
+/* A trade's film in the first screen of its page: the trade film's 3D scenes without its words (the page's own
+   headline stands beside it), 4:3 with the object on the right, no frame: the stylesheet bleeds it to the edge of
+   the screen and fades it into the black where the words are (.hero-blend). Made by Media Production/tools/hero-clips.sh.
+   Client decision, December 2026: it starts by itself and loops, silent, with no button. It is decoration beside the
+   words, so it is hidden from screen readers; a tap pauses it, and it stays on its poster for a visitor who asked
+   for less motion (lib/enhance.js). */
+const heroFilm = slug => `<div class="hero-blend" aria-hidden="true">
+          <div class="film-frame">
+            <video autoplay muted loop playsinline preload="metadata" tabindex="-1" poster="assets/photos/${slug}-hero-poster-it.webp" width="960" height="720">
+              <source src="assets/video/${slug}-hero-it.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>`;
 
 /* A link with a photo above its name: the list of trades on the home page, "other trades" on trade pages. */
 const tile = (href, n, title, sub = '') => `<li><a class="tile" href="${href}"><span class="shot">${img(n, { alt: '' })}</span><span class="what">${title}</span>${sub ? `<span class="who">${sub}</span>` : ''}</a></li>`;
 const EXTRA_TILES = [['sanificazione-ozono/', 'ozono-macchina-ai', 'Sanificazione a ozono', 'Odori, muffe, ambienti e veicoli'], ['videoassistenza/', 'video-hero-v4-ai', 'Videoassistenza', 'Un tecnico guarda il guasto con te']];
 
-module.exports = { DIMS, ALT, HERO, SHOTS, EXTRA_TILES, img, photo, film, tile, isAI, pick };
+/* One icon per trade, all in the same colour (website rules: never a different colour per service). */
+const TRADE_ICON = {
+  idraulico: 'drop', elettricista: 'lightning', 'fabbro-serramenti': 'key', spurghi: 'toilet', 'cambio-gomma': 'tire',
+  disinfestazione: 'bug', climatizzazione: 'snowflake', 'carpenteria-metallica': 'hammer', sgombero: 'package'
+};
+const ic = name => `<span class="ic" aria-hidden="true"><i class="ph-bold ph-${name} ph"></i></span>`;
+
+module.exports = { DIMS, ALT, HERO, SHOTS, EXTRA_TILES, TRADE_ICON, ic, img, photo, film, heroFilm, tile, isAI, pick };

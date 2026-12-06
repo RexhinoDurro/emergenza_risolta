@@ -1,9 +1,8 @@
   <!-- 1 + 2. Promise and call · What has broken -->
-  <div class="first dark on-black">
+  <div class="first dark on-black with-film">
     <div class="wrap first-grid">
 
       <section class="promise" aria-labelledby="h-promise">
-        <p class="live"><span class="dot" aria-hidden="true"></span>Rispondiamo adesso, giorno e notte</p>
         <h1 id="h-promise">Pronto intervento a Milano, con l’uscita a <span class="hl">prezzo fisso</span>.</h1>
         <p class="lead">Nove mestieri, un numero solo. Di notte risponde una persona, non una segreteria.</p>
 
@@ -26,28 +25,25 @@
           <span><span data-fee-when>Il costo cambia con l’orario.</span> Il prezzo del lavoro lo senti sul posto, prima di iniziare.</span>
           <a href="#prezzi">Tutte le fasce orarie</a>
         </p>
-
-        <figure class="pic first-photo">
-          <img src="assets/photos/real-fabbro-telaio.webp" alt="Un fabbro con la torcia frontale regola il telaio di una porta blindata" width="1200" height="1600" fetchpriority="high" decoding="async">
-          
-        </figure>
       </section>
+
+      {HERO_FILM}
 
       <section class="problems" aria-labelledby="h-problems">
         <h2 id="h-problems">Cosa si è rotto?</h2>
         <ul class="rows two">
-          <li><a href="servizi/idraulico/index.html"><span class="what">Perde acqua</span><span class="who">Idraulico</span><i class="ph-bold ph-caret-right ph" aria-hidden="true"></i></a></li>
-          <li><a href="servizi/fabbro-serramenti/index.html"><span class="what">Chiuso fuori casa</span><span class="who">Fabbro</span><i class="ph-bold ph-caret-right ph" aria-hidden="true"></i></a></li>
-          <li><a href="servizi/elettricista/index.html"><span class="what">Salta la corrente</span><span class="who">Elettricista</span><i class="ph-bold ph-caret-right ph" aria-hidden="true"></i></a></li>
-          <li><a href="servizi/spurghi/index.html"><span class="what">WC o scarico intasato</span><span class="who">Idraulico, spurghi</span><i class="ph-bold ph-caret-right ph" aria-hidden="true"></i></a></li>
-          <li><a href="servizi/spurghi/index.html"><span class="what">Fossa piena</span><span class="who">Spurghi</span><i class="ph-bold ph-caret-right ph" aria-hidden="true"></i></a></li>
-          <li><a href="servizi/fabbro-serramenti/index.html"><span class="what">Tapparella o serranda bloccata</span><span class="who">Fabbro e serramenti</span><i class="ph-bold ph-caret-right ph" aria-hidden="true"></i></a></li>
-          <li><a href="servizi/cambio-gomma/index.html"><span class="what">Gomma forata</span><span class="who">Cambio gomma, con il tuo ruotino</span><i class="ph-bold ph-caret-right ph" aria-hidden="true"></i></a></li>
-          <li><a href="servizi/disinfestazione/index.html"><span class="what">Vespe, topi, insetti</span><span class="who">Disinfestazione</span><i class="ph-bold ph-caret-right ph" aria-hidden="true"></i></a></li>
-          <li><a href="servizi/climatizzazione/index.html"><span class="what">Condizionatore fermo</span><span class="who">Climatizzazione</span><i class="ph-bold ph-caret-right ph" aria-hidden="true"></i></a></li>
-          <li><a href="servizi/carpenteria-metallica/index.html"><span class="what">Cancello o ringhiera da riparare</span><span class="who">Carpenteria metallica</span><i class="ph-bold ph-caret-right ph" aria-hidden="true"></i></a></li>
-          <li><a href="servizi/sgombero/index.html"><span class="what">Casa o cantina da svuotare</span><span class="who">Sgombero</span><i class="ph-bold ph-caret-right ph" aria-hidden="true"></i></a></li>
-          <li class="other"><a href="https://wa.me/390280889678?text=Ciao%2C%20ho%20un%20problema%20e%20non%20so%20quale%20tecnico%20serve.%20Zona%3A%20%E2%80%A6%20Problema%3A%20%E2%80%A6"><span class="what">Non so, o è altro</span><span class="who">Chiama o manda una foto su WhatsApp</span><i class="ph-bold ph-caret-right ph" aria-hidden="true"></i></a></li>
+          <li><a class="has-ic" href="servizi/idraulico/index.html"><span class="ic" aria-hidden="true"><i class="ph-bold ph-drop ph"></i></span><span class="what">Perde acqua</span><span class="who">Idraulico</span><i class="ph-bold ph-caret-right ph" aria-hidden="true"></i></a></li>
+          <li><a class="has-ic" href="servizi/fabbro-serramenti/index.html"><span class="ic" aria-hidden="true"><i class="ph-bold ph-key ph"></i></span><span class="what">Chiuso fuori casa</span><span class="who">Fabbro</span><i class="ph-bold ph-caret-right ph" aria-hidden="true"></i></a></li>
+          <li><a class="has-ic" href="servizi/elettricista/index.html"><span class="ic" aria-hidden="true"><i class="ph-bold ph-lightning ph"></i></span><span class="what">Salta la corrente</span><span class="who">Elettricista</span><i class="ph-bold ph-caret-right ph" aria-hidden="true"></i></a></li>
+          <li><a class="has-ic" href="servizi/spurghi/index.html"><span class="ic" aria-hidden="true"><i class="ph-bold ph-toilet ph"></i></span><span class="what">WC o scarico intasato</span><span class="who">Idraulico, spurghi</span><i class="ph-bold ph-caret-right ph" aria-hidden="true"></i></a></li>
+          <li><a class="has-ic" href="servizi/spurghi/index.html"><span class="ic" aria-hidden="true"><i class="ph-bold ph-truck ph"></i></span><span class="what">Fossa piena</span><span class="who">Spurghi</span><i class="ph-bold ph-caret-right ph" aria-hidden="true"></i></a></li>
+          <li><a class="has-ic" href="servizi/fabbro-serramenti/index.html"><span class="ic" aria-hidden="true"><i class="ph-bold ph-garage ph"></i></span><span class="what">Tapparella o serranda bloccata</span><span class="who">Fabbro e serramenti</span><i class="ph-bold ph-caret-right ph" aria-hidden="true"></i></a></li>
+          <li><a class="has-ic" href="servizi/cambio-gomma/index.html"><span class="ic" aria-hidden="true"><i class="ph-bold ph-tire ph"></i></span><span class="what">Gomma forata</span><span class="who">Cambio gomma, con il tuo ruotino</span><i class="ph-bold ph-caret-right ph" aria-hidden="true"></i></a></li>
+          <li><a class="has-ic" href="servizi/disinfestazione/index.html"><span class="ic" aria-hidden="true"><i class="ph-bold ph-bug ph"></i></span><span class="what">Vespe, topi, insetti</span><span class="who">Disinfestazione</span><i class="ph-bold ph-caret-right ph" aria-hidden="true"></i></a></li>
+          <li><a class="has-ic" href="servizi/climatizzazione/index.html"><span class="ic" aria-hidden="true"><i class="ph-bold ph-snowflake ph"></i></span><span class="what">Condizionatore fermo</span><span class="who">Climatizzazione</span><i class="ph-bold ph-caret-right ph" aria-hidden="true"></i></a></li>
+          <li><a class="has-ic" href="servizi/carpenteria-metallica/index.html"><span class="ic" aria-hidden="true"><i class="ph-bold ph-hammer ph"></i></span><span class="what">Cancello o ringhiera da riparare</span><span class="who">Carpenteria metallica</span><i class="ph-bold ph-caret-right ph" aria-hidden="true"></i></a></li>
+          <li><a class="has-ic" href="servizi/sgombero/index.html"><span class="ic" aria-hidden="true"><i class="ph-bold ph-package ph"></i></span><span class="what">Casa o cantina da svuotare</span><span class="who">Sgombero</span><i class="ph-bold ph-caret-right ph" aria-hidden="true"></i></a></li>
+          <li class="other"><a class="has-ic" href="https://wa.me/390280889678?text=Ciao%2C%20ho%20un%20problema%20e%20non%20so%20quale%20tecnico%20serve.%20Zona%3A%20%E2%80%A6%20Problema%3A%20%E2%80%A6"><span class="ic" aria-hidden="true"><i class="ph-bold ph-question ph"></i></span><span class="what">Non so, o è altro</span><span class="who">Chiama o manda una foto su WhatsApp</span><i class="ph-bold ph-caret-right ph" aria-hidden="true"></i></a></li>
         </ul>
 
         <div class="warning" role="note">
@@ -68,28 +64,6 @@
         <li><span class="n" data-count="133">133</span><span class="l">comuni: Milano e provincia</span></li>
         <li><span class="n">€ 61</span><span class="l">l’uscita di giorno, IVA inclusa</span></li>
       </ul>
-    </div>
-  </section>
-
-  <!-- 2b. Services by name (N3): for people who already know which trade they need -->
-  <section class="section" aria-labelledby="h-services">
-    <div class="wrap">
-      <h2 id="h-services">Nove mestieri, un numero.</h2>
-      <p class="lead" style="margin-top: var(--s3)">Sai già chi ti serve? Vai al servizio.</p>
-      <ul class="tiles">
-        <li><a class="tile" href="servizi/idraulico/index.html"><span class="shot"><img src="assets/photos/real-idraulico-sifone.webp" alt="" width="1200" height="1600" loading="lazy" decoding="async"></span><span class="what">Idraulico</span><span class="who">Perdite, tubi rotti, scarichi intasati</span></a></li>
-        <li><a class="tile" href="servizi/elettricista/index.html"><span class="shot"><img src="assets/photos/real-elettricista-quadro.webp" alt="" width="1199" height="1600" loading="lazy" decoding="async"></span><span class="what">Elettricista</span><span class="who">Manca la corrente, salta il salvavita, cortocircuiti</span></a></li>
-        <li><a class="tile" href="servizi/fabbro-serramenti/index.html"><span class="shot"><img src="assets/photos/real-fabbro-cilindro.webp" alt="" width="1199" height="1600" loading="lazy" decoding="async"></span><span class="what">Fabbro e serramenti</span><span class="who">Chiuso fuori, serrature e serrande bloccate</span></a></li>
-        <li><a class="tile" href="servizi/spurghi/index.html"><span class="shot"><img src="assets/photos/real-spurghi-cucina.webp" alt="" width="1199" height="1600" loading="lazy" decoding="async"></span><span class="what">Spurghi</span><span class="who">Fosse piene, scarichi lenti, cattivo odore dai pozzetti</span></a></li>
-        <li><a class="tile" href="servizi/cambio-gomma/index.html"><span class="shot"><img src="assets/photos/svc-cambio-gomma-v5-ai.webp" alt="" width="1400" height="934" loading="lazy" decoding="async"></span><span class="what">Cambio gomma</span><span class="who">Gomma forata: montiamo il tuo ruotino</span></a></li>
-        <li><a class="tile" href="servizi/disinfestazione/index.html"><span class="shot"><img src="assets/photos/real-ozono-generatore.webp" alt="" width="1200" height="1600" loading="lazy" decoding="async"></span><span class="what">Disinfestazione</span><span class="who">Vespe, topi, blatte, cimici dei letti</span></a></li>
-        <li><a class="tile" href="servizi/climatizzazione/index.html"><span class="shot"><img src="assets/photos/svc-climatizzazione-v4-ai.webp" alt="" width="1150" height="766" loading="lazy" decoding="async" style="object-position:100% 50%"></span><span class="what">Climatizzazione</span><span class="who">Non raffredda, perde acqua, ricarica gas, installazione</span></a></li>
-        <li><a class="tile" href="servizi/carpenteria-metallica/index.html"><span class="shot"><img src="assets/photos/svc-carpenteria-metallica-v4-ai.webp" alt="" width="1400" height="934" loading="lazy" decoding="async"></span><span class="what">Carpenteria metallica</span><span class="who">Cancelli, inferriate, ringhiere, saldature</span></a></li>
-        <li><a class="tile" href="servizi/sgombero/index.html"><span class="shot"><img src="assets/photos/svc-sgombero-v4-ai.webp" alt="" width="1150" height="766" loading="lazy" decoding="async" style="object-position:50% 50%"></span><span class="what">Sgombero</span><span class="who">Case, cantine, uffici: sopralluogo e preventivo</span></a></li>
-        <li><a class="tile" href="sanificazione-ozono/index.html"><span class="shot"><img src="assets/photos/ozono-macchina-ai.webp" alt="" width="1400" height="934" loading="lazy" decoding="async"></span><span class="what">Sanificazione a ozono</span><span class="who">Odori, muffe, ambienti e veicoli</span></a></li>
-        <li><a class="tile" href="videoassistenza/index.html"><span class="shot"><img src="assets/photos/video-hero-v4-ai.webp" alt="" width="1364" height="766" loading="lazy" decoding="async" style="object-position:50% 50%"></span><span class="what">Videoassistenza</span><span class="who">Un tecnico guarda il guasto con te</span></a></li>
-      </ul>
-      <p class="booked"><a href="servizi/index.html">Tutti i servizi</a></p>
     </div>
   </section>
 
@@ -117,24 +91,6 @@
         </div>
       </div>
       <p class="booked">Nel dubbio <a href="https://wa.me/390280889678?text=Ciao%2C%20ho%20bisogno%20di%20un%20intervento.%20Zona%3A%20%E2%80%A6%20Problema%3A%20%E2%80%A6">manda una foto su WhatsApp</a>, oppure <a href="contatti/index.html#richiesta">lascia il numero e ti richiamiamo</a>.</p>
-    </div>
-  </section>
-
-  <!-- 2d. Ozone (original: "Sanificazione all'ozono e trattamento odori") -->
-  <section class="section" id="ozono" aria-labelledby="h-ozono">
-    <div class="wrap">
-      <h2 id="h-ozono">Sanificazione all’ozono e trattamento odori.</h2>
-      <div class="who-grid">
-        <figure class="pic crop tall">
-          <img src="assets/photos/real-ozono-generatore.webp" alt="Un tecnico in tuta protettiva, mascherina e guanti accende il generatore di ozono sul tappeto del soggiorno" width="1200" height="1600" loading="lazy" decoding="async">
-          
-        </figure>
-        <div class="prose">
-        <p>Contro cattivi odori, muffe e contaminazione microbica, con generatori di ozono professionali e personale formato.</p>
-        <p>Formazione IWM per l’uso del generatore Ozocid 400 (aprile 2026). <span class="todo">Tempo di rientro dopo il trattamento.</span></p>
-        <p><a href="sanificazione-ozono/index.html">Come funziona la sanificazione a ozono</a></p>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -197,19 +153,38 @@
     <div class="wrap">
       <h2 id="h-lavoriamo">Come lavoriamo.</h2>
       <div class="who-grid">
-        <figure class="film">
-          <video controls muted playsinline preload="none" poster="assets/photos/video-poster.webp" width="1280" height="720" aria-label="Emergenza Risolta in 34 secondi">
-            <source src="assets/video/emergenza-risolta-16x9-it.mp4" type="video/mp4">
-          </video>
-          <figcaption><details class="film-desc"><summary>Descrizione del filmato</summary><p>Animazione senza audio, 34 secondi. Su fondo nero, una serratura con le chiavi appese: la chiave rossa prova a girare e si blocca, e accanto un orologio segna le 2:40. La scritta dice «La chiave non gira.» Il fondo diventa bianco: un telefono rosso mostra la chiamata al numero 02 8088 9678, squilla e la chiamata viene presa; la scritta dice «Risponde una persona.» Poi, su fondo nero, la scritta «Uscita a prezzo fisso.» e tre righe con il prezzo dell’uscita, IVA inclusa: giorno, dalle 8 alle 19, 61,00 euro; sera, dalle 19 alle 24, 97,60 euro; notte, dalle 0 alle 8, 122,00 euro; la riga della notte è segnata «Adesso · 2:40». Su fondo bianco, una scheda con il prezzo dell’uscita di notte e la scritta «Prima il prezzo.»; poi la scheda esce e compare, in bianco e nero su un cerchio rosso, il fabbro al lavoro sul cilindro di una porta, con la scritta «Poi il lavoro.» Su fondo nero, nove riquadri con gli oggetti dei nove mestieri in movimento e la scritta «Nove mestieri.»; i riquadri si chiudono in un riquadro rosso con il numero e la scritta «Un numero.» Su fondo bianco, un orologio da parete segna le 2:40 e poi le lancette fanno il giro di un giorno intero; scritte: «Milano e provincia.» e «Giorno e notte.» Alla fine, sulla serratura aperta, il nome Emergenza Risolta e il numero 02 8088 9678. Serratura, telefono, orologio e oggetti sono modelli 3D; il fabbro è una fotografia reale.</p></details></figcaption>
+        <figure class="pic crop">
+          <img src="assets/photos/real-fabbro-telaio.webp" alt="Un fabbro con la torcia frontale regola il telaio di una porta blindata" width="1200" height="1600" loading="lazy" decoding="async">
         </figure>
-        <ul class="plain" style="margin-top: 0">
-          <li>Il prezzo del lavoro te lo diciamo prima di iniziare, dopo averlo visto sul posto.</li>
-          <li>Dopo il lavoro ricevi sempre la fattura.</li>
-          <li>Di notte risponde una persona, non una segreteria.</li>
-          <li>Ti diciamo chi mandiamo e quando arriva.</li>
+        <ul class="points one">
+          <li><span class="ic" aria-hidden="true"><i class="ph-bold ph-tag ph"></i></span><div><strong>Il prezzo prima di iniziare</strong><p>Il prezzo del lavoro te lo diciamo dopo averlo visto sul posto, prima di iniziare.</p></div></li>
+          <li><span class="ic" aria-hidden="true"><i class="ph-bold ph-receipt ph"></i></span><div><strong>Sempre la fattura</strong><p>Dopo il lavoro ricevi sempre la fattura.</p></div></li>
+          <li><span class="ic" aria-hidden="true"><i class="ph-bold ph-phone-call ph"></i></span><div><strong>Di notte, una persona</strong><p>Di notte risponde una persona, non una segreteria.</p></div></li>
+          <li><span class="ic" aria-hidden="true"><i class="ph-bold ph-user ph"></i></span><div><strong>Sai chi arriva</strong><p>Ti diciamo chi mandiamo e quando arriva.</p></div></li>
         </ul>
       </div>
+    </div>
+  </section>
+
+  <!-- 2b. Services by name (N3): for people who already know which trade they need -->
+  <section class="section" aria-labelledby="h-services">
+    <div class="wrap">
+      <h2 id="h-services">Nove mestieri, un numero.</h2>
+      <p class="lead" style="margin-top: var(--s3)">Sai già chi ti serve? Vai al servizio.</p>
+      <ul class="tiles">
+        <li><a class="tile" href="servizi/idraulico/index.html"><span class="shot"><img src="assets/photos/real-idraulico-sifone.webp" alt="" width="1200" height="1600" loading="lazy" decoding="async"></span><span class="what">Idraulico</span><span class="who">Perdite, tubi rotti, scarichi intasati</span></a></li>
+        <li><a class="tile" href="servizi/elettricista/index.html"><span class="shot"><img src="assets/photos/real-elettricista-quadro.webp" alt="" width="1199" height="1600" loading="lazy" decoding="async"></span><span class="what">Elettricista</span><span class="who">Manca la corrente, salta il salvavita, cortocircuiti</span></a></li>
+        <li><a class="tile" href="servizi/fabbro-serramenti/index.html"><span class="shot"><img src="assets/photos/real-fabbro-cilindro.webp" alt="" width="1199" height="1600" loading="lazy" decoding="async"></span><span class="what">Fabbro e serramenti</span><span class="who">Chiuso fuori, serrature e serrande bloccate</span></a></li>
+        <li><a class="tile" href="servizi/spurghi/index.html"><span class="shot"><img src="assets/photos/real-spurghi-cucina.webp" alt="" width="1199" height="1600" loading="lazy" decoding="async"></span><span class="what">Spurghi</span><span class="who">Fosse piene, scarichi lenti, cattivo odore dai pozzetti</span></a></li>
+        <li><a class="tile" href="servizi/cambio-gomma/index.html"><span class="shot"><img src="assets/photos/svc-cambio-gomma-v5-ai.webp" alt="" width="1400" height="934" loading="lazy" decoding="async"></span><span class="what">Cambio gomma</span><span class="who">Gomma forata: montiamo il tuo ruotino</span></a></li>
+        <li><a class="tile" href="servizi/disinfestazione/index.html"><span class="shot"><img src="assets/photos/real-ozono-generatore.webp" alt="" width="1200" height="1600" loading="lazy" decoding="async"></span><span class="what">Disinfestazione</span><span class="who">Vespe, topi, blatte, cimici dei letti</span></a></li>
+        <li><a class="tile" href="servizi/climatizzazione/index.html"><span class="shot"><img src="assets/photos/svc-climatizzazione-v4-ai.webp" alt="" width="1150" height="766" loading="lazy" decoding="async" style="object-position:100% 50%"></span><span class="what">Climatizzazione</span><span class="who">Non raffredda, perde acqua, ricarica gas, installazione</span></a></li>
+        <li><a class="tile" href="servizi/carpenteria-metallica/index.html"><span class="shot"><img src="assets/photos/svc-carpenteria-metallica-v4-ai.webp" alt="" width="1400" height="934" loading="lazy" decoding="async"></span><span class="what">Carpenteria metallica</span><span class="who">Cancelli, inferriate, ringhiere, saldature</span></a></li>
+        <li><a class="tile" href="servizi/sgombero/index.html"><span class="shot"><img src="assets/photos/svc-sgombero-v4-ai.webp" alt="" width="1150" height="766" loading="lazy" decoding="async" style="object-position:50% 50%"></span><span class="what">Sgombero</span><span class="who">Case, cantine, uffici: sopralluogo e preventivo</span></a></li>
+        <li><a class="tile" href="sanificazione-ozono/index.html"><span class="shot"><img src="assets/photos/ozono-macchina-ai.webp" alt="" width="1400" height="934" loading="lazy" decoding="async"></span><span class="what">Sanificazione a ozono</span><span class="who">Odori, muffe, ambienti e veicoli</span></a></li>
+        <li><a class="tile" href="videoassistenza/index.html"><span class="shot"><img src="assets/photos/video-hero-v4-ai.webp" alt="" width="1364" height="766" loading="lazy" decoding="async" style="object-position:50% 50%"></span><span class="what">Videoassistenza</span><span class="who">Un tecnico guarda il guasto con te</span></a></li>
+      </ul>
+      <p class="booked"><a href="servizi/index.html">Tutti i servizi</a></p>
     </div>
   </section>
 
@@ -263,6 +238,27 @@
     </div>
   </section>
 
+  <!-- 2d. Ozone (original: "Sanificazione all'ozono e trattamento odori") -->
+  <section class="section" id="ozono" aria-labelledby="h-ozono">
+    <div class="wrap">
+      <h2 id="h-ozono">Sanificazione all’ozono e trattamento odori.</h2>
+      <div class="who-grid">
+        <figure class="pic crop tall">
+          <img src="assets/photos/real-ozono-generatore.webp" alt="Un tecnico in tuta protettiva, mascherina e guanti accende il generatore di ozono sul tappeto del soggiorno" width="1200" height="1600" loading="lazy" decoding="async">
+          
+        </figure>
+        <div class="prose">
+        <p>Contro cattivi odori, muffe e contaminazione microbica, con generatori di ozono professionali e personale formato.</p>
+        <p>Formazione IWM per l’uso del generatore Ozocid 400 (aprile 2026). <span class="todo">Tempo di rientro dopo il trattamento.</span></p>
+        <p><a href="sanificazione-ozono/index.html">Come funziona la sanificazione a ozono</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5c. From the blog: the latest posts, filled by the site (components/BlogStrip.jsx) -->
+  <!--BLOG_STRIP-->
+
   <!-- 6. Before you call -->
   <section class="section" aria-labelledby="h-faq">
     <div class="wrap">
@@ -311,7 +307,6 @@
   <section class="closing on-black" id="sempre" aria-labelledby="h-sempre">
     <img class="bg" src="assets/photos/home-night-v4-ai.webp" alt="" width="1376" height="588" loading="lazy" decoding="async" style="object-position:97% 50%">
     <div class="wrap">
-      <p class="live"><span class="dot" aria-hidden="true"></span>Rispondiamo adesso, giorno e notte</p>
       <h2 id="h-sempre">Giorno e notte, 7 giorni su 7.</h2>
       <p class="lead">Di notte risponde una persona, non una segreteria.</p>
       <div class="actions">

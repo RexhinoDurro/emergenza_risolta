@@ -94,7 +94,12 @@ const shot = ([caption, ai]) => frame('Foto da inserire', ai ? 'Sul sito attuale
 const ul = (items, cls = 'plain') => `<ul class="${cls}">
 ${items.map(s => `        <li>${s}</li>`).join('\n')}
       </ul>`;
-const titled = rows => `<ul class="plain">
+/* Points with a title: an icon each when the row gives one (["Title", "text", "icon"]). */
+const titled = rows => rows.some(row => row[2])
+  ? `<ul class="points">
+${rows.map(([a, b, i]) => `        <li><span class="ic" aria-hidden="true"><i class="ph-bold ph-${i || 'check'} ph"></i></span><div><strong>${a}</strong><p>${b}</p></div></li>`).join('\n')}
+      </ul>`
+  : `<ul class="plain">
 ${rows.map(([a, b]) => `        <li><strong>${a}</strong> ${b}</li>`).join('\n')}
       </ul>`;
 
@@ -140,7 +145,7 @@ ${rows.map(([a, b]) => `        <li><div><strong>${a}</strong> ${b}</div></li>`)
       const w = WORK[t.slug];
       return `<!-- 3b. The work (original: "Il lavoro") -->
   ${section('lavoro', 'Il lavoro.', `<div class="shots">
-        ${M.film(`${t.slug}-it`, `${t.slug}-poster-it`, `Filmato: ${t.name}`, w.film)}
+        ${M.photo(M.HERO[t.slug])}
         ${w.shots.map(([cap], i) => M.photo(M.SHOTS[t.slug][i], cap)).join('\n        ')}
       </div>`)}
 
@@ -204,10 +209,10 @@ ${EMERGENCIES.map(([id, title, tips, slug, link]) => `        <div id="${id}"><h
       </div>`)}
 
   ${section('rules', 'Come lavoriamo.', `${titled([
-    ['Un solo numero', 'Qualunque sia il problema, chiami lo stesso numero. Se non sai quale mestiere ti serve, ce lo racconti e ci pensiamo noi.'],
-    ['24 ore su 24', 'Il pronto intervento è attivo giorno e notte, 7 giorni su 7, per tutti e nove i mestieri.'],
-    ['Prezzi detti prima', 'L’uscita del tecnico ha un costo fisso in base alla fascia oraria, pubblicato sul sito. Il prezzo del lavoro te lo diamo sul posto, dopo aver visto cosa c’è da fare e prima di iniziare: decidi tu. <a href="prezzi/">Vedi il diritto di chiamata</a>.'],
-    ['Milano e provincia', 'Lavoriamo a Milano e in tutta la provincia: chiamaci e ti diciamo subito se arriviamo da te.']
+    ['Un solo numero', 'Qualunque sia il problema, chiami lo stesso numero. Se non sai quale mestiere ti serve, ce lo racconti e ci pensiamo noi.', 'phone-call'],
+    ['24 ore su 24', 'Il pronto intervento è attivo giorno e notte, 7 giorni su 7, per tutti e nove i mestieri.', 'clock'],
+    ['Prezzi detti prima', 'L’uscita del tecnico ha un costo fisso in base alla fascia oraria, pubblicato sul sito. Il prezzo del lavoro te lo diamo sul posto, dopo aver visto cosa c’è da fare e prima di iniziare: decidi tu. <a href="prezzi/">Vedi il diritto di chiamata</a>.', 'tag'],
+    ['Milano e provincia', 'Lavoriamo a Milano e in tutta la provincia: chiamaci e ti diciamo subito se arriviamo da te.', 'map-pin']
   ])}
       <p class="measure" style="margin-top: var(--s4)">Dopo il lavoro ricevi sempre la fattura. Di notte risponde una persona, non una segreteria.</p>`)}`,
     chiSiamoFilm: () => `${section('film', 'Il nostro lavoro, in breve.', `<div class="shots one">
@@ -245,12 +250,12 @@ ${EMERGENCIES.map(([id, title, tips, slug, link]) => `        <div id="${id}"><h
     /* ---- ozone ---- */
     ozonoBenefits: () => section('vantaggi', 'I vantaggi del trattamento professionale con ozono.', `<p class="measure" style="margin-top: var(--s3)">Negli ambienti interni, in condizioni operative appropriate e validate, il trattamento con ozono porta questi vantaggi.</p>
       ${titled([
-        ['Batteri e virus', 'Riduzione e inattivazione di determinati microrganismi.'],
-        ['Muffe e funghi', 'Riduzione della contaminazione microbica.'],
-        ['Cattivi odori', 'Fumo, cucina, animali domestici e altre fonti persistenti.'],
-        ['Sanificazione degli ambienti', 'Ambienti interni trattati con apparecchiature avanzate per la generazione di ozono.'],
-        ['Senza pesticidi tradizionali', 'Nessuna applicazione abituale di pesticidi chimici convenzionali.'],
-        [T('Fino al 99,9% di riduzione microbica'), 'Ove supportato dalla documentazione tecnica del produttore e da test di laboratorio.']
+        ['Batteri e virus', 'Riduzione e inattivazione di determinati microrganismi.', 'shield-check'],
+        ['Muffe e funghi', 'Riduzione della contaminazione microbica.', 'drop'],
+        ['Cattivi odori', 'Fumo, cucina, animali domestici e altre fonti persistenti.', 'wind'],
+        ['Sanificazione degli ambienti', 'Ambienti interni trattati con apparecchiature avanzate per la generazione di ozono.', 'house'],
+        ['Senza pesticidi tradizionali', 'Nessuna applicazione abituale di pesticidi chimici convenzionali.', 'hand-heart'],
+        [T('Fino al 99,9% di riduzione microbica'), 'Ove supportato dalla documentazione tecnica del produttore e da test di laboratorio.', 'seal-check']
       ])}`),
     ozonoRemoves: () => section('elimina', 'Cosa elimina.', ul(['Odori: fumo, animali, muffa, cibo, sudore, vomito', 'Batteri e virus nell’aria e sulle superfici', 'Muffe e lieviti', 'Allergeni e acari della polvere', 'Pollini e polveri sottili'], 'plain cols')),
     ozonoDocs: () => `${section('documenti', 'Formazione e documentazione.', `<p class="measure" style="margin-top: var(--s3)">I documenti, così come li abbiamo ricevuti. Apri l’immagine o il PDF per leggerli per intero.</p>
@@ -322,8 +327,8 @@ ${EMERGENCIES.map(([id, title, tips, slug, link]) => `        <div id="${id}"><h
 
     /* ---- careers ---- */
     lavoraRoles: () => section('who', 'Chi cerchiamo: nove mestieri, una sola squadra.', `${titled([
-      ['Idraulica', 'Idraulico'], ['Elettricista', 'Elettricista'], ['Fabbro e serramenti', 'Fabbro'], ['Spurghi', 'Tecnico spurghi'], ['Climatizzazione', 'Tecnico climatizzazione'],
-      ['Carpenteria metallica', 'Saldatore · Carpentiere metallico · Artigiano lavorazioni su misura'], ['Cambio gomma', 'Operatore cambio gomma'], ['Disinfestazione e sanificazione', 'Disinfestatore'], ['Sgombero completo', 'Operatore sgomberi']
+      ['Idraulica', 'Idraulico', 'drop'], ['Elettricista', 'Elettricista', 'lightning'], ['Fabbro e serramenti', 'Fabbro', 'key'], ['Spurghi', 'Tecnico spurghi', 'toilet'], ['Climatizzazione', 'Tecnico climatizzazione', 'snowflake'],
+      ['Carpenteria metallica', 'Saldatore · Carpentiere metallico · Artigiano lavorazioni su misura', 'hammer'], ['Cambio gomma', 'Operatore cambio gomma', 'tire'], ['Disinfestazione e sanificazione', 'Disinfestatore', 'bug'], ['Sgombero completo', 'Operatore sgomberi', 'package']
     ])}
       <p class="measure" style="margin-top: var(--s4)"><a href="#candidatura">Candidati</a>: puoi scegliere più di un mestiere.</p>`),
     lavoraAfter: () => `${section('faq', 'Domande sulla candidatura', faq([
@@ -357,10 +362,10 @@ ${EMERGENCIES.map(([id, title, tips, slug, link]) => `        <div id="${id}"><h
 
   ${section('qui', 'Per ora non abbiamo pubblicato niente.', `<p class="measure" style="margin-top: var(--s3)">Le prime notizie arrivano con i primi lavori. Questo è quello che troverai.</p>
       ${titled([
-        ['Novità', 'Quello che cambia in azienda: nuovi servizi, orari dei giorni di festa, avvisi utili.'],
-        ['Offerte', 'Promozioni con il prezzo chiaro, le condizioni scritte e la data di scadenza.'],
-        ['Video', 'I tecnici al lavoro e brevi consigli. Il video si carica solo se premi play.'],
-        ['Prima e dopo', 'Lavori finiti con le foto di prima e di dopo, ad esempio una cantina sgomberata o una ringhiera rifatta.']
+        ['Novità', 'Quello che cambia in azienda: nuovi servizi, orari dei giorni di festa, avvisi utili.', 'newspaper'],
+        ['Offerte', 'Promozioni con il prezzo chiaro, le condizioni scritte e la data di scadenza.', 'tag'],
+        ['Video', 'I tecnici al lavoro e brevi consigli. Il video si carica solo se premi play.', 'video-camera'],
+        ['Prima e dopo', 'Lavori finiti con le foto di prima e di dopo, ad esempio una cantina sgomberata o una ringhiera rifatta.', 'image']
       ])}`)}
 
   ${section('newsletter', 'Novità e offerte per email.', `<p class="measure" style="margin-top: var(--s3)">Lasciaci la tua email: ti scriviamo quando c’è un’offerta o una novità. Ti cancelli quando vuoi, con un clic.</p>

@@ -44,7 +44,10 @@ pages.push({
   title: "Pronto intervento a Milano con uscita a prezzo fisso, 24 ore su 24 | Emergenza Risolta",
   desc: "Idraulico, elettricista, fabbro, spurghi e altri cinque mestieri a Milano e provincia, giorno e notte. Uscita a prezzo fisso da € 61,00 IVA inclusa, prezzo del lavoro detto prima di iniziare, fattura sempre.",
   wa: WA_HOME, noindex: false, ld: LD,
-  html: relink(fs.readFileSync(path.join(__dirname, 'home.html'), 'utf8'))
+  /* {HERO_FILM}: the brand film in the first screen of content/home.html */
+  html: relink(fs.readFileSync(path.join(__dirname, 'home.html'), 'utf8').replace(
+    '{HERO_FILM}', M.heroFilm('home')
+  ))
 });
 function page({ dir, file = 'index.html', title, desc, wa, main }) {
   const waPage = wa ? waUrl(wa) : WA_HOME;
@@ -69,14 +72,12 @@ ${trail.map(([label, href], i) => `      <li${i === trail.length - 2 ? ' class="
     </ol>
   </nav>`;
 /* The tag above the heading on every page whose first button is the call: the phone is answered day and night. */
-const LIVE = '<p class="live"><span class="dot" aria-hidden="true"></span>Rispondiamo adesso, giorno e notte</p>';
 /* The last section of the pages that sell the service: the night photo behind the words, call and WhatsApp. */
 const closing = () => `
 
   <section class="closing on-black" aria-labelledby="h-closing">
     ${M.img('home-night-v4-ai', { cls: 'bg', alt: '' })}
     <div class="wrap">
-      ${LIVE}
       <h2 id="h-closing">Giorno e notte, 7 giorni su 7.</h2>
       <p class="lead">Di notte risponde una persona, non una segreteria.</p>
       <div class="actions">
@@ -87,15 +88,15 @@ const closing = () => `
     </div>
   </section>`;
 const CLOSING = new Set(['servizi', 'pronto-intervento', 'prezzi', 'zone-servite', 'chi-siamo', 'sanificazione-ozono', 'videoassistenza']);
-const hero = ({ h1, lead, actions, fee, photo }) => `<section class="page-hero dark on-black" aria-labelledby="h-hero">
-    <div class="wrap${photo ? ' hero-grid' : ''}">
-      ${photo ? '<div>' : ''}
-      ${actions && actions.includes('btn-call') ? LIVE : ''}
+/* `media`: ready-made markup for the right column instead of a photo (a trade's film). */
+const hero = ({ h1, lead, actions, fee, photo, media }) => `<section class="page-hero dark on-black${media ? ' with-film' : ''}" aria-labelledby="h-hero">
+    <div class="wrap${photo || media ? ' hero-grid' : ''}">
+      ${photo || media ? '<div>' : ''}
       <h1 id="h-hero">${h1}</h1>
       ${lead ? `<p class="lead">${lead}</p>` : ''}
       ${actions ? `<div class="actions" data-first-actions>\n        ${actions}\n      </div>` : ''}
       ${fee || ''}
-      ${photo ? `</div>\n      ${M.photo(photo, '', 'hero-photo', true)}` : ''}
+      ${photo ? `</div>\n      ${M.photo(photo, '', 'hero-photo', true)}` : media ? `</div>\n      ${media}` : ''}
     </div>
   </section>`;
 const section = (id, h2, inner, cls = '') => `<section class="section ${cls}" id="${id}" aria-labelledby="h-${id}">
@@ -161,7 +162,7 @@ const facts = () => `<dl class="facts">
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 const bySlug = Object.fromEntries(TRADES.map(t => [t.slug, t]));
 const tradeRowPic = t => `<li><a class="has-thumb" href="servizi/${t.slug}/">${M.img(M.HERO[t.slug], { cls: 'thumb', alt: '' })}<span class="what">${t.name}</span><span class="who">${t.typical}</span>${icon('caret-right')}</a></li>`;
-const tradeRow = t => `<li><a href="servizi/${t.slug}/"><span class="what">${t.name}</span><span class="who">${t.typical}</span>${icon('caret-right')}</a></li>`;
+const tradeRow = t => `<li><a class="has-ic" href="servizi/${t.slug}/">${M.ic(M.TRADE_ICON[t.slug] || 'wrench')}<span class="what">${t.name}</span><span class="who">${t.typical}</span>${icon('caret-right')}</a></li>`;
 const X = require('./extra.js')({ section, band, faq, feeTable, townSearch, callBtn, T, TRADES });
 const O = require('./original.js')({ M, section, band, faq, feeTable, callBtn, waBtn, warning, T, facts, TRADES });
 
@@ -177,7 +178,7 @@ for (const t of TRADES) {
   ${crumbs([['Home', ''], ['Servizi', 'servizi/'], [t.name]])}
 
   <!-- 1. Hero -->
-  ${hero({ h1: t.h1, lead: t.lead, actions: `${callBtn(true)}\n        ${waBtn(t.waLabel || 'Manda una foto su WhatsApp')}`, fee: feeNow('Vale per Milano e tutta la provincia.'), photo: M.HERO[t.slug] })}
+  ${hero({ h1: t.h1, lead: t.lead, actions: `${callBtn(true)}\n        ${waBtn(t.waLabel || 'Manda una foto su WhatsApp')}`, fee: feeNow('Vale per Milano e tutta la provincia.'), media: M.heroFilm(t.slug, `Filmato: ${t.name}`) })}
 
   <!-- 2. Safety steps (S4 + S1) -->
   ${section('now', t.nowTitle, `<ol class="now-steps">
@@ -192,8 +193,6 @@ ${t.steps.map(s => `        <li>${s}</li>`).join('\n')}
 ${t.rows.map(([a, b]) => `        <div class="row"><span class="what">${a}</span><span class="tell">${b}</span></div>`).join('\n')}
       </div>
       <p class="booked">Non trovi il tuo problema? Chiama, o <a href="{WA}">scrivici su WhatsApp</a>: ti diciamo noi chi serve.${t.extraLink ? ` Vedi anche: <a href="${t.extraLink[0]}">${t.extraLink[1]}</a>.` : ''}</p>`)}
-
-  ${O.tradeWork(t)}
 
   <!-- 4. What you pay (P1 + P2): the one band -->
   ${band('prezzi', t.priceH2, `<div class="price-grid">
@@ -222,7 +221,13 @@ ${steps.map(([a, b]) => `        <li><div><strong>${a}</strong> ${b}</div></li>`
         </div>
       </div>`)}
 
+  <!-- 6b. The work in photos and what we do: after price, steps and who comes (the order of the rules) -->
+  ${O.tradeWork(t)}
+
   ${X.coverage()}
+
+  <!-- 6c. Guides and articles about this trade, when there are any (components/BlogStrip.jsx) -->
+  <!--BLOG_STRIP:${t.slug}-->
 
   <!-- 7. Questions (S3) -->
   ${section('faq', t.faqTitle, faq(O.tradeFaq(t)))}
@@ -439,14 +444,19 @@ const privacyCheck = id => `<div class="check">
           <label for="${id}-privacy">Ho letto l’<a href="privacy/">informativa privacy</a></label>
         </div>
         <p class="field-error" style="display:none"></p>`;
+/* The forms that become a job in the dashboard's queue (lib/enhance.js sends them when
+   NEXT_PUBLIC_REQUESTS_URL is set). The others are not connected yet and say so. */
+const REQUEST_FORMS = { 'richiesta-form': 'richiesta', 'video-form': 'videoassistenza' };
 const formShell = (id, inner, btn, done) => `<div class="error-summary" data-error-summary tabindex="-1" role="alert" hidden>
         <h3>Controlla questi campi</h3>
         <ul></ul>
       </div>
-      <form class="form" id="${id}" method="post" data-validate novalidate>
-        ${inner}
-        <p class="small">${T('Modulo non ancora collegato: in questa bozza non invia nulla.')}</p>
+      <form class="form" id="${id}" method="post" data-validate novalidate${REQUEST_FORMS[id] ? ` data-request="${REQUEST_FORMS[id]}"` : ''}>
+        ${inner}${REQUEST_FORMS[id] ? `
+        <div class="hp" aria-hidden="true"><label>Sito web <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>` : ''}
+        <p class="small" data-not-connected>${T('Modulo non ancora collegato: in questa bozza non invia nulla.')}</p>
         <div><button class="btn btn-ink" type="submit">${btn}</button></div>
+        <p class="form-fail" data-form-fail role="alert" hidden></p>
       </form>
       <p class="form-done" data-form-done tabindex="-1" role="status" hidden>${done}</p>`;
 const fText = (id, label, { hint, required, error, type = 'text', auto, opt } = {}) => `<div class="field">
@@ -465,7 +475,37 @@ page({
   main: `
   ${crumbs([['Home', ''], ['Contatti']])}
 
-  ${hero({ photo: 'contatti-hero-v4-ai', h1: 'Chiama o scrivi allo stesso numero, a qualsiasi ora.', actions: `${callBtn(true)}\n        ${waBtn()}` })}
+  ${hero({ h1: 'Chiama o scrivi allo stesso numero, a qualsiasi ora.', actions: `${callBtn(true)}\n        ${waBtn()}` })}
+
+  <!-- The form first: whoever opens Contatti came to leave a request (asked 2026-12-06) -->
+  ${section('richiesta', 'Lascia il numero: ti richiamiamo noi.', `<p class="measure" style="margin-top: var(--s3)">Per un lavoro che può aspettare. Se è un’emergenza in corso, chiama: è il modo più veloce.</p>
+      ${formShell('richiesta-form', `${fText('nome', 'Nome', { required: true, error: 'Scrivi il tuo nome', auto: 'name' })}
+        ${fText('telefono', 'Telefono', { required: true, error: 'Scrivi il numero a cui richiamarti', type: 'tel', auto: 'tel', hint: 'Ti richiamiamo a questo numero.' })}
+        ${fText('comune', 'Comune o zona', { opt: true, auto: 'address-level2', hint: 'Ad esempio Milano, zona Navigli.' })}
+        <div class="field">
+          <label for="servizio">Di cosa hai bisogno <span class="optional">(facoltativo)</span></label>
+          <select class="select" id="servizio" name="servizio">
+            <option value="">Scegli</option>
+${serviceOptions.map(o => `            <option>${o}</option>`).join('\n')}
+          </select>
+        </div>
+        <div class="field">
+          <label for="quando">Quando possiamo richiamarti <span class="optional">(facoltativo)</span></label>
+          <select class="select" id="quando" name="quando">
+            <option>Appena possibile</option><option>Mattina</option><option>Pomeriggio</option><option>Sera</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="problema">Cosa è successo <span class="optional">(facoltativo)</span></label>
+          <span class="hint" id="problema-hint">Il problema in poche parole, e da quando.</span>
+          <textarea class="textarea" id="problema" name="problema" aria-describedby="problema-hint"></textarea>
+        </div>
+        <div class="field">
+          <label for="foto">Foto del problema <span class="optional">(facoltativo)</span></label>
+          <span class="hint" id="foto-hint">Fino a 5 file: JPG, PNG o WEBP, massimo 3 MB ciascuno.</span>
+          <input class="file" id="foto" name="foto" type="file" accept="image/*" multiple aria-describedby="foto-hint">
+        </div>
+        ${privacyCheck('richiesta')}`, 'Richiedi una chiamata', `${T('Richiesta inviata. Ti richiamiamo entro … .')} Se è urgente chiama ora il <a class="fig" href="tel:+390280889678">02 8088 9678</a>.`)}`)}
 
   <section class="section" aria-labelledby="h-when">
     <div class="wrap">
@@ -494,34 +534,6 @@ page({
 
   ${X.contattiTell()}
 
-  ${section('richiesta', 'Non è urgente? Lascia il numero, ti richiamiamo.', `<p class="measure" style="margin-top: var(--s3)">Se è un’emergenza in corso, chiama: è il modo più veloce.</p>
-      ${formShell('richiesta-form', `${fText('nome', 'Nome', { required: true, error: 'Scrivi il tuo nome', auto: 'name' })}
-        ${fText('telefono', 'Telefono', { required: true, error: 'Scrivi il numero a cui richiamarti', type: 'tel', auto: 'tel', hint: 'Ti richiamiamo a questo numero.' })}
-        ${fText('comune', 'Comune o zona', { opt: true, auto: 'address-level2', hint: 'Ad esempio Milano, zona Navigli.' })}
-        <div class="field">
-          <label for="servizio">Di cosa hai bisogno <span class="optional">(facoltativo)</span></label>
-          <select class="select" id="servizio" name="servizio">
-            <option value="">Scegli</option>
-${serviceOptions.map(o => `            <option>${o}</option>`).join('\n')}
-          </select>
-        </div>
-        <div class="field">
-          <label for="quando">Quando possiamo richiamarti <span class="optional">(facoltativo)</span></label>
-          <select class="select" id="quando" name="quando">
-            <option>Appena possibile</option><option>Mattina</option><option>Pomeriggio</option><option>Sera</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="problema">Cosa è successo <span class="optional">(facoltativo)</span></label>
-          <span class="hint" id="problema-hint">Il problema in poche parole, e da quando.</span>
-          <textarea class="textarea" id="problema" name="problema" aria-describedby="problema-hint"></textarea>
-        </div>
-        <div class="field">
-          <label for="foto">Foto del problema <span class="optional">(facoltativo)</span></label>
-          <span class="hint" id="foto-hint">Fino a 5 file: JPG, PNG o WEBP, massimo 3 MB ciascuno.</span>
-          <input class="file" id="foto" name="foto" type="file" accept="image/*" multiple aria-describedby="foto-hint">
-        </div>
-        ${privacyCheck('richiesta')}`, 'Richiedi una chiamata', `${T('Richiesta inviata. Ti richiamiamo entro … .')} Se è urgente chiama ora il <a class="fig" href="tel:+390280889678">02 8088 9678</a>.`)}`)}
 
   ${section('other', 'Email, PEC e sede.', `<dl class="contact-lines">
         <div><dt>Email</dt><dd><a href="mailto:info@emergenzarisolta.eu">info@emergenzarisolta.eu</a></dd></div>
@@ -660,7 +672,7 @@ page({
   main: `
   ${crumbs([['Home', ''], ['Chi siamo', 'chi-siamo/'], ['Lavora con noi']])}
 
-  ${hero({ photo: 'careers-hero-portrait-v4-ai', h1: 'Cerchiamo tecnici per il pronto intervento a Milano.', lead: 'Idraulici, elettricisti, fabbri e altri sei mestieri. Bastano nome e telefono: se il profilo fa per noi, ti chiamiamo per conoscerci.' })}
+  ${hero({ photo: 'careers-hero-portrait-v4-ai', h1: 'Cerchiamo tecnici per il pronto intervento a Milano.', lead: 'Idraulici, elettricisti, fabbri e altri sei mestieri. Bastano nome e telefono: se il profilo fa per noi, ti chiamiamo per conoscerci.', actions: `<a class="btn btn-ink" href="#candidatura">Candidati</a>` })}
 
   ${O.lavoraRoles()}
 

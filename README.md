@@ -1,15 +1,15 @@
 # Emergenza Risolta: website
 
 Website of EMERGENZA RISOLTA SRL, pronto intervento in Milan and its province (emergenzarisolta.eu).
-Built with Next.js 16 (App Router) and React 19. Every page is prerendered: `npm run build` writes plain files into `out/`.
+Built with Next.js 16 (App Router) and React 19. It runs as a Next.js server (`npm run build`, then `npm start`). The 26 content pages are prerendered at build time; the blog and the guides come from the dashboard and are rebuilt while the site runs, at most once a minute.
 
 ## Run it
 
 ```
 npm install
 npm run dev        # http://localhost:3000, reloads as you edit
-npm run build      # writes the finished site into out/
-npm run preview    # serves out/ on http://localhost:4173
+npm run build      # builds the site into .next/
+npm start          # runs the built site (npm run preview: the same on http://localhost:4173)
 ```
 
 Node 20 or newer.
@@ -25,6 +25,20 @@ Node 20 or newer.
 | `public/` | Photos, films, logos, the ozone documents, the contact card. |
 | `scripts/` | `brand-graphics.js` redraws the link-preview picture and the icons from the client's logos (needs Edge or Chrome, and ffmpeg). |
 | `DESIGN.md` | The design system: colours, type, spacing, components. |
+
+## Blog and guides
+
+Posts are written, scheduled and published in the dashboard (repository `emergenza-risolta-app`, its Blog section). This site reads the live ones from the dashboard's public API:
+
+| Address | Page |
+|---|---|
+| `/blog`, `/guide` | the live posts of each section, newest first, and their categories |
+| `/blog/<slug>`, `/guide/<slug>` | one post: its picture, text, questions and the link to its service page |
+| `/blog/categoria/<slug>`, `/guide/categoria/<slug>` | the posts of one category |
+
+The code is `lib/blog.js` (reading the API), `lib/blog-routes.js` (the routes of a section) and `components/Blog.jsx` (the pages). Each page is cached and rebuilt at most once a minute, so a post planned for 9:00 is on the site by 9:01, and the same goes for `sitemap.xml`. The text of a post arrives as HTML written by the dashboard (`server/blog/body.py`), which escapes every word; the site prints it as it is.
+
+`BLOG_API_ORIGIN` says where the dashboard's API answers, as seen from this site's server (default `http://localhost:8000`). If it does not answer, the blog pages say so and the build still works.
 
 ## How a page is made
 
@@ -42,11 +56,13 @@ Fonts and icons are served from the site itself: nothing is requested from Googl
 
 ## Addresses
 
-Addresses have no trailing slash (`/servizi/idraulico`), as on the original site. `out/` holds `servizi/idraulico.html`: the host must serve it at the address without `.html`. Vercel, Netlify and Cloudflare Pages do this by themselves.
+Addresses have no trailing slash (`/servizi/idraulico`), as on the original site.
+
+Until 2026-12-06 the site was a static export (`out/`, plain files on any static host). The blog needs a running server, so the host must now run Node (`npm start`); see the dashboard's build plan.
 
 ## Still open before launch
 
-- The request forms are not connected to a server yet: they check the fields and stop.
+- The request forms of Contatti and Videoassistenza become a job in the dashboard's queue when `NEXT_PUBLIC_REQUESTS_URL` is set (the dashboard's `/api/public/requests/`; locally `http://localhost:8000/api/public/requests/` in `.env.local`, which git ignores). Without it they check the fields and stop, and say so. The dashboard accepts them only from the addresses in its `PUBLIC_FORM_ORIGINS`. Photos chosen in the form are not sent yet: the job says so and the office asks for them on WhatsApp. The careers, newsletter and review forms are not connected yet.
 - Cookie banner, the Accessibilità text and the English pages are not written.
 - Places marked `class="todo"` in the content are facts the client has not confirmed.
 

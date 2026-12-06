@@ -8,7 +8,7 @@ export default function Header() {
   return (
     <header className="header on-black">
       <div className="wrap">
-        <a className="logo" href="/"><img src="/assets/brand/wordmark-on-dark.svg" alt="Emergenza Risolta, home" width="153" height="52" /></a>
+        <a className="logo" href="/"><img src="/assets/brand/logo-long-on-dark.svg" alt="Emergenza Risolta, home" width="143" height="52" /></a>
 
         <nav className="nav" aria-label="Principale">
           <details data-menu="">
@@ -35,7 +35,14 @@ export default function Header() {
               <Fragment key={title}>
                 <h2>{title}</h2>
                 <ul>
-                  {list.map(([href, label]) => <li key={href}><a href={href}>{label}</a></li>)}
+                  {list.map(([href, label, icon]) => (
+                    <li key={href}>
+                      <a href={href} className={icon ? 'has-ic' : undefined}>
+                        {icon ? <span className="ic" aria-hidden="true"><Icon name={icon} /></span> : null}
+                        {label}
+                      </a>
+                    </li>
+                  ))}
                 </ul>
               </Fragment>
             ))}

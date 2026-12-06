@@ -1,8 +1,9 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  /* Every page is known at build time, so "npm run build" writes plain files into out/: they run on any static host.
-     "npm run dev" leaves this off, so an address that does not exist shows the not-found page instead of an error. */
-  output: process.env.NODE_ENV === 'production' ? 'export' : undefined,
+  /* The site runs as a Next.js server ("npm run build", then "npm start"). The 26 pages of
+     content/pages.json are still written once at build time; only the blog and the guides are
+     rebuilt while the site runs, at most once a minute, so a post planned in the dashboard
+     appears at its time without a new build. Until 2026-12-06 the site was a static export (out/). */
   images: { unoptimized: true }
 };
 

@@ -28,13 +28,13 @@ export const MAIN = [
 /* The phone menu starts from what has happened, not from the name of a trade. */
 export const MENU = [
   ['Cosa è successo?', [
-    ['/servizi/idraulico', 'Perde acqua'],
-    ['/servizi/fabbro-serramenti', 'Chiuso fuori casa'],
-    ['/servizi/elettricista', 'Salta la corrente'],
-    ['/servizi/spurghi', 'WC o scarico intasato'],
-    ['/servizi/cambio-gomma', 'Gomma forata'],
-    ['/servizi/disinfestazione', 'Vespe, topi, insetti'],
-    ['/pronto-intervento', 'Cosa fare subito, mentre aspetti']
+    ['/servizi/idraulico', 'Perde acqua', 'drop'],
+    ['/servizi/fabbro-serramenti', 'Chiuso fuori casa', 'key'],
+    ['/servizi/elettricista', 'Salta la corrente', 'lightning'],
+    ['/servizi/spurghi', 'WC o scarico intasato', 'toilet'],
+    ['/servizi/cambio-gomma', 'Gomma forata', 'tire'],
+    ['/servizi/disinfestazione', 'Vespe, topi, insetti', 'bug'],
+    ['/pronto-intervento', 'Cosa fare subito, mentre aspetti', 'first-aid']
   ]],
   ['Servizi', [
     ['/servizi', 'Tutti e nove i mestieri'],
@@ -50,6 +50,7 @@ export const FOOTER = [
   ['Su appuntamento', BOOKED],
   ['Aiuto', [
     ['/pronto-intervento', 'Pronto intervento: cosa fare subito'],
+    ['/guide', 'Guide: cosa fare se…'],
     ['/prezzi', 'Prezzi'],
     ['/zone-servite', 'Zone servite'],
     ['/contatti', 'Contatti']
@@ -58,6 +59,7 @@ export const FOOTER = [
     ['/chi-siamo', 'Chi siamo'],
     ['/lavora-con-noi', 'Lavora con noi'],
     ['/news', 'News'],
+    ['/blog', 'Blog'],
     ['/recensioni', 'Recensioni']
   ]],
   ['Legale', [
