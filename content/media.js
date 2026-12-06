@@ -148,12 +148,12 @@ const film = (file, poster, label, desc, w = 1080, h = 1080, cls = '') => {
    Client decision, December 2026: it starts by itself and loops, silent, with no button. It is decoration beside the
    words, so it is hidden from screen readers; a tap pauses it, and it stays on its poster for a visitor who asked
    for less motion (lib/enhance.js).
-   On a phone (under 900 px) the same place shows `film`, the trade's film with its words, between the headline and
+   On a phone (under 720 px) the same place shows `film`, the trade's film with its words, between the headline and
    the buttons (client decision, the same month); what it says the page says in text around it. */
 const heroFilm = (slug, film = `${slug}-it`, poster = `${slug}-poster-it`) => `<div class="hero-blend" aria-hidden="true">
           <div class="film-frame" style="--poster:url('/assets/photos/${slug}-hero-poster-it.webp');--poster-phone:url('/assets/photos/${poster}.webp')">
             <video autoplay muted loop playsinline preload="metadata" tabindex="-1" width="960" height="720">
-              <source media="(max-width: 899px)" src="assets/video/${film}.mp4" type="video/mp4">
+              <source media="(max-width: 719px)" src="assets/video/${film}.mp4" type="video/mp4">
               <source src="assets/video/${slug}-hero-it.mp4" type="video/mp4">
             </video>
           </div>

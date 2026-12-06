@@ -686,6 +686,8 @@ img.doc { width: 100%; max-width: 20rem; height: auto; border: 1px solid var(--l
    Client decision, December 2026 (the type rules ban hero video, autoplay and gradients by default). On a wide
    screen the film has no frame and no button: it runs to the edge of the screen, loops silently, and a mask fades
    it out towards the words. That film has no words of its own: content/media.js, heroFilm.
+   The two columns start at 720 px, not at the site's 900: the client looks at the site in windows about 800 px
+   wide and expects the wide layout there. Under 720 px it is a phone.
    A phone cannot hold two columns. Client decision, the same month: there the order is headline, film, buttons,
    and the film is the trade's film with its words, whole, from edge to edge (the same <video> gets it
    through a <source media>). The words of the first screen are one block in the markup, so on a phone that block
@@ -693,7 +695,7 @@ img.doc { width: 100%; max-width: 20rem; height: auto; border: 1px solid var(--l
    The still shown before the film starts is the frame's background, one for each film. */
 .page-hero.with-film { position: relative; overflow: hidden; }
 .hero-blend video { display: block; width: 100%; height: 100%; object-fit: cover; }
-@media (max-width: 899.98px) {
+@media (max-width: 719.98px) {
   .page-hero.with-film .hero-grid, .first.with-film .first-grid { display: flex; flex-direction: column; gap: 0; }
   .page-hero.with-film .hero-grid > div:first-child, .first.with-film .promise { display: contents; }
   .hero-blend { order: 1; margin: var(--s5) calc(-1 * var(--gutter)) 0; }
@@ -708,7 +710,7 @@ img.doc { width: 100%; max-width: 20rem; height: auto; border: 1px solid var(--l
   .first.with-film .promise > .actions, .first.with-film .promise > .fee-now { order: 2; }
   .first.with-film .problems { order: 3; margin-top: var(--s7); }
 }
-@media (min-width: 900px) {
+@media (min-width: 720px) {
   .page-hero.with-film { padding-top: var(--s6); }
   .page-hero.with-film .hero-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: stretch; min-height: 30rem; }
   .page-hero.with-film .hero-grid > div:first-child { position: relative; z-index: 1; align-self: center; }
@@ -725,7 +727,7 @@ img.doc { width: 100%; max-width: 20rem; height: auto; border: 1px solid var(--l
    "Cosa si è rotto?" moves under them and takes the whole width, three across. On a phone: headline, the film
    with its words, buttons, then the list (the rules are in the block above). */
 .first.with-film { position: relative; overflow: hidden; }
-@media (min-width: 900px) {
+@media (min-width: 720px) {
   .first.with-film { padding-top: 0; }
   .first.with-film .first-grid { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: stretch; row-gap: var(--s7); }
   .first.with-film .promise { position: relative; z-index: 1; grid-column: 1; grid-row: 1; padding-block: var(--s7) var(--s6); }
