@@ -196,7 +196,7 @@
       "sound": false,
       "captions": false,
       "label": "Emergenza Risolta in 34 secondi",
-      "desc": "Animazione senza audio, 34 secondi. Su fondo nero, un orologio segna le 2:40 e una chiave prova a girare nella serratura, senza riuscirci. La scritta dice «La chiave non gira.» Il fondo diventa bianco: compare il numero 02 8088 9678 e un pulsante rosso con una cornetta; la chiamata viene presa e la scritta dice «Risponde una persona.» Poi, su fondo nero, la scritta «Uscita a prezzo fisso.» e tre righe con il prezzo dell’uscita, IVA inclusa: giorno 61 euro, sera 97,60 euro, notte 122 euro; la riga della notte è segnata «Adesso». Su fondo bianco, due riquadri: nel primo il simbolo dell’euro con un segno di spunta e la scritta «Prima il prezzo.», nel secondo una chiave inglese che si muove e la scritta «Poi il lavoro.» Su fondo nero, nove riquadri con i simboli dei nove mestieri e la scritta «Nove mestieri.»; i riquadri si uniscono in un solo riquadro rosso con una cornetta e la scritta diventa «Un numero.» Su fondo bianco, un segnaposto rosso su Milano con due cerchi intorno e la scritta «Milano e provincia.», poi un quadrante con il sole e la luna e la scritta «Giorno e notte.» Alla fine, su fondo nero, il logo Emergenza Risolta e il numero 02 8088 9678."
+      "desc": "Animazione senza audio, 34 secondi. Su fondo nero, una serratura con le chiavi appese: la chiave rossa prova a girare e si blocca, e accanto un orologio segna le 2:40. La scritta dice «La chiave non gira.» Il fondo diventa bianco: un telefono rosso mostra la chiamata al numero 02 8088 9678, squilla e la chiamata viene presa; la scritta dice «Risponde una persona.» Poi, su fondo nero, la scritta «Uscita a prezzo fisso.» e tre righe con il prezzo dell’uscita, IVA inclusa: giorno, dalle 8 alle 19, 61,00 euro; sera, dalle 19 alle 24, 97,60 euro; notte, dalle 0 alle 8, 122,00 euro; la riga della notte è segnata «Adesso · 2:40». Su fondo bianco, una scheda con il prezzo dell’uscita di notte e la scritta «Prima il prezzo.»; poi la scheda esce e compare, in bianco e nero su un cerchio rosso, il fabbro al lavoro sul cilindro di una porta, con la scritta «Poi il lavoro.» Su fondo nero, nove riquadri con gli oggetti dei nove mestieri in movimento e la scritta «Nove mestieri.»; i riquadri si chiudono in un riquadro rosso con il numero e la scritta «Un numero.» Su fondo bianco, un orologio da parete segna le 2:40 e poi le lancette fanno il giro di un giorno intero; scritte: «Milano e provincia.» e «Giorno e notte.» Alla fine, sulla serratura aperta, il nome Emergenza Risolta e il numero 02 8088 9678. Serratura, telefono, orologio e oggetti sono modelli 3D; il fabbro è una fotografia reale."
     },
     "idraulico-it": {
       "w": 1280,
@@ -204,7 +204,7 @@
       "sound": false,
       "captions": false,
       "label": "Filmato: Idraulico",
-      "desc": "Animazione senza audio, 17 secondi. Su fondo nero, un tubo con un raccordo da cui cadono gocce: sul pavimento si allarga una pozza. La scritta dice «Il raccordo perde.» Il fondo diventa bianco: la leva della valvola gira e le gocce si fermano. Scritte: «Chiudi la valvola.», «Chiama.», «Il prezzo lo senti prima.», con un cartellino rosso con il simbolo dell’euro. Poi un quadrante di 24 ore, prima su fondo bianco con il sole in alto e poi su fondo nero con la luna in alto, con una goccia al centro e le scritte «Idraulico urgente a Milano.» e «Giorno e notte.»"
+      "desc": "Animazione senza audio, 17 secondi. Su fondo nero, il sifone cromato sotto un lavabo: dal raccordo di ottone si forma una goccia, scende lungo la curva e cade; sul pavimento si allarga una pozza e sotto il raccordo c’è una luce color ambra. La scritta dice «Il raccordo perde.» Il fondo diventa bianco: la leva rossa della valvola gira di un quarto e la goccia si ferma. Compare, in bianco e nero su un cerchio rosso, l’idraulico con un sifone tra le mani. Scritte: «Chiudi la valvola.», «Chiama.», «Il prezzo lo senti prima.» Poi, di nuovo su fondo nero, una chiave stringe il raccordo, la luce ambra si spegne e un panno asciuga la pozza. Scritte: «Idraulico urgente a Milano.» e «Giorno e notte.» Alla fine il nome Emergenza Risolta e il numero 02 8088 9678. Sifone, valvola e chiave sono modelli 3D; l’idraulico è una fotografia reale."
     },
     "elettricista-it": {
       "w": 1280,
@@ -212,7 +212,7 @@
       "sound": false,
       "captions": false,
       "label": "Filmato: Elettricista",
-      "desc": "Animazione senza audio, 17 secondi. Una lampada accesa e un quadro elettrico su fondo bianco. Un interruttore scatta: il fondo diventa nero, la lampada si spegne e l’interruttore scattato resta color ambra. La scritta dice «Salta la corrente.» Poi, su fondo bianco, una presa con un cavo rovinato e un triangolo di avvertimento. Scritte: «Non toccare prese e fili.», «Chiama.», «Il prezzo lo senti prima.» Poi un quadrante di 24 ore, prima su fondo bianco con il sole in alto e poi su fondo nero con la luna in alto, con un fulmine al centro e le scritte «Elettricista urgente a Milano.» e «Giorno e notte.»"
+      "desc": "Animazione senza audio, 17 secondi. Su fondo nero, un piccolo quadro elettrico a parete con l’interruttore generale dalla leva rossa e, accanto, una lampadina accesa che dondola. La lampadina trema, la leva rossa scatta verso il basso e la luce si spegne: intorno alla leva resta una luce color ambra. La scritta dice «Salta la corrente.» Il fondo diventa bianco e compare, in bianco e nero su un cerchio rosso, l’elettricista di spalle con un interruttore e un cacciavite in mano. Scritte: «Non toccare prese e fili.», «Chiama.», «Il prezzo lo senti prima.» Poi, di nuovo al buio, la leva rossa torna su, la luce ambra si spegne e la lampadina si riaccende. Scritte: «Elettricista urgente a Milano.» e «Giorno e notte.» Alla fine il nome Emergenza Risolta e il numero 02 8088 9678. Quadro e lampadina sono modelli 3D; l’elettricista è una fotografia reale."
     },
     "fabbro-serramenti-it": {
       "w": 1280,
@@ -220,7 +220,7 @@
       "sound": false,
       "captions": false,
       "label": "Filmato: Fabbro e serramenti",
-      "desc": "Animazione senza audio, 17 secondi. Su fondo nero, una chiave infilata nella serratura di una porta: prova a girare tre volte e non gira. La scritta dice «2:40. Chiuso fuori.» Il fondo diventa bianco e sopra la chiave compare un triangolo di avvertimento. Scritte: «Non forzarla.», «Chiama.», «Il prezzo lo senti prima.», con un cartellino rosso con il simbolo dell’euro. Poi un quadrante di 24 ore, prima su fondo bianco con il sole in alto e poi su fondo nero con la luna in alto, con una chiave al centro e le scritte «Fabbro urgente a Milano.» e «Giorno e notte.»"
+      "desc": "Animazione senza audio, 17 secondi. Su fondo nero, una serratura con tre chiavi appese a un anello: la chiave rossa gira un poco e si blocca, per tre volte, e intorno al cilindro si accende un anello color ambra. La scritta dice «2:40. Chiuso fuori.» Il fondo diventa bianco e compare, in bianco e nero su un cerchio rosso, il fabbro al lavoro sul cilindro di una porta. Scritte: «Non forzarla.», «Chiama.», «Il prezzo lo senti prima.» Poi, di nuovo su fondo nero, la chiave gira fino in fondo, l’anello ambra si spegne e la porta si apre su un ingresso illuminato. Scritte: «Fabbro urgente a Milano.» e «Giorno e notte.» Alla fine il nome Emergenza Risolta e il numero 02 8088 9678. Serratura e chiavi sono modelli 3D; il fabbro è una fotografia reale."
     },
     "spurghi-it": {
       "w": 1280,
@@ -228,7 +228,7 @@
       "sound": false,
       "captions": false,
       "label": "Filmato: Spurghi",
-      "desc": "Animazione senza audio, 17 secondi. Su fondo nero, un lavandino visto in sezione: il rubinetto è aperto, l’acqua sale e nel sifone c’è un’ostruzione color ambra. La scritta dice «L’acqua non scende.» Il fondo diventa bianco: il rubinetto si chiude e il getto si ferma. Scritte: «Non versare altra acqua.», «Chiama.», «Il prezzo lo senti prima.» Poi un quadrante di 24 ore, prima su fondo bianco con il sole in alto e poi su fondo nero con la luna in alto, e le scritte «Spurghi a Milano.» e «Giorno e notte.»"
+      "desc": "Animazione senza audio, 17 secondi. Su fondo nero, un lavabo di ceramica bianca con il rubinetto a muro dalla leva rossa: il rubinetto è aperto, l’acqua torbida sale con la schiuma che gira in superficie e intorno allo scarico c’è una luce color ambra. La scritta dice «L’acqua non scende.» Il fondo diventa bianco: la leva rossa si chiude e il getto si ferma. Compare, in bianco e nero su un cerchio rosso, il tecnico di spalle che guarda lo schermo della telecamera per la videoispezione. Scritte: «Non versare altra acqua.», «Chiama.», «Il prezzo lo senti prima.» Poi, di nuovo su fondo nero, la luce ambra si spegne, l’acqua scende girando e il lavabo resta vuoto e pulito. Scritte: «Spurghi a Milano.» e «Giorno e notte.» Alla fine il nome Emergenza Risolta e il numero 02 8088 9678. Lavabo e rubinetto sono modelli 3D; il tecnico è una fotografia reale."
     },
     "cambio-gomma-it": {
       "w": 1280,
@@ -236,7 +236,7 @@
       "sound": false,
       "captions": false,
       "label": "Filmato: Cambio gomma",
-      "desc": "Animazione senza audio, 17 secondi. Su fondo nero, la ruota di un’auto si sgonfia e si appoggia a terra. Scritte: «Gomma a terra.», poi «Quattro frecce. Giubbotto.», mentre due frecce color ambra lampeggiano. Il fondo diventa bianco: compare un segnaposto rosso e la scritta «Ti raggiungiamo dove sei.»; l’auto è sul cric, si monta il ruotino e i cinque bulloni si stringono uno dopo l’altro. La scritta dice «Montiamo il tuo ruotino.» Poi un quadrante di 24 ore, prima su fondo bianco con il sole in alto e poi su fondo nero con la luna in alto, con una ruota al centro e le scritte «Cambio gomma a Milano.» e «Giorno e notte.»"
+      "desc": "Animazione senza audio, 17 secondi. Su fondo nero, la ruota anteriore di un’auto grigia, con la pinza del freno rossa dietro i raggi: la gomma si sgonfia e l’auto si abbassa sul cerchio. Le frecce color ambra cominciano a lampeggiare. Scritte: «Gomma a terra.», poi «Quattro frecce. Giubbotto.» Il fondo diventa bianco: l’auto è sul cric, la ruota con la gomma a terra viene sfilata, per un momento si vedono il disco e la pinza rossa, poi viene montato il ruotino e i cinque dadi si avvitano. Scritte: «Ti raggiungiamo dove sei.», poi «Montiamo il tuo ruotino.» Poi, di nuovo su fondo nero, la chiave a croce stringe i dadi a stella, il cric scende, l’auto si appoggia sul ruotino e le frecce si spengono. Scritte: «Cambio gomma a Milano.» e «Giorno e notte.» Alla fine il nome Emergenza Risolta e il numero 02 8088 9678. Tutto è modellato in 3D."
     },
     "disinfestazione-it": {
       "w": 1280,
@@ -244,7 +244,7 @@
       "sound": false,
       "captions": false,
       "label": "Filmato: Disinfestazione",
-      "desc": "Animazione senza audio, 17 secondi. Su fondo nero, una fila di formiche scende dalla finestra e cammina sul piano della cucina fino a un barattolo. La scritta dice «Dalla finestra alla cucina.» Il fondo diventa bianco: una lente rossa si ferma sulla fila e la ingrandisce. Scritte: «Dicci cosa hai visto.», poi «Ti spieghiamo come interveniamo.» Poi un quadrante di 24 ore, prima su fondo bianco con il sole in alto e poi su fondo nero con la luna in alto, con un insetto al centro e le scritte «Disinfestazione a Milano.» e «Vespe, topi, insetti.»"
+      "desc": "Animazione senza audio, 17 secondi. Su fondo nero, un pezzo di cucina: piastrelle bianche, un piano di lavoro, una finestra socchiusa e un barattolo di zucchero con il tappo rosso. Una piastrella è rotta all’angolo della finestra e la fessura ha una luce color ambra: da lì esce una fila di formiche che segue le fughe, scende sul piano e gira intorno al barattolo. La scritta dice «Dalla finestra alla cucina.» Il fondo diventa bianco: entra una lancia che riempie la fessura di schiuma bianca, la luce ambra si spegne, non escono più formiche e le ultime se ne vanno. Scritte: «Dicci cosa hai visto.», poi «Ti spieghiamo come interveniamo.» Poi, di nuovo su fondo nero, la piastrella è nuova e il piano è pulito: la finestra si chiude e la maniglia scende. Scritte: «Disinfestazione a Milano.» e «Vespe, topi, insetti.» Alla fine il nome Emergenza Risolta e il numero 02 8088 9678. Tutto è modellato in 3D."
     },
     "climatizzazione-it": {
       "w": 1280,
@@ -252,7 +252,7 @@
       "sound": false,
       "captions": false,
       "label": "Filmato: Climatizzazione",
-      "desc": "Animazione senza audio, 17 secondi. Su fondo nero, un condizionatore soffia aria calda, disegnata color ambra, e la colonnina di un termometro sale. La scritta dice «Non raffredda.» Il fondo diventa bianco: la spia si spegne e l’aria si ferma. Scritte: «Spegnilo.», «Raccontaci cosa fa.», con un fumetto di chi sta scrivendo, poi «Per un guasto, chiama.» Poi un quadrante di 24 ore, prima su fondo bianco con il sole in alto e poi su fondo nero con la luna in alto, con un fiocco di neve al centro e le scritte «Condizionatori a Milano.» e «Riparazione, ricarica, installazione.»"
+      "desc": "Animazione senza audio, 17 secondi. Su fondo nero, un condizionatore a parete acceso che non funziona: l’aletta trema, i nastri legati alla bocchetta restano fermi, la spia è color ambra e, nel termometro appeso sotto, la colonnina rossa sale. La scritta dice «Non raffredda.» Il fondo diventa bianco: la spia si spegne e l’aletta si chiude; poi il frontale si alza e i due filtri, coperti di polvere, vengono sfilati. Scritte: «Spegnilo.», «Raccontaci cosa fa.», poi «Per un guasto, chiama.» Poi, di nuovo su fondo nero, si accende la spia bianca, l’aletta si apre, i nastri si alzano nell’aria e la colonnina rossa scende. Scritte: «Condizionatori a Milano.» e «Riparazione, ricarica, installazione.» Alla fine il nome Emergenza Risolta e il numero 02 8088 9678. Tutto è modellato in 3D."
     },
     "carpenteria-metallica-it": {
       "w": 1280,
@@ -260,7 +260,7 @@
       "sound": false,
       "captions": false,
       "label": "Filmato: Carpenteria metallica",
-      "desc": "Animazione senza audio, 17 secondi. Su fondo nero, un cancello di ferro: la cerniera in alto si rompe e il cancello resta appeso, inclinato. La scritta dice «La cerniera è rotta.» Il fondo diventa bianco. Scritte: «Non forzarlo.», poi «Mandaci una foto.», mentre un mirino rosso inquadra la cerniera rotta e ne esce una fotografia con un segno di spunta, poi «Ti diciamo come procedere.» Poi un quadrante di 24 ore, prima su fondo bianco con il sole in alto e poi su fondo nero con la luna in alto, con un martello al centro e le scritte «Cancelli, inferriate, ringhiere.» e «Riparati o su misura.»"
+      "desc": "Animazione senza audio, 17 secondi. Su fondo nero, un cancello di ferro battuto tra due pilastri, con il chiavistello rosso: il perno della cerniera in alto si spezza, il cancello cade sull’angolo e resta appeso, inclinato; il perno rotto ha una luce color ambra. La scritta dice «La cerniera è rotta.» Il fondo diventa bianco: davanti al cancello sale un telefono, la messa a fuoco passa sul suo schermo e il telefono fotografa la cerniera rotta. Scritte: «Non forzarlo.», «Mandaci una foto.», poi «Ti diciamo come procedere.» Poi, di nuovo su fondo nero, la cerniera è saldata: il cancello si chiude dritto e il chiavistello rosso scende nel suo fermo. Scritte: «Cancelli, inferriate, ringhiere.» e «Riparati o su misura.» Alla fine il nome Emergenza Risolta e il numero 02 8088 9678. Tutto è modellato in 3D."
     },
     "sgombero-it": {
       "w": 1280,
@@ -268,7 +268,7 @@
       "sound": false,
       "captions": false,
       "label": "Filmato: Sgombero",
-      "desc": "Animazione senza audio, 17 secondi. Su fondo nero, una cantina: un armadio, un materasso e scatoloni che si impilano fino a riempirla. La scritta dice «Una cantina piena.» Il fondo diventa bianco: compare un foglio con il preventivo e un segno di spunta. Scritte: «Prima il preventivo.», poi «Poi decidi tu.», mentre le cose escono una dopo l’altra e la cantina resta vuota. Poi un quadrante di 24 ore, prima su fondo bianco con il sole in alto e poi su fondo nero con la luna in alto, con un furgone al centro e le scritte «Sgombero a Milano.» e «Case, cantine, uffici.»"
+      "desc": "Animazione senza audio, 17 secondi. Su fondo nero, l’angolo di una cantina sotto una lampadina color ambra: un armadio, un materasso e degli scatoloni; altri scatoloni e una poltrona rossa scendono sul mucchio finché è pieno. La scritta dice «Una cantina piena.» Il fondo diventa bianco: davanti al mucchio sale una cartellina con il foglio del preventivo e la messa a fuoco passa sul foglio; poi la cartellina scende e le cose escono una dopo l’altra, finché l’angolo resta vuoto. Scritte: «Prima il preventivo.», poi «Poi decidi tu.» Poi, di nuovo su fondo nero, l’angolo è vuoto: la luce del giorno entra da una finestra e una scopa con il manico rosso viene appoggiata al muro. Scritte: «Sgombero a Milano.» e «Case, cantine, uffici.» Alla fine il nome Emergenza Risolta e il numero 02 8088 9678. Tutto è modellato in 3D."
     }
   },
   "focus": {
