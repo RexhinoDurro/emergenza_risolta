@@ -58,6 +58,7 @@ export default function Translate() {
 
   async function toggle() {
     const next = lang === 'en' ? 'it' : 'en';
+    if (next === 'en') window.erTrack?.('inglese'); /* Statistiche: English chosen (lib/enhance.js) */
     setBusy(true);
     setChoice(next);
     try {
