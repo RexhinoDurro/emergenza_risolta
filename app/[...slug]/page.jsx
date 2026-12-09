@@ -21,7 +21,7 @@ export default async function ContentPage({ params }) {
   if (!page) notFound();
   return (
     <>
-      {(page.ld ?? []).map((item, index) => (
+      {[].concat(page.ld ?? []).map((item, index) => (
         <script key={index} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(item).replace(/</g, '\\u003c') }} />
       ))}
       <SiteShell page={page} />

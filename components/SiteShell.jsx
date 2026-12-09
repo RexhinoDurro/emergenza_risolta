@@ -12,7 +12,9 @@ const NO_STRIP = new Set(['privacy', 'cookie', 'videoassistenza/termini', 'acces
 
 /* The page's HTML, with the blog strip (a live component) where the HTML marks it, or at the end.
    The HTML around it sits in wrappers with display: contents, so the sections stay direct children of <main>. */
-function Content({ html, slug }) {
+function Content({ html, slug, lang }) {
+  /* The blog is written in Italian: the English pages leave it out. */
+  if (lang === 'en') return <main id="main" dangerouslySetInnerHTML={{ __html: html.replace(new RegExp(STRIP.source, 'g'), '') }} />;
   const parts = html.split(STRIP); // [html, trade?, html, ...]
   const tail = parts.length === 1 && !NO_STRIP.has(slug);
   if (parts.length === 1 && !tail) return <main id="main" dangerouslySetInnerHTML={{ __html: html }} />;
@@ -32,15 +34,17 @@ function Content({ html, slug }) {
    Links are plain <a> on purpose: each page loads as a document, so lib/enhance.js always finds a fresh page.
    Every page ends with the black "Come funziona" band before the footer (2026-12-09). */
 export default function SiteShell({ page, children }) {
+  /* English pages (/en/...) carry lang 'en' and the address of their Italian twin (alt); Italian pages, of their English one. */
+  const lang = page.lang === 'en' ? 'en' : 'it';
   return (
-    <>
-      <a className="skip" href="#main">Vai al contenuto</a>
-      <Header />
+    <div lang={lang} style={{ display: 'contents' }}>
+      <a className="skip" href="#main">{lang === 'en' ? 'Skip to content' : 'Vai al contenuto'}</a>
+      <Header lang={lang} alt={page.alt} />
       {/* The blog pages are written in JSX (children); every other page is HTML. */}
-      {children ? <main id="main">{children}</main> : <Content html={page.html} slug={page.slug} />}
-      <HowItWorks wa={page.wa} />
-      <Footer wa={page.wa} />
-      <BottomBar wa={page.wa} slug={page.slug} />
-    </>
+      {children ? <main id="main">{children}</main> : <Content html={page.html} slug={page.slug} lang={lang} />}
+      <HowItWorks wa={page.wa} lang={lang} />
+      <Footer wa={page.wa} lang={lang} />
+      <BottomBar wa={page.wa} slug={page.slug} lang={lang} />
+    </div>
   );
 }

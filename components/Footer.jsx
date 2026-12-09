@@ -1,16 +1,19 @@
-import { FOOTER, TEL_HREF, TEL_SHOWN } from './nav';
+import { FOOTER, FOOTER_EN, TEL_HREF, TEL_SHOWN } from './nav';
 
-export default function Footer({ wa }) {
+export default function Footer({ wa, lang = 'it' }) {
+  const en = lang === 'en';
   return (
     <footer className="footer on-black">
       <div className="wrap">
         <div className="footer-call">
           <a className="num" href={TEL_HREF}>{TEL_SHOWN}</a>
-          <p>Rispondiamo 24 ore su 24, tutti i giorni. Lo stesso numero è su <a href={wa}>WhatsApp</a>.</p>
+          {en
+            ? <p>We answer 24 hours a day, every day. The same number is on <a href={wa}>WhatsApp</a>.</p>
+            : <p>Rispondiamo 24 ore su 24, tutti i giorni. Lo stesso numero è su <a href={wa}>WhatsApp</a>.</p>}
         </div>
 
-        <nav className="footer-nav" aria-label="Tutte le pagine">
-          {FOOTER.map(([title, list, cls]) => (
+        <nav className="footer-nav" aria-label={en ? 'All pages' : 'Tutte le pagine'}>
+          {(en ? FOOTER_EN : FOOTER).map(([title, list, cls]) => (
             <div key={title} className={cls}>
               <h2>{title}</h2>
               <ul>
@@ -21,7 +24,9 @@ export default function Footer({ wa }) {
         </nav>
 
         <div className="company">
-          <p><strong>EMERGENZA RISOLTA SRL</strong> · Sede legale: Via Giuseppe Mazzini 3/A, 20063 Cernusco sul Naviglio (MI) · P.IVA e C.F. 14625640967 · REA MI-2796707, Registro Imprese di Milano Monza Brianza Lodi · <span className="todo">Capitale sociale € … i.v.</span></p>
+          {en
+            ? <p><strong>EMERGENZA RISOLTA SRL</strong> · Registered office: Via Giuseppe Mazzini 3/A, 20063 Cernusco sul Naviglio (MI) · VAT and tax no. 14625640967 · REA MI-2796707, Companies Register of Milano Monza Brianza Lodi · <span className="todo">Share capital € … fully paid</span></p>
+            : <p><strong>EMERGENZA RISOLTA SRL</strong> · Sede legale: Via Giuseppe Mazzini 3/A, 20063 Cernusco sul Naviglio (MI) · P.IVA e C.F. 14625640967 · REA MI-2796707, Registro Imprese di Milano Monza Brianza Lodi · <span className="todo">Capitale sociale € … i.v.</span></p>}
           <p>PEC <a href="mailto:emergenzarisoltasrl@pec.it">emergenzarisoltasrl@pec.it</a> · <a href="mailto:info@emergenzarisolta.eu">info@emergenzarisolta.eu</a></p>
         </div>
       </div>

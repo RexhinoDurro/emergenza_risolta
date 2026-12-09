@@ -1,0 +1,160 @@
+0|Emergency call-out in Milan, 24 hours a day: nine trades, one number
+1|Plumber, electrician, locksmith, drain cleaning and five more trades in Milan and its province, day and night. Fixed-price call-out from € 61.00 VAT included, the price of the work given before starting, always an invoice.
+2|Nine trades, one number.
+3|Always available.
+4|Emergency call-out in Milan and its province. At night a person answers, not an answering machine.
+5|Call
+6|Write on WhatsApp
+7|Copy number
+8|What broke?
+9|Water leaking
+10|Plumber
+11|Locked out
+12|Locksmith
+13|Power keeps tripping
+14|Electrician
+15|Toilet or drain blocked
+16|Plumber, drain cleaning
+17|Septic tank full
+18|Drain cleaning
+19|Shutter or roller door stuck
+20|Locksmith, windows and doors
+21|Flat tyre
+22|Tyre change, with your spare wheel
+23|Wasps, rats, insects
+24|Pest control
+25|Air conditioner not working
+26|Air conditioning
+27|Gate or railing to repair
+28|Metalwork
+29|House or cellar to clear
+30|Property clearance
+31|I don’t know, or it’s something else
+32|Call or send a photo on WhatsApp
+33|Smell of gas or burning? Get out, don’t touch the switches and call
+34|Already know who you need? Go to the service.
+35|Leaks, burst pipes, blocked drains
+36|for Plumber, 02 8088 9678
+37|See the service
+38|: Plumber
+39|No power, the trip switch keeps going, short circuits
+40|for Electrician, 02 8088 9678
+41|: Electrician
+42|Locked out, jammed locks and shutters
+43|for Locksmith, windows and doors, 02 8088 9678
+44|: Locksmith, windows and doors
+45|Full septic tanks, slow drains, bad smells from drains
+46|for Drain cleaning, 02 8088 9678
+47|: Drain cleaning
+48|Tyre change
+49|Flat tyre: we fit your spare wheel
+50|for Tyre change, 02 8088 9678
+51|: Tyre change
+52|Wasps, rats, cockroaches, bed bugs
+53|for Pest control, 02 8088 9678
+54|: Pest control
+55|Not cooling, leaking water, gas recharge, installation
+56|for Air conditioning, 02 8088 9678
+57|: Air conditioning
+58|Gates, window bars, railings, welding
+59|for Metalwork, 02 8088 9678
+60|: Metalwork
+61|Houses, cellars, offices: site visit and quote
+62|for Property clearance, 02 8088 9678
+63|: Property clearance
+64|How we work.
+65|A locksmith with a head torch adjusts the frame of a security door
+66|The price before we start
+67|We tell you the price of the work after seeing it on site, before starting.
+68|Always an invoice
+69|After the work you always get an invoice.
+70|At night, a person
+71|At night a person answers, not an answering machine.
+72|You know who is coming
+73|We tell you who we’re sending and when they’ll arrive.
+74|A technician in a black uniform, next to the van, guides a customer on a video call from a smartphone
+75|By appointment
+76|Video assistance: a technician looks at the fault with you.
+77|For a small problem, or to show us the fault before a call-out. On a video call, from your phone.
+78|You send the request.
+79|Describe the problem, add a few photos and tell us when you’re free.
+80|We call you back.
+81|We set the day, the time and the app, and tell you beforehand whether there is a cost and how much.
+82|The video call.
+83|A technician looks at the problem with you and tells you what to do.
+84|Not for an emergency in progress, such as water pouring out or being locked out: call.
+85|Request video assistance
+86|Emergenza Risolta at a glance
+87|day and night, 7 days a week
+88|trades, one single number
+89|towns: Milan and its province
+90|daytime call-out, VAT included
+91|Call straight away in these cases. For the rest a photo is enough.
+92|Call straight away if
+93|Water is coming out and won’t stop.
+94|You’re locked out of your home.
+95|The power is off in the whole house.
+96|The drains are backing up.
+97|It can wait if
+98|A dripping tap or a shutter that doesn’t run smoothly.
+99|A job to schedule: air conditioner, gate, clearance.
+100|You don’t know if it’s urgent: send a photo, we’ll tell you.
+101|If in doubt
+102|send a photo on WhatsApp
+103|, or
+104|leave your number and we’ll call you back
+105|We come to Milan and to all 133 towns in the province.
+106|Check your town
+107|For Milan city, type Milano.
+108|E.g. Segrate
+109|Check
+110|All the towns we serve
+111|. Outside the province? Call us: we’ll tell you straight away whether we can come.
+112|Map: Cernusco sul Naviglio, Milan and the province
+113|Loading the map…
+114|Cernusco sul Naviglio, Milan and the whole province.
+115|Open in Google Maps
+116|A technician in a protective suit, mask and gloves switches on the ozone generator on the living-room rug
+117|Ozone sanitising and odour treatment.
+118|Against bad smells, mould and microbial contamination, with professional ozone generators and trained staff.
+119|Bad smells
+120|Mould
+121|Bacteria and viruses
+122|Homes, offices, premises
+123|Vehicles
+124|Fabrics and upholstery
+125|The generator
+126|Ozocid 400 by IWM, CE marked, with digital timer
+127|The technician
+128|Trained on the IWM course for the Ozocid 400 (April 2026)
+129|Find out about ozone sanitising
+130|Ask for an appointment
+131|Before you call
+132|How much does it cost at night?
+133|From midnight to
+134|the call-out costs
+135|VAT included. From
+136|to midnight
+137|. During the day
+138|Public holidays use the same time bands.
+139|And if I’m not happy with the price of the work?
+140|You decide: the technician doesn’t start without your yes.
+141|If you say no, you only pay the call-out, with an invoice.
+142|What should I tell you when I call?
+143|Where you are: street, number, town, floor and buzzer. Then what happened and since when. If water or electricity is involved, say so straight away.
+144|A photo on WhatsApp helps us send the technician already prepared.
+145|How do I pay?
+146|Card, debit card or bank transfer.
+147|The invoice always arrives.
+148|Do you speak English?
+149|The easiest way is to write to us on WhatsApp in English: send your address and a photo of the problem.
+150|Our phone line also answers in English.
+151|Emergency call-out services in Milan: nine trades, one number
+152|Plumber, electrician, locksmith, drain cleaning, tyre change, pest control, air conditioning, metalwork and property clearance in Milan and its province. One single number, 24 hours a day.
+153|Breadcrumb
+154|Home
+155|Services
+156|Emergency call-out services in Milan: nine trades, one number.
+157|Choose the trade, or call and tell us what happened: we’ll find the right technician.
+158|Call-out from € 61.00 VAT included
+159|The cost changes with the time of day.

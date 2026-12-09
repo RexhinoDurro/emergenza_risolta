@@ -33,6 +33,7 @@ export const MENU = [
     ['/servizi/elettricista', 'Salta la corrente', 'lightning'],
     ['/servizi/spurghi', 'WC o scarico intasato', 'toilet'],
     ['/servizi/cambio-gomma', 'Gomma forata', 'tire'],
+    ['/servizi/apertura-auto', 'Chiavi chiuse in macchina', 'car'],
     ['/servizi/disinfestazione', 'Vespe, topi, insetti', 'bug'],
     ['/pronto-intervento', 'Cosa fare subito, mentre aspetti', 'first-aid']
   ]],
@@ -46,7 +47,7 @@ export const MENU = [
 /* The footer lists the trades in its own order. */
 const byHref = Object.fromEntries(URGENT);
 export const FOOTER = [
-  ['Servizi', ['idraulico', 'elettricista', 'fabbro-serramenti', 'spurghi', 'climatizzazione', 'carpenteria-metallica', 'cambio-gomma', 'disinfestazione', 'sgombero'].map(s => [`/servizi/${s}`, byHref[`/servizi/${s}`]]), 'wide'],
+  ['Servizi', [...['idraulico', 'elettricista', 'fabbro-serramenti', 'spurghi', 'climatizzazione', 'carpenteria-metallica', 'cambio-gomma', 'disinfestazione', 'sgombero'].map(s => [`/servizi/${s}`, byHref[`/servizi/${s}`]]), ['/servizi/apertura-auto', 'Apertura auto']], 'wide'],
   ['Su appuntamento', BOOKED],
   ['Aiuto', [
     ['/pronto-intervento', 'Pronto intervento: cosa fare subito'],
@@ -68,5 +69,67 @@ export const FOOTER = [
     ['/videoassistenza/termini', 'Termini videoassistenza'],
     ['/accessibilita', 'Accessibilità'],
     ['/cookie#preferenze', 'Preferenze cookie']
+  ]]
+];
+
+/* ---------- English (2026-12-09): the same links for the /en/ pages ---------- */
+export const URGENT_EN = [
+  ['/en/services/plumber', 'Plumber'],
+  ['/en/services/electrician', 'Electrician'],
+  ['/en/services/locksmith-windows-doors', 'Locksmith, windows and doors'],
+  ['/en/services/drain-cleaning', 'Drain cleaning'],
+  ['/en/services/tyre-change', 'Tyre change'],
+  ['/en/services/pest-control', 'Pest control'],
+  ['/en/services/air-conditioning', 'Air conditioning'],
+  ['/en/services/metalwork-welding', 'Metalwork'],
+  ['/en/services/property-clearance', 'Property clearance']
+];
+export const BOOKED_EN = [
+  ['/en/ozone-sanitization', 'Ozone sanitising'],
+  ['/en/video-assistance', 'Video assistance']
+];
+export const MENU_EN = [
+  ['What happened?', [
+    ['/en/services/plumber', 'Water leaking', 'drop'],
+    ['/en/services/locksmith-windows-doors', 'Locked out', 'key'],
+    ['/en/services/electrician', 'Power keeps tripping', 'lightning'],
+    ['/en/services/drain-cleaning', 'Toilet or drain blocked', 'toilet'],
+    ['/en/services/tyre-change', 'Flat tyre', 'tire'],
+    ['/en/services/car-unlocking', 'Keys locked in the car', 'car'],
+    ['/en/services/pest-control', 'Wasps, rats, insects', 'bug'],
+    ['/en/emergency', 'What to do now, while you wait', 'first-aid']
+  ]],
+  ['Services', [
+    ['/en/services', 'All nine trades'],
+    ...BOOKED_EN
+  ]],
+  ['Emergenza Risolta', [
+    ['/en/prices', 'Prices'],
+    ['/en/areas-served', 'Areas served'],
+    ['/en/about', 'About us'],
+    ['/en/contact', 'Contact']
+  ]]
+];
+export const FOOTER_EN = [
+  ['Services', [...URGENT_EN, ['/en/services/car-unlocking', 'Car unlocking']], 'wide'],
+  ['By appointment', BOOKED_EN],
+  ['Help', [
+    ['/en/emergency', 'Emergency: what to do now'],
+    ['/en/prices', 'Prices'],
+    ['/en/areas-served', 'Areas served'],
+    ['/en/contact', 'Contact']
+  ]],
+  ['Company', [
+    ['/en/about', 'About us'],
+    ['/en/work-with-us', 'Work with us'],
+    ['/en/news', 'News'],
+    ['/blog', 'Blog (Italian)'],
+    ['/en/reviews', 'Reviews']
+  ]],
+  ['Legal', [
+    ['/en/privacy', 'Privacy'],
+    ['/en/cookies', 'Cookies'],
+    ['/en/video-assistance/terms', 'Video assistance terms'],
+    ['/en/accessibility', 'Accessibility']
   ]]
 ];

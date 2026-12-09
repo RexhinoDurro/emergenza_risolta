@@ -1,0 +1,30 @@
+0|Car unlocking in Milan, 24 hours a day
+1|Keys locked in the car, lost or in the boot? We open the car without forcing it, in Milan and its province, day and night. Fixed-price call-out from € 61.00 VAT included, the price of the work given before starting, always an invoice.
+2|Car unlocking
+3|Car unlocking in Milan, day and night.
+4|Keys locked in the car, lost or in the boot? We come to where the car is, on the street, in car parks and garages, and open it without forcing it. You hear the price of the work on site, before starting.
+5|An Emergenza Risolta technician working on a car stopped at the roadside
+6|While you wait, three things.
+7|Don’t break the window or force the door: the damage costs more than opening it.
+8|Have an identity document ready: before handing the car back we check the documents.
+9|Send us the location and the car model on WhatsApp.
+10|A child or animal locked in the car, especially in the heat? Call straight away
+11|Tell us what happened: we arrive with what’s needed.
+12|I’ve locked the keys in the car
+13|Tell us where the car is, what model it is and whether anyone is inside.
+14|I’ve lost the car keys
+15|Tell us where you are and whether the car documents are still inside.
+16|Keys locked in the boot
+17|Tell us what car it is and whether the doors are locked.
+18|We open the car without forcing it. For a new key you need the dealer; on motorways and ring roads, call roadside assistance.
+19|For car unlocking you pay the call-out, from € 61 to € 122. You approve the work first.
+20|Questions about car unlocking
+21|How much does it cost to open a car?
+22|Do you break the window or force the door?
+23|No. We open the car with non-destructive techniques, without forcing it.
+24|Do you need to see the documents?
+25|Yes. Before handing the car back we check the documents: only the person entitled to it gets the car back.
+26|Do you make a new key too?
+27|No. For a new key you need the dealer.
+28|Do you come on motorways or ring roads too?
+29|No: on motorways and ring roads, call roadside assistance.

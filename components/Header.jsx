@@ -1,29 +1,38 @@
 import { Fragment } from 'react';
 import Icon from './Icon';
 import Translate from './Translate';
-import { MENU, TEL_HREF, TEL_SHOWN } from './nav';
+import { MENU, MENU_EN, TEL_HREF, TEL_SHOWN } from './nav';
 
-export default function Header() {
+/* lang: the page's language. alt: the address of the same page in the other language, when there is one:
+   then EN / IT is a plain link to it; without one, EN translates the page in place (Translate). */
+export default function Header({ lang = 'it', alt }) {
+  const en = lang === 'en';
+  const menu = en ? MENU_EN : MENU;
   return (
     <header className="header on-black">
       <div className="wrap">
         {/* The two logos together: the client's round badge and the long logo, upright (2026-12-09). */}
-        <a className="logo" href="/" aria-label="Emergenza Risolta, home" translate="no">
+        <a className="logo" href={en ? '/en' : '/'} aria-label="Emergenza Risolta, home" translate="no">
           <img className="badge" src="/assets/brand/logo-badge.png" alt="" width="320" height="320" />
           <img className="long" src="/assets/brand/logo-long-upright-on-dark.svg" alt="" width="312" height="126" />
         </a>
 
-        <a className="header-call" href={TEL_HREF} aria-label={`Chiama ${TEL_SHOWN}`}>
-          <Icon name="phone" /><span className="verb">Chiama</span><span className="num" translate="no">{TEL_SHOWN}</span>
+        <a className="header-call" href={TEL_HREF} aria-label={`${en ? 'Call' : 'Chiama'} ${TEL_SHOWN}`}>
+          <Icon name="phone" /><span className="verb">{en ? 'Call' : 'Chiama'}</span><span className="num" translate="no">{TEL_SHOWN}</span>
         </a>
 
-        <Translate />
+        {alt !== undefined && alt !== null
+          ? <a className="header-lang" href={'/' + alt} hrefLang={en ? 'it' : 'en'} lang={en ? 'it' : 'en'} translate="no"
+              aria-label={en ? 'Questa pagina in italiano' : 'This page in English'} title={en ? 'Italiano' : 'English'}>
+              <Icon name="translate" /><span aria-hidden="true">{en ? 'IT' : 'EN'}</span>
+            </a>
+          : <Translate />}
 
         {/* Every link lives behind the burger, on phones and computers alike (2026-12-09). */}
         <details className="menu" data-menu="">
           <summary title="Menu"><Icon name="list" /><Icon name="x" /><span className="vh">Menu</span></summary>
           <nav className="menu-panel" aria-label="Menu">
-            {MENU.map(([title, list]) => (
+            {menu.map(([title, list]) => (
               <Fragment key={title}>
                 <h2>{title}</h2>
                 <ul>

@@ -784,6 +784,84 @@ ${TRADES.map(t => '        ' + tradeRow(t)).join('\n')}
   </section>`
 });
 
+/* ---------- Apertura auto (2026-12-09): the original site's tenth service page, at its own address.
+   Its facts are the original site's: no forced entry, documents checked before the car is handed back,
+   a new key from the dealer, the roadside service on motorways and ring roads. Not one of the nine trades. ---------- */
+{
+  const AUTO = {
+    name: 'Apertura auto',
+    desc: 'Chiavi chiuse in macchina, perse o nel bagagliaio? Apriamo l’auto senza forzarla, a Milano e provincia, giorno e notte.',
+    rows: [
+      ['Ho chiuso le chiavi in macchina', 'Dicci dove si trova l’auto, che modello è e se dentro c’è qualcuno.'],
+      ['Ho perso le chiavi della macchina', 'Dicci dove sei e se i documenti dell’auto sono rimasti dentro.'],
+      ['Chiavi chiuse nel bagagliaio', 'Dicci che auto è e se le portiere sono chiuse.']
+    ],
+    faq: [
+      ['Quanto costa aprire un’auto?', 'PRICE', true],
+      ['Rompete il vetro o forzate la portiera?', 'No. Apriamo l’auto con tecniche non distruttive, senza forzarla.'],
+      ['Dovete vedere i documenti?', 'Sì. Prima di riconsegnarti l’auto controlliamo i documenti: l’auto la riprende solo chi ne ha diritto.'],
+      ['Fate anche una chiave nuova?', 'No. Per una chiave nuova serve il concessionario.'],
+      ['Venite anche in autostrada o in tangenziale?', 'No: in autostrada e in tangenziale chiama il soccorso stradale.'],
+      ['In quali zone lavorate?', 'ZONE']
+    ]
+  };
+  const plain = text => String(text === 'PRICE' ? PRICE_A : text === 'ZONE' ? ZONE_A : text).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+  const wa = 'Ciao, ho chiuso le chiavi in macchina. Dove sono: … Auto: …';
+  page({
+    dir: 'servizi/apertura-auto', title: 'Apertura auto a Milano, 24 ore su 24', wa,
+    desc: `${AUTO.desc} Uscita a prezzo fisso da € 61,00 IVA inclusa, prezzo del lavoro detto prima di iniziare, fattura sempre.`,
+    ld: [
+      { '@context': 'https://schema.org', '@type': 'Service', name: 'Apertura auto a Milano', serviceType: AUTO.name, url: `${ORIGIN}/servizi/apertura-auto`, description: AUTO.desc,
+        provider: { '@type': 'EmergencyService', name: 'Emergenza Risolta', telephone: '+390280889678', url: ORIGIN },
+        areaServed: { '@type': 'AdministrativeArea', name: 'Città metropolitana di Milano' } },
+      { '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+        itemListElement: [['Home', ORIGIN], ['Servizi', `${ORIGIN}/servizi`], [AUTO.name, `${ORIGIN}/servizi/apertura-auto`]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },
+      { '@context': 'https://schema.org', '@type': 'FAQPage',
+        mainEntity: AUTO.faq.map(([q, a]) => ({ '@type': 'Question', name: plain(q), acceptedAnswer: { '@type': 'Answer', text: plain(a) } })) }
+    ],
+    main: `
+  ${crumbs([['Home', ''], ['Servizi', 'servizi/'], [AUTO.name]])}
+
+  ${hero({ h1: 'Apertura auto a Milano, giorno e notte.', lead: 'Chiavi chiuse in macchina, perse o nel bagagliaio? Ti raggiungiamo dove si trova l’auto, in strada, nei parcheggi e nei garage, e la apriamo senza forzarla. Il prezzo del lavoro lo senti sul posto, prima di iniziare.', actions: `${callBtn(true)}\n        ${waBtn('Manda la posizione su WhatsApp')}`, fee: feeNow('Vale per Milano e tutta la provincia.'), media: `<figure class="hero-photo">${M.img(M.HERO['cambio-gomma'], { eager: true, alt: 'Un tecnico di Emergenza Risolta al lavoro su un’auto ferma a bordo strada' })}</figure>` })}
+
+  ${section('now', 'Mentre aspetti, tre cose.', `<ol class="step-cards">
+        <li><span class="step-pic">${P.picto('chiami-scrivi')}</span><span class="step-no" aria-hidden="true">1</span><p>Non rompere il vetro e non forzare la portiera: il danno costa più dell’apertura.</p></li>
+        <li><span class="step-pic">${P.picto('chi-mandiamo')}</span><span class="step-no" aria-hidden="true">2</span><p>Tieni pronto un documento d’identità: prima di riconsegnarti l’auto controlliamo i documenti.</p></li>
+        <li><span class="step-pic">${P.picto('risolto')}</span><span class="step-no" aria-hidden="true">3</span><p>Mandaci su WhatsApp la posizione e il modello dell’auto.</p></li>
+      </ol>
+      ${warning('Bambino o animale chiuso in auto, soprattutto al caldo? Chiama subito il <a href="tel:112">112</a>.')}`)}
+
+  ${section('fix', 'Dicci cosa è successo: arriviamo con quello che serve.', `<div class="rows two" style="margin-top: var(--s5)">
+${AUTO.rows.map(([a, b]) => `        <div class="row"><span class="what">${a}</span><span class="tell">${b}</span></div>`).join('\n')}
+      </div>
+      <p class="booked">Apriamo l’auto senza forzarla. Per una chiave nuova serve il concessionario; in autostrada e in tangenziale chiama il soccorso stradale.</p>`)}
+
+  ${band('prezzi', 'Per l’apertura auto paghi l’uscita, da € 61 a € 122. Il lavoro lo approvi prima.', `<div class="price-grid">
+        <div>
+          ${feeTable()}
+        </div>
+        <div class="agreement">
+          <p class="lead">Non diamo prezzi del lavoro al telefono: ogni caso è diverso. Il tecnico viene a vedere, ti dice quanto costa, e decidi tu.</p>
+          <div class="actions">${callBtn()}</div>
+        </div>
+      </div>
+      ${covers()}`)}
+
+  ${X.coverage()}
+
+  ${section('faq', 'Domande sull’apertura auto', faq(AUTO.faq))}
+`
+  });
+}
+
+/* ---------- the English pages (2026-12-09), at the original site's /en/ addresses: content/en/build.js ----------
+   Each Italian page with an English twin says where it is (alt), and the other way round. */
+const EnglishPages = require('./en/build.js');
+const english = EnglishPages.englishPages(pages, ORIGIN);
+for (const page of pages) { const twin = EnglishPages.enTwin(page.slug); if (twin) page.alt = twin; }
+pages.push(...english.out);
+if (english.missing.length) console.warn(`content/en: ${english.missing.length} Italian texts without English (node content/en/build.js --extract)`);
+
 /* ---------- hand the pages to Next (app/ reads this file; the sitemap and robots.txt are app/sitemap.js and app/robots.js) ---------- */
 fs.writeFileSync(path.join(__dirname, 'pages.json'), JSON.stringify({ origin: ORIGIN, pages, notFound }, null, 1) + '\n');
 console.log('content/pages.json: ' + pages.length + ' pages and the not-found page');

@@ -1,0 +1,190 @@
+330|An electrician crouching in a corridor winds up the tester leads; on a cloth, the tester and a screwdriver
+331|A tidy fuse box, with the wires neatly arranged.
+332|Repairing short circuits
+333|Repairing and/or replacing fuse boxes
+334|Bringing existing systems up to standard
+335|Maintenance and repair of electrical systems
+336|Questions about the electrician
+337|How much does an emergency electrician cost?
+338|Don’t touch the fuse box if it’s wet and don’t touch damaged sockets or wires. If you smell burning or see smoke, leave the house and call 112.
+339|Is it a case for 112?
+340|If you smell burning or see smoke, yes: leave the house and call 112. For everything else, call us.
+341|Write to us
+342|on WhatsApp for Air conditioning
+343|Emergency locksmith in Milan, 24 hours a day
+344|Emergency locksmith in Milan and its province, day and night. Locked out, jammed locks, shutters and roller doors. Fixed-price call-out from € 61.00 VAT included, the price of the work given before starting, always an invoice.
+345|Emergency locksmith in Milan, day and night.
+346|Locked out, a lock that won’t turn, a stuck shutter. You hear the price of the work on site, before the locksmith touches the door.
+347|Send a photo of the lock
+348|While you wait, don’t force the door.
+349|Don’t force the door or the lock: you risk damaging it.
+350|If you can, take a photo of the lock and send it on WhatsApp.
+351|Someone inside in difficulty, or something left on the stove? Call straight away
+352|The door won’t lock any more.
+353|The shop’s roller door won’t open or close.
+354|A lock to change that still works.
+355|A shutter that doesn’t run smoothly.
+356|Windows or doors to repair or replace.
+357|Tell us whether the door is just pulled shut or locked.
+358|Jammed lock or key that won’t turn
+359|Tell us whether it’s a security door and whether the key is still inside.
+360|Tell us whether it’s manual or electric.
+361|Garage up-and-over door that won’t open
+362|Tell us whether it’s manual or electric.
+363|Windows or doors to repair or replace
+364|Send us a photo on WhatsApp and tell us how many there are.
+365|Electric gates, safes, outside shutters
+366|We open and repair them.
+367|For the locksmith you pay the call-out, from € 61 to € 122. You approve the work first.
+368|The locksmith sets off already prepared for your problem.
+369|On the phone we tell you who we’re sending and when they’ll arrive. The locksmith shows up in a black uniform with the Emergenza Risolta logo.
+370|An Emergenza Risolta locksmith works on the lock cylinder of a security door
+371|Frame and lock, checked together.
+372|A technician on a ladder adjusts a wooden shutter under a Milanese portico
+373|Shutters and windows, outdoors too.
+374|Emergency door opening
+375|Replacing cylinders and locks
+376|Opening garage up-and-over doors, manual and electric
+377|Repairing electric gates
+378|Opening safes
+379|Repairing windows and doors
+380|Replacing windows and doors with tailored quotes
+381|Replacing and repairing manual and/or electric roller shutters
+382|Repairing and restoring existing outside shutters
+383|Questions about the locksmith
+384|How much does it cost to open a door?
+385|Don’t force the door or the lock: you risk damaging it. If someone inside is in difficulty, call 112 straight away.
+386|Do I have to prove the home is mine?
+387|Yes. Before opening we ask you to show that the home is yours or that you live there.
+388|on WhatsApp for Metalwork
+389|Emergency drain cleaning in Milan, 24 hours a day
+390|Emptying septic tanks and clearing drain lines in Milan and its province, day and night, for homes and other buildings. Fixed-price call-out from € 61.00 VAT included, the price of the work given before starting, always an invoice.
+391|Drain cleaning in Milan, day and night.
+392|Full septic tank, drains that won’t go down, bad smells from the drains. You hear the price of the work on site, before starting.
+393|While you wait, don’t use the drains.
+394|Don’t use the toilets and don’t pour any more water down the drains.
+395|Don’t open the drain cover yourself.
+396|Keep children and animals away from the drain cover.
+397|Water is coming back up the drains.
+398|The septic tank is full.
+399|You can’t use any bathroom.
+400|Slow drains that still go down.
+401|Bad smells from the drains.
+402|A septic tank to empty or sanitise, not urgent.
+403|Full septic tank or drains to clear
+404|Tell us where the tank is and how long it has been full.
+405|Slow drains or blocked drain line
+406|Tell us whether the problem is in one bathroom or the whole house.
+407|Bad smells from the drains
+408|Tell us where you smell it.
+409|Septic tank or drains to sanitise
+410|Tell us what kind of building it is: house, apartment block or other.
+411|For drain cleaning you pay the call-out, from € 61 to € 122. You approve the work first.
+412|The technician sets off already prepared for your problem.
+413|On the phone we tell you who we’re sending and when they’ll arrive. The technician shows up in a black uniform with the Emergenza Risolta logo.
+414|A technician bent under the kitchen sink works on the drain, with his equipment beside him
+415|An Emergenza Risolta technician looks into a bidet drain with an inspection camera
+416|The camera shows where the drain is blocked.
+417|An open drain cover in a Milanese courtyard: in the drain the water flows freely again
+418|The drain is clear and the water flows.
+419|Emptying septic tanks
+420|Clearing and cleaning drain lines
+421|Work at homes and other buildings
+422|Sanitising septic tanks and drain lines
+423|Questions about drain cleaning
+424|How much does drain cleaning cost?
+425|Don’t use the toilets and don’t pour any more water down the drains. Don’t open the drain cover yourself and keep children and animals away.
+426|Do you work for apartment blocks too?
+427|Yes: homes, apartment blocks and other buildings.
+428|Air conditioners in Milan: repair, gas recharge, installation
+429|Air-conditioning service in Milan and its province: gas recharge, cleaning, maintenance and installation of new systems. Fixed-price call-out from € 61.00 VAT included, the price of the work given before starting, always an invoice.
+430|Air conditioners in Milan: repair, recharge, installation.
+431|Not cooling, leaking water or noisy? Tell us what your system is doing. For a fault, call; cleaning and installation are booked by appointment.
+432|If the system is acting up, switch it off.
+433|Switch off the air conditioner with the remote or the switch.
+434|If the unit is leaking water, put a container underneath and don’t touch the electrical parts.
+435|If you smell burning, turn off the switch and call us.
+436|You smell burning from the unit.
+437|The unit is leaking a lot of water.
+438|It doesn’t cool like it used to.
+439|Cleaning and maintenance.
+440|A new system to install.
+441|The air conditioner isn’t cooling
+442|Tell us the make and model, if you can see them on the unit.
+443|The unit is leaking water or noisy
+444|Tell us whether the problem is in the indoor or the outdoor unit.
+445|It needs a gas recharge
+446|Tell us how long it hasn’t been cooling properly.
+447|Cleaning and maintenance
+448|Tell us how many indoor and outdoor units you have.
+449|New system to install
+450|Tell us which rooms you want it in.
+451|For the air conditioner you pay the call-out, from € 61 to € 122. You approve the work first.
+452|A technician slides the filter out of a wall air conditioner; beside him, the stool and the tool bag
+453|1:15 p.m.: the filter was full of dust.
+454|A technician crouching on a balcony reads the gauge connected to an air conditioner’s outdoor unit
+455|Checking the outdoor unit.
+456|A gloved hand tightens the blue hose fitting on the valves of an air conditioner’s outdoor unit
+457|The tools to check the system.
+458|Refrigerant gas recharge
+459|Cleaning indoor units
+460|Cleaning outdoor units
+461|Installing new systems
+462|Preparing for new air-conditioning systems
+463|Supplying and fitting air-conditioning systems
+464|System maintenance
+465|Questions about air conditioners
+466|How much does air-conditioner service cost?
+467|Switch off the air conditioner. If the unit is leaking water, put a container underneath and don’t touch the electrical parts. If you smell burning, turn off the switch.
+468|Can I book an appointment instead of calling right away?
+469|Yes. Write to us on WhatsApp with the make, model and a photo: we’ll set a day and time.
+470|Do you install new systems?
+471|Yes: preparation, supply and fitting. Tell us which rooms you want it in.
+472|Gates, window bars and railings in Milan: repairs and made-to-measure work
+473|Metalwork in Milan and its province: repairing and welding gates, window bars and railings, and made-to-measure work. Fixed-price call-out from € 61.00 VAT included, the price of the work given before starting, always an invoice.
+474|Gates, window bars and railings in Milan: repaired or made to measure.
+475|From welding a window bar to building railings, stairs and gates. Send us a photo: we’ll tell you how to proceed.
+476|If a gate or railing is unstable, don’t touch it.
+477|Keep people and children away from the unstable structure.
+478|Don’t try to weld it or force it.
+479|Send us a photo on WhatsApp: it helps us understand the job.
+480|An unstable gate or railing that could fall.
+481|A gate or main door that won’t close any more.
+482|A weld to redo.
+483|A made-to-measure job: gate, railing, stairs or canopy.
+484|Gate, window bars or railing to repair
+485|Send us a photo on WhatsApp and tell us where it is.
+486|A weld to redo
+487|Tell us what material it is: iron, stainless steel, aluminium or other.
+488|Made-to-measure gate or railing
+489|Tell us the measurements, even roughly.
+490|Iron stairs, mezzanine or canopy
+491|Tell us where it would go and what it’s for.
+492|Metal doors, main doors and up-and-over doors
+493|We repair and reinforce them.
+494|Rusty or damaged structures
+495|We restore or modify them.
+496|For a repair you pay the call-out, from € 61 to € 122. For made-to-measure work we do a site visit and a quote.
+497|A metalworker welds a new bar onto a railing
+498|A technician with safety glasses and ear defenders grinds down a weld on an iron frame
+499|Finishing a weld.
+500|A black iron gate, just fitted in the entrance arch of a Milanese courtyard; a gloved hand pushes it closed
+501|A made-to-measure gate, installed.
+502|Repairs
+503|Repairing, restoring and welding window bars and security grilles
+504|Repairing and welding gates, railings and fences
+505|Repairing and reinforcing existing metal structures
+506|Repairing metal doors, main doors and up-and-over doors
+507|Welding on iron, stainless steel, aluminium and other materials, depending on the work and feasibility
+508|Modifying and adapting existing metal items
+509|Restoring damaged, worn or rusty metal parts
+510|Made to measure
+511|Made-to-measure window bars
+512|Building, repairing and modifying railings and balustrades
+513|Made-to-measure iron stairs and metal structures
+514|Pedestrian and driveway gates
+515|Canopies and shelters
+516|Mezzanines and metalwork structures
+517|Made-to-measure frames, supports, brackets and structures
+518|Light metalwork
+519|Custom craftsmanship to the customer’s drawing or request

@@ -48,10 +48,6 @@ const nextConfig = {
   images: { unoptimized: true },
   /* No "X-Powered-By: Next.js": nothing tells a visitor what the site is built with. */
   poweredByHeader: false,
-  /* Addresses of the old site that have no page of their own here: sent, for good, to the nearest one. */
-  async redirects() {
-    return [{ source: '/servizi/apertura-auto', destination: '/servizi/fabbro-serramenti', permanent: true }];
-  },
   async headers() {
     if (process.env.NODE_ENV !== 'production') return [];
     return [{ source: '/:path*', headers: SECURITY }];

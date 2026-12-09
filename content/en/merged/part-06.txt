@@ -1,0 +1,180 @@
+880|Follow the instructions only if you feel up to it and can do it safely. If an instruction isn’t clear, ask or stop.
+881|Liability
+882|The technician gives you instructions with care and professionalism, but does not see up close or touch the system. They are not liable for operations carried out differently from how you were told, or that you weren’t asked to do; liability for wilful misconduct or gross negligence provided by law remains (art. 1229 of the Italian Civil Code).
+883|If the problem can’t be solved remotely
+884|We can arrange for a technician to come out. The call-out and the work have their own price, which we tell you beforehand.
+885|Right of withdrawal
+886|If you are a consumer you have the rights provided by the Italian Consumer Code. If you expressly ask for video assistance to start straight away, the right of withdrawal no longer applies once the service has been fully provided (art. 59, paragraph 1, letter a, of the Consumer Code).
+887|Privacy
+888|We don’t record video calls or take screenshots without asking you. Show only the system: avoid people, documents and other personal details. How we handle the data in your request is explained in the
+889|Who provides the service
+890|Company name
+891|EMERGENZA RISOLTA SRL
+892|Registered office
+893|Via Giuseppe Mazzini 3/A, 20063 Cernusco sul Naviglio (MI)
+894|VAT and tax number
+895|REA number
+896|MI-2796707
+897|Companies Register
+898|Milano Monza Brianza Lodi
+899|Certified email (PEC)
+900|emergenzarisoltasrl@pec.it
+901|info@emergenzarisolta.eu
+902|Applicable law
+903|These terms are governed by Italian law. If you are a consumer, disputes fall under the court of the place where you live (art. 66-bis of the Consumer Code).
+904|Contact: call or write to the same number, 02 8088 9678
+905|For an emergency call 02 8088 9678, 24 hours a day. To send a photo, write on WhatsApp to the same number. For a non-urgent job, leave a request.
+906|Call or write to the same number, at any time.
+907|Leave your number: we’ll call you back.
+908|For a job that can wait. If it’s an emergency in progress, call: it’s the fastest way.
+909|Town or area
+910|For example Milan, Navigli area.
+911|What you need
+912|Choose
+913|Don’t know / other
+914|When can we call you back
+915|What happened
+916|The problem in a few words, and since when.
+917|Request a call
+918|Request sent. We’ll call you back within … .
+919|If it’s urgent, call now
+920|When to call and when to write
+921|Call if it’s urgent
+922|Water pouring out, power gone, locked out.
+923|We answer 24 hours a day, every day.
+924|Tell us where you are, what happened and since when.
+925|Write on WhatsApp if it can wait
+926|You can’t talk, or don’t know whether it’s urgent.
+927|You want to send a photo of the fault.
+928|You want to book a job by appointment.
+929|Three things to tell us, so the right technician sets off.
+930|Where you are.
+931|Street, number, town. Floor and buzzer, if you’re at home.
+932|What happened.
+933|The problem in a few words, and since when. If water or electricity is involved, say so straight away.
+934|A photo, if you can.
+935|Send it on WhatsApp: it helps us understand before we arrive.
+936|Email, PEC and office.
+937|Contacts
+938|Save our number in your contacts
+939|Prices
+940|At night a technician loads the tool bag into the black van through the open side door
+941|11:40 p.m.: the right technician for your problem sets off.
+942|We answer and understand the problem.
+943|We ask a few questions: where you are, what happened, whether there is danger.
+944|We tell you who is coming and what the call-out costs.
+945|The right technician for your problem. We give you the price of the work on site, after seeing what needs doing and before starting.
+946|The technician does the work and you get the invoice.
+947|Work done, explained and invoiced.
+948|What the call-out costs.
+949|The call-out fee covers the technician coming out. It isn’t the price of the work.
+950|First we look, then we give you the price
+951|Company details.
+952|Do you answer at night and on public holidays too?
+953|Can I send a photo instead of calling?
+954|How much does the call-out cost?
+955|Work with us: we’re looking for technicians in Milan
+956|We’re looking for plumbers, electricians, locksmiths and other technicians for emergency call-outs in Milan and its province. Apply in a few minutes.
+957|About us
+958|Work with us
+959|We’re looking for emergency technicians in Milan.
+960|Plumbers, electricians, locksmiths and six more trades. Name and phone are enough: if your profile suits us, we’ll call you to meet.
+961|Apply
+962|Three technicians in black, seen from behind under an arch, enter a balcony-house courtyard with their tool bags
+963|7:45 a.m.: three trades, the same front door.
+964|Who we’re looking for: nine trades, one team.
+965|Plumbing
+966|Drain-cleaning technician
+967|Air-conditioning technician
+968|Welder · Metalworker · Made-to-measure craftsman
+969|Tyre-change operator
+970|Pest control and sanitising
+971|Pest-control technician
+972|Full property clearance
+973|Clearance operator
+974|: you can choose more than one trade.
+975|How working with us works.
+976|Shifts 24 hours a day
+977|The emergency service never closes: we work in shifts, day and night, public holidays included.
+978|We handle the calls
+979|Customers call the company: we understand the problem and pass the job to the right technician.
+980|Milan and its province
+981|Jobs are in Milan and the towns of the province.
+982|The company uniform
+983|You arrive at the customer’s in the black uniform with the Emergenza Risolta logo.
+984|How to apply, in three steps.
+985|Choose your trade.
+986|One or more, among the nine we cover.
+987|Send your application.
+988|Name and phone are enough. If you have one, attach your CV.
+989|We contact you.
+990|We read your application and, if your profile suits us, we call you to meet.
+991|Apply.
+992|What is your trade?
+993|You can choose more than one.
+994|Welder or metalworker
+995|Other technical roles
+996|First and last name
+997|Write your first and last name
+998|Write the number to call you on
+999|Where you live or work
+1000|Town or area.
+1001|Years of experience
+1002|Less than 2
+1003|2 to 5
+1004|6 to 10
+1005|More than 10
+1006|You’re also available
+1007|At night
+1008|At weekends and on public holidays
+1009|Tell us about yourself
+1010|Experience, jobs done, licences or qualifications you hold.
+1011|CV
+1012|PDF, DOC or DOCX, 2 MB maximum. No identity documents or health data.
+1013|Certificates and qualifications
+1014|Up to 3 files: PDF, JPG, PNG or WEBP, 2 MB maximum each.
+1015|Photos of your work
+1016|Up to 5 files: JPG, PNG or WEBP, 2 MB maximum each. No recognisable people or addresses.
+1017|Send the application
+1018|Application sent. If your profile suits us, we’ll call you to meet.
+1019|Questions about applying
+1020|Can I apply for more than one trade?
+1021|Yes. In the form you can choose as many as you like.
+1022|I don’t have a CV: can I still apply?
+1023|Yes. Tell us about your experience in the message and, if you can, attach photos of work you’ve done.
+1024|What files can I attach?
+1025|Your CV as PDF or Word, up to 3 certificates (PDF or photo) and up to 5 photos of your work, 4 MB in total. If you have other files, you can send them after the first contact.
+1026|Is there night and weekend work?
+1027|The emergency service runs 24 hours a day, every day. In the form you can tell us whether you’re also available at night or at weekends.
+1028|Where is the work?
+1029|In Milan and the towns of the province.
+1030|What happens to my data?
+1031|We use it only to assess your application and delete it automatically after the period stated in the privacy notice. You can ask for it to be deleted at any time.
+1032|Is your trade one of these?
+1033|Send us your application: it only takes a few minutes.
+1034|Apply now
+1035|About us: one company for nine trades, in Milan and its province
+1036|Emergenza Risolta: a single company for nine emergency trades in Milan and its province. Company name, VAT number, office.
+1037|One company for nine trades, in Milan and its province.
+1038|A single company for nine emergency trades: one number to call, in Milan and its province.
+1039|An Emergenza Risolta technician, seen from behind with the logo on his sweatshirt, checks a radiator with a thermal camera
+1040|One number for every household fault.
+1041|At night, on the landing, a kneeling technician works on a door lock by the light of a head torch
+1042|At night too. The emergency service doesn’t close: at night, at weekends and on public holidays.
+1043|When something breaks at home, in the shop or in the office, you often don’t know who to call: the plumber, the electrician, the locksmith? We have put the emergency trades under one name and one number.
+1044|You call, tell us what happened and where you are, and we organise the job with the technician of the right trade: whether it’s a water leak at night or a railing to rebuild.
+1045|One number
+1046|Whatever the problem, you call the same number. If you don’t know which trade you need, tell us and we’ll take care of it.
+1047|24 hours a day
+1048|The emergency service runs day and night, 7 days a week, for all nine trades.
+1049|Prices given first
+1050|The technician’s call-out has a fixed cost by time band, published on the site. We give you the price of the work on site, after seeing what needs doing and before starting: you decide.
+1051|See the call-out fee
+1052|We work in Milan and across the province: call us and we’ll tell you straight away whether we can come to you.
+1053|After the work you always get an invoice. At night a person answers, not an answering machine.
+1054|Who answers and who comes.
+1055|Three technicians seen from behind, with the Emergenza Risolta logo on their backs, walk down a Milan street with their tool bags
+1056|The technicians show up in black uniforms, with the Emergenza Risolta logo.
+1057|We’re new: the company was founded in … . We don’t have reviews to show you yet, and we don’t make them up.
+1058|A couple of lines from the owner, with first and last name: why he opened the company.
+1059|The technicians show up in a black uniform with the Emergenza Risolta logo: whoever opens the door knows straight away who they are.

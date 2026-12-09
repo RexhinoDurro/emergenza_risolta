@@ -112,7 +112,7 @@ const srcset = (n, w, eager) => {
   const fs = require('fs');
   const sizes = [640, 1024].filter(size => fs.existsSync(require('path').join(PHOTOS, `w${size}`, n + '.webp')));
   if (!sizes.length) return '';
-  const list = [...sizes.map(size => `assets/photos/w${size}/${n}.webp ${size}w`), `assets/photos/${n}.webp ${w}w`].join(', ');
+  const list = [...sizes.map(size => `/assets/photos/w${size}/${n}.webp ${size}w`), `/assets/photos/${n}.webp ${w}w`].join(', ');
   const slot = eager ? '(min-width: 900px) 50vw, 100vw' : '(min-width: 1000px) 33vw, (min-width: 600px) 50vw, 100vw';
   return ` srcset="${list}" sizes="${slot}"`;
 };

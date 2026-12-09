@@ -1,0 +1,250 @@
+1240|Cookies
+1241|The site uses the necessary technical cookies and, if you accept, Google Analytics 4 statistics cookies. If you press play on a YouTube or TikTok video in a news item, that platform may use its own cookies under its own privacy notice. All the details are in the
+1242|Changes to this notice
+1243|If we change the way we process data we update this page and the date shown at the top.
+1244|Cookie policy
+1245|We use only technical cookies. Statistics cookies switch on only if you accept.
+1246|What cookies are
+1247|Cookies are small files a site saves in your browser. Similar tools, such as the browser’s local storage, work the same way: on this page we call them all “cookies”.
+1248|Technical cookies (always on)
+1249|They make the site work, protect the forms from spam and remember your cookie choice. These cookies need no consent (art. 122 of the Italian Privacy Code).
+1250|er_consent
+1251|Provider: this site. Remembers your cookie choice, with the date and banner version. Duration: 6 months.
+1252|Cloudflare Turnstile
+1253|Provider: Cloudflare. Tells people apart from automated programs when you send a form; it switches on only when you use a form.
+1254|payload-token
+1255|Provider: this site. Only for staff who sign in to the management panel (/admin): keeps them signed in. Duration: until sign-out, at most 2 hours without activity.
+1256|Statistics cookies (only if you accept)
+1257|If you accept, we use Google Analytics 4 to count visits and see which pages are most useful (for example how many people tap “Call”). Google Analytics switches on only after your “Accept”: nothing is loaded before. We have switched off Google signals and ad personalisation, and Google Analytics 4 does not record the full IP address.
+1258|_ga
+1259|Provider: Google. Tells visitors apart anonymously to count visits. Duration: 2 years.
+1260|_ga_&lt;ID&gt;
+1261|Provider: Google. Keeps the state of the current visit. Duration: 2 years.
+1262|Google may also process this data in the United States, with the safeguards of the EU-US Data Privacy Framework. Google’s privacy notice:
+1263|policies.google.com/privacy
+1264|Profiling and advertising cookies
+1265|We use neither profiling cookies nor advertising cookies.
+1266|Other services
+1267|Some news items contain a YouTube (Google) or TikTok video. Instead of the video you see a preview: until you press play the site loads nothing from these services. When you press play on a video, the YouTube player (from the youtube-nocookie.com domain) or the TikTok player loads for that video: from then on the platform may save its own cookies in your browser and receive data such as your IP address, under its own privacy notice (
+1268|Google’s privacy notice
+1269|TikTok’s privacy notice
+1270|). Pressing play counts as your choice for that video only.
+1271|Google Ireland Ltd (YouTube)
+1272|Videos in the news, only when you press play on that video (youtube-nocookie.com player). Where the data is: EU and United States (Data Privacy Framework).
+1273|TikTok Technology Ltd (TikTok)
+1274|Videos in the news, only when you press play on that video. Where the data is: Ireland, with transfers outside the EU under TikTok’s privacy notice.
+1275|TikTok Technology Ltd privacy notice
+1276|The site doesn’t embed maps or social media content. Links to Google Maps, WhatsApp and social media open those services, which use their own cookies under their own notices.
+1277|How to change your choice
+1278|The first time you open the site you choose: “Accept”, “Reject” or “Customise”. Closing the banner with the X counts as “Reject”. We remember your choice for 6 months, then ask again; before then we ask only if the cookies we use change.
+1279|In this draft the cookie banner isn’t there yet: the site loads no statistics cookies.
+1280|With JavaScript switched off the site loads no statistics cookies: there is nothing to choose.
+1281|You can also delete cookies in your browser settings: in that case we’ll ask for your choice again.
+1282|Controller and rights
+1283|The data controller is EMERGENZA RISOLTA SRL, VAT 14625640967. For your rights and all the details read the
+1284|Prices: fixed-price call-out, from € 61.00 VAT included
+1285|Call-out fee in Milan and its province: € 61.00 by day, € 97.60 in the evening, € 122.00 at night, VAT included. You approve the price of the work before it starts.
+1286|Fixed-price call-out. You approve the work first.
+1287|The call-out costs the same across Milan and the whole province. It only changes with the time of day.
+1288|A technician crouching in a home’s entrance writes on a sheet resting on her knee; the tool bag beside her is still closed
+1289|9:10 a.m.: the price comes before the work. The bag is still closed.
+1290|What the call-out costs, by time of day.
+1291|Worked out from the current time in Milan.
+1292|If you’re not happy with the price of the work, nothing starts.
+1293|We don’t give prices for the work over the phone: every fault is different. The technician comes to look, tells you what it costs and waits for your answer.
+1294|If you say no you only pay the call-out, and you get an invoice for that too.
+1295|If the work goes ahead, the call-out is added to the price of the work.
+1296|An example: a leaking pipe at 9:30 p.m.
+1297|You call at
+1298|. The call-out is in the evening band:
+1299|VAT included. The plumber arrives, looks at the pipe, tells you what the repair costs and starts only if you say yes.
+1300|Invoice
+1301|When the work is done, for individuals, businesses and apartment blocks.
+1302|Payment
+1303|We tell you the cost when we call you back, before the video call.
+1304|Ask on WhatsApp
+1305|Questions about prices
+1306|Is the call-out fee the price of the work?
+1307|No. It covers the technician coming out. The technician tells you the price of the work on site, before starting.
+1308|Does the call-out cost more outside Milan?
+1309|No. It costs the same in Milan and in all 133 towns of the province: it only changes with the time of day.
+1310|Do the bands apply on Sundays and public holidays too?
+1311|Yes, the three bands apply every day.
+1312|Do I always get an invoice?
+1313|Yes, when the work is done.
+1314|Even for the call-out alone, if you don’t accept the price of the work.
+1315|Areas served: Milan and all 133 towns of the province
+1316|Emergency call-out in Milan and all 133 towns of the province, 24 hours a day. Check your town.
+1317|Areas served
+1318|Find your town
+1319|The courtyard of a balcony house in Milan at dawn, with a single window lit
+1320|5:50 a.m.: a balcony-house courtyard, one window already lit.
+1321|All the towns, in alphabetical order.
+1322|=
+1323|=
+1324|=
+1325|=
+1326|=
+1327|=
+1328|=
+1329|=
+1330|=
+1331|=
+1332|=
+1333|=
+1334|=
+1335|=
+1336|=
+1337|=
+1338|=
+1339|=
+1340|=
+1341|=
+1342|=
+1343|=
+1344|=
+1345|=
+1346|=
+1347|=
+1348|=
+1349|=
+1350|=
+1351|=
+1352|=
+1353|=
+1354|=
+1355|=
+1356|=
+1357|=
+1358|=
+1359|=
+1360|=
+1361|=
+1362|=
+1363|=
+1364|=
+1365|=
+1366|=
+1367|=
+1368|=
+1369|=
+1370|=
+1371|=
+1372|=
+1373|=
+1374|=
+1375|=
+1376|=
+1377|=
+1378|=
+1379|=
+1380|=
+1381|=
+1382|=
+1383|=
+1384|=
+1385|=
+1386|=
+1387|=
+1388|=
+1389|=
+1390|=
+1391|=
+1392|=
+1393|=
+1394|=
+1395|=
+1396|=
+1397|=
+1398|=
+1399|=
+1400|=
+1401|=
+1402|=
+1403|=
+1404|=
+1405|=
+1406|=
+1407|=
+1408|=
+1409|=
+1410|=
+1411|=
+1412|=
+1413|=
+1414|=
+1415|=
+1416|=
+1417|=
+1418|=
+1419|=
+1420|=
+1421|=
+1422|=
+1423|=
+1424|=
+1425|=
+1426|=
+1427|=
+1428|=
+1429|=
+1430|=
+1431|=
+1432|=
+1433|=
+1434|=
+1435|=
+1436|=
+1437|=
+1438|=
+1439|=
+1440|=
+1441|=
+1442|=
+1443|=
+1444|=
+1445|=
+1446|=
+1447|=
+1448|=
+1449|=
+1450|=
+1451|=
+1452|=
+1453|=
+1454|=
+1455|=
+1456|=
+1457|=
+1458|=
+1459|=
+1460|=
+1461|=
+1462|=
+1463|=
+1464|=
+1465|=
+1466|=
+1467|=
+1468|=
+1469|=
+1470|=
+1471|The call-out costs the same in all 133 towns.
+1472|It only changes with the time of day. You hear the price of the work on site, before starting.
+1473|Outside the province? Call us anyway.
+1474|We’ll tell you straight away whether we can come. If we can’t, we tell you on the phone, without keeping you waiting.
+1475|Questions about areas
+1476|How quickly do you arrive?
+1477|It depends on where you are and the time. We tell you on the phone, before setting off: who we’re sending and when they’ll arrive.
+1478|Do you come to every part of Milan?
+1479|Yes, the whole of Milan city.
+1480|My town isn’t on the list. What do I do?
+1481|Call anyway: we’ll tell you straight away whether we can come.
+1482|Accessibility
+1483|We want the site to be usable with one hand, with the keyboard and with a screen reader. If something doesn’t work, write to us.
+1484|Last updated: …
+1485|Text to be written and validated.
+1486|Compliance status
+1487|What we have checked
+1488|How to report a problem
+1489|Date of the statement
