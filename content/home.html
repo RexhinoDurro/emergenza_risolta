@@ -3,8 +3,8 @@
     <div class="wrap first-grid">
 
       <section class="promise" aria-labelledby="h-promise">
-        <h1 id="h-promise">Pronto intervento a Milano, con l’uscita a <span class="hl">prezzo fisso</span>.</h1>
-        <p class="lead">Nove mestieri, un numero solo. Di notte risponde una persona, non una segreteria.</p>
+        <h1 id="h-promise">Nove mestieri, un numero. <span class="h1-strong">Sempre disponibili.</span></h1>
+        <p class="lead">Pronto intervento a Milano e provincia. Di notte risponde una persona, non una segreteria.</p>
 
         <div class="actions" data-first-actions>
           <a class="btn btn-call btn-xl" href="tel:+390280889678">
@@ -19,14 +19,6 @@
             </button>
           </div>
         </div>
-
-        <p class="fee-now">
-          <span class="amount" data-fee-now>Uscita da € 61,00 IVA inclusa</span>
-          <span><span data-fee-when>Il costo cambia con l’orario.</span> Il prezzo del lavoro lo senti sul posto, prima di iniziare.</span>
-          <a href="#prezzi">Tutte le fasce orarie</a>
-        </p>
-
-        {HERO_TRUST}
       </section>
 
       {HERO_FILM}
@@ -56,6 +48,36 @@
 
     </div>
   </div>
+
+  <!-- 2b. Services by name (N3): for people who already know which trade they need -->
+  <section class="section" aria-labelledby="h-services">
+    <div class="wrap">
+      <h2 id="h-services">Nove mestieri, un numero.</h2>
+      <p class="lead" style="margin-top: var(--s3)">Sai già chi ti serve? Vai al servizio.</p>
+      <ul class="svc-cards">
+{SERVICE_CARDS}
+      </ul>
+      <p class="booked"><a href="servizi/index.html">Tutti i servizi</a></p>
+    </div>
+  </section>
+
+  <!-- 3b. How we work (original: "Come lavoriamo" and the film of "Come funziona") -->
+  <section class="section" id="lavoriamo" aria-labelledby="h-lavoriamo">
+    <div class="wrap">
+      <h2 id="h-lavoriamo">Come lavoriamo.</h2>
+      <div class="who-grid">
+        <figure class="pic crop">
+          <img src="assets/photos/real-fabbro-telaio.webp" alt="Un fabbro con la torcia frontale regola il telaio di una porta blindata" width="1200" height="1600" loading="lazy" decoding="async">
+        </figure>
+        <ul class="points one">
+          <li><span class="ic" aria-hidden="true"><i class="ph-bold ph-tag ph"></i></span><div><strong>Il prezzo prima di iniziare</strong><p>Il prezzo del lavoro te lo diciamo dopo averlo visto sul posto, prima di iniziare.</p></div></li>
+          <li><span class="ic" aria-hidden="true"><i class="ph-bold ph-receipt ph"></i></span><div><strong>Sempre la fattura</strong><p>Dopo il lavoro ricevi sempre la fattura.</p></div></li>
+          <li><span class="ic" aria-hidden="true"><i class="ph-bold ph-phone-call ph"></i></span><div><strong>Di notte, una persona</strong><p>Di notte risponde una persona, non una segreteria.</p></div></li>
+          <li><span class="ic" aria-hidden="true"><i class="ph-bold ph-user ph"></i></span><div><strong>Sai chi arriva</strong><p>Ti diciamo chi mandiamo e quando arriva.</p></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
   <!-- 1b. Four facts, large -->
   <section class="figures" aria-label="Emergenza Risolta in breve">
@@ -150,36 +172,6 @@
     </div>
   </section>
 
-  <!-- 3b. How we work (original: "Come lavoriamo" and the film of "Come funziona") -->
-  <section class="section" id="lavoriamo" aria-labelledby="h-lavoriamo">
-    <div class="wrap">
-      <h2 id="h-lavoriamo">Come lavoriamo.</h2>
-      <div class="who-grid">
-        <figure class="pic crop">
-          <img src="assets/photos/real-fabbro-telaio.webp" alt="Un fabbro con la torcia frontale regola il telaio di una porta blindata" width="1200" height="1600" loading="lazy" decoding="async">
-        </figure>
-        <ul class="points one">
-          <li><span class="ic" aria-hidden="true"><i class="ph-bold ph-tag ph"></i></span><div><strong>Il prezzo prima di iniziare</strong><p>Il prezzo del lavoro te lo diciamo dopo averlo visto sul posto, prima di iniziare.</p></div></li>
-          <li><span class="ic" aria-hidden="true"><i class="ph-bold ph-receipt ph"></i></span><div><strong>Sempre la fattura</strong><p>Dopo il lavoro ricevi sempre la fattura.</p></div></li>
-          <li><span class="ic" aria-hidden="true"><i class="ph-bold ph-phone-call ph"></i></span><div><strong>Di notte, una persona</strong><p>Di notte risponde una persona, non una segreteria.</p></div></li>
-          <li><span class="ic" aria-hidden="true"><i class="ph-bold ph-user ph"></i></span><div><strong>Sai chi arriva</strong><p>Ti diciamo chi mandiamo e quando arriva.</p></div></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- 2b. Services by name (N3): for people who already know which trade they need -->
-  <section class="section" aria-labelledby="h-services">
-    <div class="wrap">
-      <h2 id="h-services">Nove mestieri, un numero.</h2>
-      <p class="lead" style="margin-top: var(--s3)">Sai già chi ti serve? Vai al servizio.</p>
-      <ul class="svc-cards">
-{SERVICE_CARDS}
-      </ul>
-      <p class="booked"><a href="servizi/index.html">Tutti i servizi</a></p>
-    </div>
-  </section>
-
   <!-- 4. Where we go -->
   <section class="section where" aria-labelledby="h-where">
     <div class="wrap">
@@ -198,17 +190,25 @@
         <p class="answer" data-town-answer role="status" aria-live="polite"></p>
         <p class="measure"><a href="zone-servite/index.html">Tutti i comuni serviti</a>. Sei fuori provincia? Chiamaci: ti diciamo subito se arriviamo.</p>
       </div>
-      <figure class="pic wide">
-          <img src="assets/photos/home-area-v2-ai.webp" alt="Il cortile di una casa di ringhiera a Milano all’alba, con una sola finestra accesa" width="1150" height="766" loading="lazy" decoding="async">
-          <figcaption>Ore 5:50: un cortile di ringhiera, una finestra già accesa.<span class="ai-note">Immagine generata con IA</span></figcaption>
-        </figure>
+      <!-- The map (2026-12-09): centred on Cernusco sul Naviglio, wide enough to show Milano and the province.
+           Google's map loads only when the visitor asks for it (it sets Google cookies), lib/enhance.js. -->
+      <figure class="map" data-map>
+        <div class="map-frame" data-map-frame data-src="https://www.google.com/maps?q=Cernusco%20sul%20Naviglio%2C%20MI&amp;z=10&amp;hl=it&amp;output=embed">
+          <div class="map-cover">
+            <span class="map-pin" aria-hidden="true"><i class="ph-bold ph-map-pin ph"></i></span>
+            <p class="map-place"><strong>Cernusco sul Naviglio</strong><span>Milano e tutta la provincia</span></p>
+            <button class="btn btn-ink js-only" type="button" data-map-load><i class="ph-bold ph-map-trifold ph" aria-hidden="true"></i>Mostra la mappa</button>
+          </div>
+        </div>
+        <figcaption>La mappa è di Google e si carica solo se la apri. <a href="https://www.google.com/maps/search/?api=1&amp;query=Cernusco%20sul%20Naviglio%2C%20MI" rel="noopener" target="_blank">Apri in Google Maps</a></figcaption>
+      </figure>
     </div>
   </section>
 
   <!-- 5. Who answers -->
   <section class="section" aria-labelledby="h-who">
     <div class="wrap">
-      <h2 id="h-who">Siamo una SRL di Cernusco sul Naviglio. Controllaci prima di chiamare.</h2>
+      <h2 id="h-who">Controllaci prima di chiamare.</h2>
 
       <div class="who-grid">
         <figure class="pic crop tall">
@@ -230,19 +230,34 @@
     </div>
   </section>
 
-  <!-- 2d. Ozone (original: "Sanificazione all'ozono e trattamento odori") -->
-  <section class="section" id="ozono" aria-labelledby="h-ozono">
+  <!-- 2d. Ozone (original: "Sanificazione all'ozono e trattamento odori"). Restyled 2026-12-09: a dark panel with
+       the photo, what it treats, where, the machine and the course, and two actions. The time before you can go back
+       in stays out until the client gives one figure (the old site says 20 minutes in one place, 30-40 in another). -->
+  <section class="section ozone" id="ozono" aria-labelledby="h-ozono">
     <div class="wrap">
-      <h2 id="h-ozono">Sanificazione all’ozono e trattamento odori.</h2>
-      <div class="who-grid">
-        <figure class="pic crop tall">
+      <div class="ozone-panel dark on-black">
+        <figure class="ozone-pic">
           <img src="assets/photos/real-ozono-generatore.webp" alt="Un tecnico in tuta protettiva, mascherina e guanti accende il generatore di ozono sul tappeto del soggiorno" width="1200" height="1600" loading="lazy" decoding="async">
-          
         </figure>
-        <div class="prose">
-        <p>Contro cattivi odori, muffe e contaminazione microbica, con generatori di ozono professionali e personale formato.</p>
-        <p>Formazione IWM per l’uso del generatore Ozocid 400 (aprile 2026). <span class="todo">Tempo di rientro dopo il trattamento.</span></p>
-        <p><a href="sanificazione-ozono/index.html">Come funziona la sanificazione a ozono</a></p>
+        <div class="ozone-text">
+          <p class="ozone-kind"><span class="ic" aria-hidden="true"><i class="ph-bold ph-wind ph"></i></span>Su appuntamento</p>
+          <h2 id="h-ozono">Sanificazione all’ozono e trattamento odori.</h2>
+          <p class="lead">Contro cattivi odori, muffe e contaminazione microbica, con generatori di ozono professionali e personale formato.</p>
+          <ul class="ozone-uses">
+            <li><i class="ph-bold ph-drop-half ph" aria-hidden="true"></i>Cattivi odori</li>
+            <li><i class="ph-bold ph-plant ph" aria-hidden="true"></i>Muffe</li>
+            <li><i class="ph-bold ph-virus ph" aria-hidden="true"></i>Batteri e virus</li>
+            <li><i class="ph-bold ph-buildings ph" aria-hidden="true"></i>Case, uffici, locali</li>
+            <li><i class="ph-bold ph-car ph" aria-hidden="true"></i>Veicoli</li>
+          </ul>
+          <dl class="ozone-proof">
+            <div><dt>Il generatore</dt><dd>Ozocid 400 di IWM, con marchio CE e timer digitale</dd></div>
+            <div><dt>Il tecnico</dt><dd>Formato con il corso IWM per l’uso dell’Ozocid 400 (aprile 2026)</dd></div>
+          </dl>
+          <div class="actions">
+            <a class="btn btn-wa" href="sanificazione-ozono/index.html">Scopri la sanificazione all’ozono<i class="ph-bold ph-arrow-right ph" aria-hidden="true"></i></a>
+            <a class="btn btn-line" href="https://wa.me/390280889678?text=Ciao%2C%20vorrei%20informazioni%20sulla%20sanificazione%20a%20ozono.%20Zona%3A%20%E2%80%A6%20Cosa%20trattare%3A%20%E2%80%A6"><i class="ph-bold ph-whatsapp-logo ph" aria-hidden="true"></i>Chiedi un appuntamento</a>
+          </div>
         </div>
       </div>
     </div>
@@ -305,6 +320,5 @@
         <a class="btn btn-call btn-xl" href="tel:+390280889678"><i class="ph-bold ph-phone ph" aria-hidden="true"></i><span class="verb">Chiama</span> <span class="num">02 8088 9678</span></a>
         <a class="btn btn-wa" href="https://wa.me/390280889678?text=Ciao%2C%20ho%20bisogno%20di%20un%20intervento.%20Zona%3A%20%E2%80%A6%20Problema%3A%20%E2%80%A6"><i class="ph-bold ph-whatsapp-logo ph" aria-hidden="true"></i>Scrivi su WhatsApp</a>
       </div>
-      <p class="ai-note">Immagine di sfondo generata con IA</p>
     </div>
   </section>

@@ -37,15 +37,6 @@ const LD = {
 };
 const COMUNI = require('./comuni.json');
 
-/* {HERO_TRUST}: four facts right under the call buttons of a first screen (2026-12-09), so "can I trust this,
-   and is it open now?" is answered on the first screen of a phone. Only facts already stated on the site. */
-const HERO_TRUST = `<ul class="hero-trust" aria-label="In breve">
-          <li><i class="ph-bold ph-clock ph" aria-hidden="true"></i>Giorno e notte, 7 giorni su 7</li>
-          <li><i class="ph-bold ph-map-pin ph" aria-hidden="true"></i>Milano e 133 comuni</li>
-          <li><i class="ph-bold ph-hand-coins ph" aria-hidden="true"></i>Prezzo del lavoro prima di iniziare</li>
-          <li><i class="ph-bold ph-receipt ph" aria-hidden="true"></i>Fattura sempre</li>
-        </ul>`;
-
 /* {SERVICE_CARDS}: the services of the home page, as cards (photo, icon, name, line, one action). */
 const HOME_CARDS = [
   { href: 'servizi/idraulico/', n: 'real-idraulico-sifone', title: 'Idraulico', sub: 'Perdite, tubi rotti, scarichi intasati', icon: 'drop' },
@@ -65,13 +56,13 @@ const pages = [];
 let notFound = null;
 pages.push({
   slug: '',
-  title: "Pronto intervento a Milano con uscita a prezzo fisso, 24 ore su 24 | Emergenza Risolta",
+  title: "Pronto intervento a Milano, 24 ore su 24: nove mestieri, un numero | Emergenza Risolta",
   desc: "Idraulico, elettricista, fabbro, spurghi e altri cinque mestieri a Milano e provincia, giorno e notte. Uscita a prezzo fisso da € 61,00 IVA inclusa, prezzo del lavoro detto prima di iniziare, fattura sempre.",
   wa: WA_HOME, noindex: false, ld: LD,
   /* {HERO_FILM}: the brand film in the first screen of content/home.html */
   html: relink(fs.readFileSync(path.join(__dirname, 'home.html'), 'utf8').replace(
     '{HERO_FILM}', M.heroFilm('home', 'emergenza-risolta-16x9-it', 'video-poster')
-  ).replace('{SERVICE_CARDS}', HOME_CARDS.map(c => '        ' + M.card(c)).join('\n')).replace('{HERO_TRUST}', HERO_TRUST))
+  ).replace('{SERVICE_CARDS}', HOME_CARDS.map(c => '        ' + M.card(c)).join('\n')))
 });
 function page({ dir, file = 'index.html', title, desc, wa, main }) {
   const waPage = wa ? waUrl(wa) : WA_HOME;
@@ -108,7 +99,6 @@ const closing = () => `
         ${callBtn(true)}
         ${waBtn()}
       </div>
-      <p class="ai-note">Immagine di sfondo generata con IA</p>
     </div>
   </section>`;
 const CLOSING = new Set(['servizi', 'pronto-intervento', 'prezzi', 'zone-servite', 'chi-siamo', 'sanificazione-ozono', 'videoassistenza']);
@@ -120,7 +110,6 @@ const hero =({ h1, lead, actions, fee, photo, media }) => `<section class="page-
       ${lead ? `<p class="lead">${lead}</p>` : ''}
       ${actions ? `<div class="actions" data-first-actions>\n        ${actions}\n      </div>` : ''}
       ${fee || ''}
-      ${fee ? HERO_TRUST : ''}
       ${photo ? `</div>\n      ${M.photo(photo, '', 'hero-photo', true)}` : media ? `</div>\n      ${media}` : ''}
     </div>
   </section>`;
@@ -430,12 +419,12 @@ ${comuniList}
 
 /* ---------- company (Document) ---------- */
 page({
-  dir: 'chi-siamo', title: 'Chi siamo: una SRL di Cernusco sul Naviglio per nove mestieri',
-  desc: 'Emergenza Risolta SRL, Cernusco sul Naviglio: un’unica impresa per nove mestieri del pronto intervento a Milano e provincia. Ragione sociale, partita IVA, sede.',
+  dir: 'chi-siamo', title: 'Chi siamo: un’impresa sola per nove mestieri, a Milano e provincia',
+  desc: 'Emergenza Risolta: un’unica impresa per nove mestieri del pronto intervento a Milano e provincia. Ragione sociale, partita IVA, sede.',
   main: `
   ${crumbs([['Home', ''], ['Chi siamo']])}
 
-  ${hero({ photo: 'real-idraulico-radiatore', h1: 'Un’impresa sola per nove mestieri, con sede a Cernusco sul Naviglio.', lead: 'Un’unica impresa per nove mestieri del pronto intervento: un numero da chiamare, a Milano e provincia.' })}
+  ${hero({ photo: 'real-idraulico-radiatore', h1: 'Un’impresa sola per nove mestieri, a Milano e provincia.', lead: 'Un’unica impresa per nove mestieri del pronto intervento: un numero da chiamare, a Milano e provincia.' })}
 
   ${O.chiSiamoWhy()}
 

@@ -102,7 +102,8 @@ Object.assign(ALT, OVR.alt);
 /* A slot that has its own picture in the asset manifest shows it once the file is in the site
    (put there by Media Production/tools/ingest-media.js); until then it keeps the photo it had. */
 const pick = (n, fallback) => DIMS[n] && require('fs').existsSync(require('path').join(__dirname, '..', 'public', 'assets', 'photos', n + '.webp')) ? n : fallback;
-const AI_NOTE = '<span class="ai-note">Immagine generata con IA</span>';
+/* No AI line under pictures any more: the client asked for it to go (2026-12-09). */
+const AI_NOTE = '';
 
 const img = (n, { cls = '', eager = false, alt } = {}) => {
   if (!DIMS[n]) throw new Error('unknown photo: ' + n);
@@ -172,7 +173,7 @@ const card = ({ href, n, title, sub = '', icon = '', booked = false, wa = '', po
   const action = booked
     ? `<a class="svc-act svc-act-wa" href="${wa}"><i class="ph-bold ph-whatsapp-logo ph" aria-hidden="true"></i>Scrivici<span class="vh"> su WhatsApp per ${title}</span></a>`
     : `<a class="svc-act" href="${TEL}"><i class="ph-bold ph-phone ph" aria-hidden="true"></i>Chiama<span class="vh"> per ${title}, 02 8088 9678</span></a>`;
-  return `<li class="svc-card"><a class="svc-main" href="${href}"><span class="shot">${pic}${icon ? `<span class="ic" aria-hidden="true"><i class="ph-bold ph-${icon} ph"></i></span>` : ''}${isAI(n) ? AI_NOTE : ''}</span><span class="what">${title}</span>${sub ? `<span class="who">${sub}</span>` : ''}<span class="more">Vedi il servizio<i class="ph-bold ph-caret-right ph" aria-hidden="true"></i></span></a>${action}</li>`;
+  return `<li class="svc-card"><a class="svc-main" href="${href}"><span class="shot">${pic}${icon ? `<span class="ic" aria-hidden="true"><i class="ph-bold ph-${icon} ph"></i></span>` : ''}</span><span class="what">${title}</span>${sub ? `<span class="who">${sub}</span>` : ''}<span class="more">Vedi il servizio<i class="ph-bold ph-caret-right ph" aria-hidden="true"></i></span></a>${action}</li>`;
 };
 const EXTRA_TILES = [['sanificazione-ozono/', 'ozono-macchina-ai', 'Sanificazione a ozono', 'Odori, muffe, ambienti e veicoli'], ['videoassistenza/', 'video-hero-v4-ai', 'Videoassistenza', 'Un tecnico guarda il guasto con te']];
 

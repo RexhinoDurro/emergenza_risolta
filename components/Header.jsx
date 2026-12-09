@@ -1,8 +1,8 @@
 import { Fragment } from 'react';
 import Icon from './Icon';
-import { BOOKED, MAIN, MENU, TEL_HREF, TEL_SHOWN, URGENT } from './nav';
-
-const links = list => list.map(([href, label]) => <a key={href} href={href}>{label}</a>);
+import Translate from './Translate';
+import { MENU, TEL_HREF, TEL_SHOWN } from './nav';
+import { ORIGIN } from '@/lib/site';
 
 export default function Header() {
   return (
@@ -14,26 +14,15 @@ export default function Header() {
           <img className="long" src="/assets/brand/logo-long-upright-on-dark.svg" alt="" width="312" height="126" />
         </a>
 
-        <nav className="nav" aria-label="Principale">
-          <details data-menu="">
-            <summary>Servizi <Icon name="caret-down" /></summary>
-            <div className="nav-panel">
-              <h2>Pronto intervento, 24 ore su 24</h2>
-              {links(URGENT)}
-              <a href="/servizi">Tutti i servizi</a>
-              <h2>Su appuntamento</h2>
-              {links(BOOKED)}
-            </div>
-          </details>
-          {links(MAIN)}
-        </nav>
-
         <a className="header-call" href={TEL_HREF} aria-label={`Chiama ${TEL_SHOWN}`}>
           <Icon name="phone" /><span className="verb">Chiama</span><span className="num">{TEL_SHOWN}</span>
         </a>
 
+        <Translate origin={ORIGIN} />
+
+        {/* Every link lives behind the burger, on phones and computers alike (2026-12-09). */}
         <details className="menu" data-menu="">
-          <summary><Icon name="list" /><Icon name="x" />Menu</summary>
+          <summary title="Menu"><Icon name="list" /><Icon name="x" /><span className="vh">Menu</span></summary>
           <nav className="menu-panel" aria-label="Menu">
             {MENU.map(([title, list]) => (
               <Fragment key={title}>

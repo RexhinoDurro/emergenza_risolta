@@ -33,7 +33,6 @@ function Picture({ picture, eager, className = 'pic hero-photo wide-subject' }) 
         decoding="async"
         {...(eager ? { fetchPriority: 'high' } : { loading: 'lazy' })}
       />
-      {picture.is_ai ? <figcaption><span className="ai-note">Immagine generata con IA</span></figcaption> : null}
     </figure>
   );
 }

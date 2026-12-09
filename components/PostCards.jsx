@@ -13,7 +13,6 @@ export default function PostCards({ posts, headingLevel = 'h3' }) {
             {post.cover ? (
               <span className="post-pic">
                 <img src={post.cover.url} alt="" width={post.cover.width} height={post.cover.height} loading="lazy" decoding="async" />
-                {post.cover.is_ai ? <span className="ai-note">Immagine generata con IA</span> : null}
               </span>
             ) : (
               <span className="post-pic post-pic-empty" aria-hidden="true"><Icon name={post.section === 'guide' ? 'first-aid' : 'article'} /></span>
