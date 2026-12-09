@@ -105,10 +105,22 @@ const pick = (n, fallback) => DIMS[n] && require('fs').existsSync(require('path'
 /* No AI line under pictures any more: the client asked for it to go (2026-12-09). */
 const AI_NOTE = '';
 
+/* The smaller copies made by scripts/photo-sizes.js, when they exist: the browser picks the one it needs.
+   A first-screen photo fills about half a wide screen; a card about a third. */
+const PHOTOS = require('path').join(__dirname, '..', 'public', 'assets', 'photos');
+const srcset = (n, w, eager) => {
+  const fs = require('fs');
+  const sizes = [640, 1024].filter(size => fs.existsSync(require('path').join(PHOTOS, `w${size}`, n + '.webp')));
+  if (!sizes.length) return '';
+  const list = [...sizes.map(size => `assets/photos/w${size}/${n}.webp ${size}w`), `assets/photos/${n}.webp ${w}w`].join(', ');
+  const slot = eager ? '(min-width: 900px) 50vw, 100vw' : '(min-width: 1000px) 33vw, (min-width: 600px) 50vw, 100vw';
+  return ` srcset="${list}" sizes="${slot}"`;
+};
+
 const img = (n, { cls = '', eager = false, alt } = {}) => {
   if (!DIMS[n]) throw new Error('unknown photo: ' + n);
   const [w, h] = DIMS[n];
-  return `<img${cls ? ` class="${cls}"` : ''} src="assets/photos/${n}.webp" alt="${esc(alt !== undefined ? alt : ALT[n] || '')}" width="${w}" height="${h}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"${OVR.focus[n] ? ` style="object-position:${OVR.focus[n]}"` : ''}>`;
+  return `<img${cls ? ` class="${cls}"` : ''} src="assets/photos/${n}.webp"${srcset(n, w, eager)} alt="${esc(alt !== undefined ? alt : ALT[n] || '')}" width="${w}" height="${h}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"${OVR.focus[n] ? ` style="object-position:${OVR.focus[n]}"` : ''}>`;
 };
 
 /* cls: "crop" = 4:3, "tall" = portrait on wide screens, "wide" = banner, "hero-photo" */
@@ -189,4 +201,4 @@ const TRADE_ICON = {
 };
 const ic = name => `<span class="ic" aria-hidden="true"><i class="ph-duotone ph-${name} ph"></i></span>`;
 
-module.exports = { DIMS, ALT, HERO, SHOTS, EXTRA_TILES, TRADE_ICON, ic, img, photo, film, heroFilm, tile, card, isAI, pick };
+module.exports = { DIMS, ALT, HERO, SHOTS, EXTRA_TILES, TRADE_ICON, ic, img, photo, film, heroFilm, tile, card, isAI, pick, srcset };

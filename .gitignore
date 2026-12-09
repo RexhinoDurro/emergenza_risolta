@@ -15,3 +15,5 @@ Thumbs.db
 
 # copied from node_modules at build time (scripts/copy-vendor.js)
 /public/vendor/
+public/assets/photos/w640/
+public/assets/photos/w1024/
