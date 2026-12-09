@@ -161,6 +161,19 @@ const heroFilm = (slug, film = `${slug}-it`, poster = `${slug}-poster-it`) => `<
 
 /* A link with a photo above its name: the list of trades on the home page, "other trades" on trade pages. */
 const tile = (href, n, title, sub = '') => `<li><a class="tile" href="${href}"><span class="shot">${img(n, { alt: '' })}</span><span class="what">${title}</span>${sub ? `<span class="who">${sub}</span>` : ''}</a></li>`;
+/* A service card (2026-12-09): the photo with the trade's icon on it (and the AI line when the picture is
+   generated), the name, one line of what it fixes, and one action at the bottom. Urgent trades call;
+   booked services ask on WhatsApp, never "call now" (website rules: a booked service is never an emergency).
+   The card's upper part opens the service page. */
+const TEL = 'tel:+390280889678';
+const card = ({ href, n, title, sub = '', icon = '', booked = false, wa = '', pos = '' }) => {
+  let pic = img(n, { alt: '' });
+  if (pos && !/ style="/.test(pic)) pic = pic.replace('<img ', `<img style="object-position:${pos}" `);
+  const action = booked
+    ? `<a class="svc-act svc-act-wa" href="${wa}"><i class="ph-bold ph-whatsapp-logo ph" aria-hidden="true"></i>Scrivici<span class="vh"> su WhatsApp per ${title}</span></a>`
+    : `<a class="svc-act" href="${TEL}"><i class="ph-bold ph-phone ph" aria-hidden="true"></i>Chiama<span class="vh"> per ${title}, 02 8088 9678</span></a>`;
+  return `<li class="svc-card"><a class="svc-main" href="${href}"><span class="shot">${pic}${icon ? `<span class="ic" aria-hidden="true"><i class="ph-bold ph-${icon} ph"></i></span>` : ''}${isAI(n) ? AI_NOTE : ''}</span><span class="what">${title}</span>${sub ? `<span class="who">${sub}</span>` : ''}<span class="more">Vedi il servizio<i class="ph-bold ph-caret-right ph" aria-hidden="true"></i></span></a>${action}</li>`;
+};
 const EXTRA_TILES = [['sanificazione-ozono/', 'ozono-macchina-ai', 'Sanificazione a ozono', 'Odori, muffe, ambienti e veicoli'], ['videoassistenza/', 'video-hero-v4-ai', 'Videoassistenza', 'Un tecnico guarda il guasto con te']];
 
 /* One icon per trade, all in the same colour (website rules: never a different colour per service). */
@@ -170,4 +183,4 @@ const TRADE_ICON = {
 };
 const ic = name => `<span class="ic" aria-hidden="true"><i class="ph-bold ph-${name} ph"></i></span>`;
 
-module.exports = { DIMS, ALT, HERO, SHOTS, EXTRA_TILES, TRADE_ICON, ic, img, photo, film, heroFilm, tile, isAI, pick };
+module.exports = { DIMS, ALT, HERO, SHOTS, EXTRA_TILES, TRADE_ICON, ic, img, photo, film, heroFilm, tile, card, isAI, pick };

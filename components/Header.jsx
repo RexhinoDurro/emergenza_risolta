@@ -8,7 +8,11 @@ export default function Header() {
   return (
     <header className="header on-black">
       <div className="wrap">
-        <a className="logo" href="/"><img src="/assets/brand/logo-long-on-dark.svg" alt="Emergenza Risolta, home" width="143" height="52" /></a>
+        {/* The two logos together: the client's round badge and the long logo, upright (2026-12-09). */}
+        <a className="logo" href="/" aria-label="Emergenza Risolta, home">
+          <img className="badge" src="/assets/brand/logo-badge.png" alt="" width="320" height="320" />
+          <img className="long" src="/assets/brand/logo-long-upright-on-dark.svg" alt="" width="312" height="126" />
+        </a>
 
         <nav className="nav" aria-label="Principale">
           <details data-menu="">
@@ -25,7 +29,7 @@ export default function Header() {
         </nav>
 
         <a className="header-call" href={TEL_HREF} aria-label={`Chiama ${TEL_SHOWN}`}>
-          <Icon name="phone" /><span className="num">{TEL_SHOWN}</span>
+          <Icon name="phone" /><span className="verb">Chiama</span><span className="num">{TEL_SHOWN}</span>
         </a>
 
         <details className="menu" data-menu="">

@@ -37,6 +37,30 @@ const LD = {
 };
 const COMUNI = require('./comuni.json');
 
+/* {HERO_TRUST}: four facts right under the call buttons of a first screen (2026-12-09), so "can I trust this,
+   and is it open now?" is answered on the first screen of a phone. Only facts already stated on the site. */
+const HERO_TRUST = `<ul class="hero-trust" aria-label="In breve">
+          <li><i class="ph-bold ph-clock ph" aria-hidden="true"></i>Giorno e notte, 7 giorni su 7</li>
+          <li><i class="ph-bold ph-map-pin ph" aria-hidden="true"></i>Milano e 133 comuni</li>
+          <li><i class="ph-bold ph-hand-coins ph" aria-hidden="true"></i>Prezzo del lavoro prima di iniziare</li>
+          <li><i class="ph-bold ph-receipt ph" aria-hidden="true"></i>Fattura sempre</li>
+        </ul>`;
+
+/* {SERVICE_CARDS}: the services of the home page, as cards (photo, icon, name, line, one action). */
+const HOME_CARDS = [
+  { href: 'servizi/idraulico/', n: 'real-idraulico-sifone', title: 'Idraulico', sub: 'Perdite, tubi rotti, scarichi intasati', icon: 'drop' },
+  { href: 'servizi/elettricista/', n: 'real-elettricista-quadro', title: 'Elettricista', sub: 'Manca la corrente, salta il salvavita, cortocircuiti', icon: 'lightning' },
+  { href: 'servizi/fabbro-serramenti/', n: 'real-fabbro-cilindro', title: 'Fabbro e serramenti', sub: 'Chiuso fuori, serrature e serrande bloccate', icon: 'key' },
+  { href: 'servizi/spurghi/', n: 'real-spurghi-cucina', title: 'Spurghi', sub: 'Fosse piene, scarichi lenti, cattivo odore dai pozzetti', icon: 'toilet' },
+  { href: 'servizi/cambio-gomma/', n: 'svc-cambio-gomma-v5-ai', title: 'Cambio gomma', sub: 'Gomma forata: montiamo il tuo ruotino', icon: 'tire' },
+  { href: 'servizi/disinfestazione/', n: 'real-ozono-generatore', title: 'Disinfestazione', sub: 'Vespe, topi, blatte, cimici dei letti', icon: 'bug' },
+  { href: 'servizi/climatizzazione/', n: 'svc-climatizzazione-v4-ai', title: 'Climatizzazione', sub: 'Non raffredda, perde acqua, ricarica gas, installazione', icon: 'snowflake', pos: '100% 50%' },
+  { href: 'servizi/carpenteria-metallica/', n: 'svc-carpenteria-metallica-v4-ai', title: 'Carpenteria metallica', sub: 'Cancelli, inferriate, ringhiere, saldature', icon: 'hammer' },
+  { href: 'servizi/sgombero/', n: 'svc-sgombero-v4-ai', title: 'Sgombero', sub: 'Case, cantine, uffici: sopralluogo e preventivo', icon: 'package', pos: '50% 50%' },
+  { href: 'sanificazione-ozono/', n: 'ozono-macchina-ai', title: 'Sanificazione a ozono', sub: 'Odori, muffe, ambienti e veicoli', icon: 'wind', booked: true, wa: waUrl('Ciao, vorrei informazioni sulla sanificazione a ozono. Zona: … Cosa trattare: …') },
+  { href: 'videoassistenza/', n: 'video-hero-v4-ai', title: 'Videoassistenza', sub: 'Un tecnico guarda il guasto con te', icon: 'video-camera', booked: true, wa: waUrl('Ciao, vorrei una videoassistenza. Problema: …'), pos: '50% 50%' },
+];
+
 const pages = [];
 let notFound = null;
 pages.push({
@@ -47,7 +71,7 @@ pages.push({
   /* {HERO_FILM}: the brand film in the first screen of content/home.html */
   html: relink(fs.readFileSync(path.join(__dirname, 'home.html'), 'utf8').replace(
     '{HERO_FILM}', M.heroFilm('home', 'emergenza-risolta-16x9-it', 'video-poster')
-  ))
+  ).replace('{SERVICE_CARDS}', HOME_CARDS.map(c => '        ' + M.card(c)).join('\n')).replace('{HERO_TRUST}', HERO_TRUST))
 });
 function page({ dir, file = 'index.html', title, desc, wa, main }) {
   const waPage = wa ? waUrl(wa) : WA_HOME;
@@ -89,13 +113,14 @@ const closing = () => `
   </section>`;
 const CLOSING = new Set(['servizi', 'pronto-intervento', 'prezzi', 'zone-servite', 'chi-siamo', 'sanificazione-ozono', 'videoassistenza']);
 /* `media`: ready-made markup for the right column instead of a photo (a trade's film). */
-const hero = ({ h1, lead, actions, fee, photo, media }) => `<section class="page-hero dark on-black${media ? ' with-film' : ''}" aria-labelledby="h-hero">
+const hero =({ h1, lead, actions, fee, photo, media }) => `<section class="page-hero dark on-black${media ? ' with-film' : ''}" aria-labelledby="h-hero">
     <div class="wrap${photo || media ? ' hero-grid' : ''}">
       ${photo || media ? '<div>' : ''}
       <h1 id="h-hero">${h1}</h1>
       ${lead ? `<p class="lead">${lead}</p>` : ''}
       ${actions ? `<div class="actions" data-first-actions>\n        ${actions}\n      </div>` : ''}
       ${fee || ''}
+      ${fee ? HERO_TRUST : ''}
       ${photo ? `</div>\n      ${M.photo(photo, '', 'hero-photo', true)}` : media ? `</div>\n      ${media}` : ''}
     </div>
   </section>`;
@@ -237,8 +262,8 @@ ${steps.map(([a, b]) => `        <li><div><strong>${a}</strong> ${b}</div></li>`
     <div class="wrap">
       <h2 id="h-related" class="vh">Altri mestieri</h2>
       <p class="group-title">Serve un altro mestiere?</p>
-      <ul class="tiles">
-${t.related.map(s => '        ' + M.tile(`servizi/${s}/`, M.HERO[s], bySlug[s].name, bySlug[s].typical)).join('\n')}
+      <ul class="svc-cards">
+${t.related.map(s => '        ' + M.card({ href: `servizi/${s}/`, n: M.HERO[s], title: bySlug[s].name, sub: bySlug[s].typical, icon: M.TRADE_ICON[s] || '', booked: !!bySlug[s].bookable, wa: waUrl(`Ciao, vorrei informazioni su: ${bySlug[s].name}. Zona: …`) })).join('\n')}
       </ul>
       <p class="booked"><a href="servizi/">Tutti i servizi</a></p>
     </div>
