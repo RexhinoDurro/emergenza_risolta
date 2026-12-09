@@ -97,7 +97,7 @@ ${items.map(s => `        <li>${s}</li>`).join('\n')}
 /* Points with a title: an icon each when the row gives one (["Title", "text", "icon"]). */
 const titled = rows => rows.some(row => row[2])
   ? `<ul class="points">
-${rows.map(([a, b, i]) => `        <li><span class="ic" aria-hidden="true"><i class="ph-bold ph-${i || 'check'} ph"></i></span><div><strong>${a}</strong><p>${b}</p></div></li>`).join('\n')}
+${rows.map(([a, b, i]) => `        <li><span class="ic" aria-hidden="true"><i class="ph-duotone ph-${i || 'check'} ph"></i></span><div><strong>${a}</strong><p>${b}</p></div></li>`).join('\n')}
       </ul>`
   : `<ul class="plain">
 ${rows.map(([a, b]) => `        <li><strong>${a}</strong> ${b}</li>`).join('\n')}

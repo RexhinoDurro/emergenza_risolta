@@ -22,7 +22,6 @@ export default function Footer({ wa }) {
 
         <div className="company">
           <p><strong>EMERGENZA RISOLTA SRL</strong> · Sede legale: Via Giuseppe Mazzini 3/A, 20063 Cernusco sul Naviglio (MI) · P.IVA e C.F. 14625640967 · REA MI-2796707, Registro Imprese di Milano Monza Brianza Lodi · <span className="todo">Capitale sociale € … i.v.</span></p>
-          <p className="ai-footnote">Alcune immagini del sito sono generate con intelligenza artificiale e sono indicate: le persone che vi compaiono non sono persone reali.</p>
           <p>PEC <a href="mailto:emergenzarisoltasrl@pec.it">emergenzarisoltasrl@pec.it</a> · <a href="mailto:info@emergenzarisolta.eu">info@emergenzarisolta.eu</a></p>
         </div>
       </div>

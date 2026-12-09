@@ -1,5 +1,5 @@
 import { Atkinson_Hyperlegible_Next, Barlow_Semi_Condensed } from 'next/font/google';
-import '@phosphor-icons/web/bold';
+import '@phosphor-icons/web/duotone';
 import './site.css';
 import SiteBehaviour from '@/components/SiteBehaviour';
 import { ORIGIN } from '@/lib/site';

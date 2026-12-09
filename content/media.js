@@ -139,7 +139,7 @@ const film = (file, poster, label, desc, w = 1080, h = 1080, cls = '') => {
             </video>
           </div>
           <figcaption class="film-caption">
-            <button class="film-play" type="button" aria-label="Guarda il filmato: ${name.replace(/^Filmato: /, '')}"><i class="ph-bold ph-play ph" aria-hidden="true"></i>Guarda il filmato</button>
+            <button class="film-play" type="button" aria-label="Guarda il filmato: ${name.replace(/^Filmato: /, '')}"><i class="ph-duotone ph-play ph" aria-hidden="true"></i>Guarda il filmato</button>
             <details class="film-desc"><summary>Descrizione del filmato</summary><p>${o.desc || desc}</p></details></figcaption>
         </figure>`;
 };
@@ -167,13 +167,17 @@ const tile = (href, n, title, sub = '') => `<li><a class="tile" href="${href}"><
    booked services ask on WhatsApp, never "call now" (website rules: a booked service is never an emergency).
    The card's upper part opens the service page. */
 const TEL = 'tel:+390280889678';
-const card = ({ href, n, title, sub = '', icon = '', booked = false, wa = '', pos = '' }) => {
+const card = ({ href, n, title, sub = '', icon = '', booked = false, wa = '', pos = '', more = 'Vedi il servizio' }) => {
+  /* no photo (the "Non sai chi serve?" card): a dark frame with the icon large, so the grid keeps its rhythm */
+  if (!n) {
+    return `<li class="svc-card svc-card-ask"><a class="svc-main" href="${href}"><span class="shot shot-blank"><span class="ic" aria-hidden="true"><i class="ph-duotone ph-${icon} ph"></i></span></span><span class="what">${title}</span>${sub ? `<span class="who">${sub}</span>` : ''}<span class="more">${more}<i class="ph-duotone ph-caret-right ph" aria-hidden="true"></i></span></a><a class="svc-act svc-act-wa" href="${wa}"><i class="ph-duotone ph-whatsapp-logo ph" aria-hidden="true"></i>Scrivici<span class="vh"> su WhatsApp</span></a></li>`;
+  }
   let pic = img(n, { alt: '' });
   if (pos && !/ style="/.test(pic)) pic = pic.replace('<img ', `<img style="object-position:${pos}" `);
   const action = booked
-    ? `<a class="svc-act svc-act-wa" href="${wa}"><i class="ph-bold ph-whatsapp-logo ph" aria-hidden="true"></i>Scrivici<span class="vh"> su WhatsApp per ${title}</span></a>`
-    : `<a class="svc-act" href="${TEL}"><i class="ph-bold ph-phone ph" aria-hidden="true"></i>Chiama<span class="vh"> per ${title}, 02 8088 9678</span></a>`;
-  return `<li class="svc-card"><a class="svc-main" href="${href}"><span class="shot">${pic}${icon ? `<span class="ic" aria-hidden="true"><i class="ph-bold ph-${icon} ph"></i></span>` : ''}</span><span class="what">${title}</span>${sub ? `<span class="who">${sub}</span>` : ''}<span class="more">Vedi il servizio<i class="ph-bold ph-caret-right ph" aria-hidden="true"></i></span></a>${action}</li>`;
+    ? `<a class="svc-act svc-act-wa" href="${wa}"><i class="ph-duotone ph-whatsapp-logo ph" aria-hidden="true"></i>Scrivici<span class="vh"> su WhatsApp per ${title}</span></a>`
+    : `<a class="svc-act" href="${TEL}"><i class="ph-duotone ph-phone ph" aria-hidden="true"></i>Chiama<span class="vh"> per ${title}, 02 8088 9678</span></a>`;
+  return `<li class="svc-card"><a class="svc-main" href="${href}"><span class="shot">${pic}${icon ? `<span class="ic" aria-hidden="true"><i class="ph-duotone ph-${icon} ph"></i></span>` : ''}</span><span class="what">${title}</span>${sub ? `<span class="who">${sub}</span>` : ''}<span class="more">Vedi il servizio<i class="ph-duotone ph-caret-right ph" aria-hidden="true"></i></span></a>${action}</li>`;
 };
 const EXTRA_TILES = [['sanificazione-ozono/', 'ozono-macchina-ai', 'Sanificazione a ozono', 'Odori, muffe, ambienti e veicoli'], ['videoassistenza/', 'video-hero-v4-ai', 'Videoassistenza', 'Un tecnico guarda il guasto con te']];
 
@@ -182,6 +186,6 @@ const TRADE_ICON = {
   idraulico: 'drop', elettricista: 'lightning', 'fabbro-serramenti': 'key', spurghi: 'toilet', 'cambio-gomma': 'tire',
   disinfestazione: 'bug', climatizzazione: 'snowflake', 'carpenteria-metallica': 'hammer', sgombero: 'package'
 };
-const ic = name => `<span class="ic" aria-hidden="true"><i class="ph-bold ph-${name} ph"></i></span>`;
+const ic = name => `<span class="ic" aria-hidden="true"><i class="ph-duotone ph-${name} ph"></i></span>`;
 
 module.exports = { DIMS, ALT, HERO, SHOTS, EXTRA_TILES, TRADE_ICON, ic, img, photo, film, heroFilm, tile, card, isAI, pick };

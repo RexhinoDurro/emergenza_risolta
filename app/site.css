@@ -144,7 +144,9 @@ h3 { font-size: var(--fs-h3); line-height: 1.15; }
   display: inline-flex; align-items: center; justify-content: center; gap: 4px; flex: none;
   min-width: 48px; height: 48px; padding-inline: var(--s2); border-radius: var(--radius);
   color: #fff; text-decoration: none; font-family: var(--display); font-weight: 700; font-size: 1rem;
+  background: none; border: 0; cursor: pointer;
 }
+.header-lang[aria-pressed="true"] { box-shadow: inset 0 0 0 2px #fff; }
 .header-lang .ph { font-size: 1.25rem; }
 .header-lang:hover { background: #1f1f1f; }
 @media (max-width: 419.98px) { .header-lang .ph { display: none; } .header-lang { min-width: 40px; padding-inline: 0; } }
@@ -906,7 +908,7 @@ main:has(> .closing:last-child) + .footer { margin-top: 0; border-top: 1px solid
 .svc-card .shot { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; background: var(--surface-warm); margin-bottom: var(--s2); }
 .svc-card .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 400ms var(--ease); }
 .svc-main:hover .shot img, .svc-main:focus-visible .shot img { transform: scale(1.04); }
-.svc-card .shot .ic { position: absolute; left: var(--s2); top: var(--s2); width: 40px; height: 40px; background: #fff; color: var(--red); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25); }
+.svc-card .shot .ic { position: absolute; left: var(--s2); top: var(--s2); width: 40px; height: 40px; }
 .svc-card .shot .ic .ph { font-size: 1.375rem; }
 .svc-card .shot .ai-note { position: absolute; left: 0; right: 0; bottom: 0; padding: 2px 6px; background: rgba(255, 255, 255, 0.88); color: var(--ink); font-size: 0.6875rem; line-height: 1.3; }
 .svc-card .what { padding-inline: var(--s3); font-family: var(--display); font-weight: 700; font-size: var(--fs-lead); line-height: 1.15; overflow-wrap: anywhere; }
@@ -948,36 +950,35 @@ main:has(> .closing:last-child) + .footer { margin-top: 0; border-top: 1px solid
 }
 
 /* =====================================================================
-   Icon chips in colour (client decision, 2026-12-09): one colour per trade
-   and per idea, so the icon names the thing at a glance and the red stays
-   for calling. One style everywhere: a rounded square, the same Phosphor
-   Bold icon in white, the same size within a list. The colour comes from
-   the icon (each colour passes 3:1 against the white icon).
+   Icons (client decision, 2026-12-09, second pass): one style on the whole
+   site, Phosphor Duotone (regular strokes, round caps, a soft fill of the
+   same colour). Icons that stand in a chip sit on a dark tile, never on a
+   filled colour square: #18181B with a 1 px white border at 8 %, 12 px
+   corners. Each trade and each idea has its own bright colour (each at
+   least 4.5:1 on the tile); red stays for calling and "what to do now".
    ===================================================================== */
-.ic { border-radius: 12px; }
-.ic.ic:has(> .ph) { color: #fff; }
-.ic.ic:has(> .ph-drop) { background: #1C6FD1; }                          /* water: idraulico */
-.ic.ic:has(> .ph-lightning) { background: #B86E00; }                     /* power: elettricista */
-.ic.ic:has(> .ph-key), .ic.ic:has(> .ph-garage) { background: #3D4652; } /* locks, shutters: fabbro */
-.ic.ic:has(> .ph-toilet), .ic.ic:has(> .ph-truck) { background: #2E7D32; } /* drains: spurghi */
-.ic.ic:has(> .ph-tire) { background: #6A4BB8; }                          /* cambio gomma */
-.ic.ic:has(> .ph-bug) { background: #C94F12; }                           /* disinfestazione */
-.ic.ic:has(> .ph-snowflake) { background: #0B7F96; }                     /* climatizzazione */
-.ic.ic:has(> .ph-hammer) { background: #5E6875; }                        /* carpenteria metallica */
-.ic.ic:has(> .ph-package) { background: #8A5528; }                       /* sgombero */
-.ic.ic:has(> .ph-wind) { background: #0F857E; }                          /* ozono */
-.ic.ic:has(> .ph-video-camera) { background: #B3164F; }                  /* videoassistenza */
-.ic.ic:has(> .ph-first-aid), .ic.ic:has(> .ph-map-pin) { background: var(--red); } /* what to do now, where */
-.ic.ic:has(> .ph-question), .ic.ic:has(> .ph-newspaper), .ic.ic:has(> .ph-image) { background: #57524D; }
-/* ideas: price green, invoice blue, a person answers violet, who comes amber, time cyan, trust green, home teal */
-.ic.ic:has(> .ph-tag), .ic.ic:has(> .ph-shield-check), .ic.ic:has(> .ph-seal-check) { background: #2E7D32; }
-.ic.ic:has(> .ph-receipt) { background: #1C6FD1; }
-.ic.ic:has(> .ph-phone-call), .ic.ic:has(> .ph-hand-heart) { background: #6A4BB8; }
-.ic.ic:has(> .ph-user) { background: #B86E00; }
-.ic.ic:has(> .ph-clock) { background: #0B7F96; }
-.ic.ic:has(> .ph-house) { background: #0F857E; }
-/* on a photo the chip keeps a thin white edge so it never sinks into the picture */
-.svc-card .shot .ic.ic { box-shadow: 0 0 0 2px #fff, 0 2px 6px rgba(0, 0, 0, 0.3); }
+.ph-duotone::before { opacity: 0.3; }
+.ic, .ic.ic { border-radius: 12px; background: #18181B; border: 1px solid rgba(255, 255, 255, 0.08); color: #FF7A6E; }
+.ic.ic:has(> .ph-drop) { color: #5AA9FF; }                            /* water: idraulico */
+.ic.ic:has(> .ph-lightning) { color: #FFC24A; }                       /* power: elettricista */
+.ic.ic:has(> .ph-key), .ic.ic:has(> .ph-garage) { color: #D5DBE3; }   /* locks, shutters: fabbro */
+.ic.ic:has(> .ph-toilet), .ic.ic:has(> .ph-truck) { color: #5BD47A; } /* drains: spurghi */
+.ic.ic:has(> .ph-tire) { color: #B9A3FF; }                            /* cambio gomma */
+.ic.ic:has(> .ph-bug) { color: #FF8F57; }                             /* disinfestazione */
+.ic.ic:has(> .ph-snowflake) { color: #4FD6EC; }                       /* climatizzazione */
+.ic.ic:has(> .ph-hammer) { color: #B0BAC6; }                          /* carpenteria metallica */
+.ic.ic:has(> .ph-package) { color: #E3AE78; }                         /* sgombero */
+.ic.ic:has(> .ph-wind) { color: #43D1C6; }                            /* ozono */
+.ic.ic:has(> .ph-video-camera) { color: #FF78AC; }                    /* videoassistenza */
+.ic.ic:has(> .ph-first-aid), .ic.ic:has(> .ph-map-pin) { color: #FF6B5E; }
+.ic.ic:has(> .ph-question), .ic.ic:has(> .ph-newspaper), .ic.ic:has(> .ph-image) { color: #D9D4CE; }
+.ic.ic:has(> .ph-tag), .ic.ic:has(> .ph-shield-check), .ic.ic:has(> .ph-seal-check) { color: #5BD47A; } /* price, trust */
+.ic.ic:has(> .ph-receipt) { color: #5AA9FF; }                         /* invoice */
+.ic.ic:has(> .ph-phone-call), .ic.ic:has(> .ph-hand-heart) { color: #B9A3FF; } /* a person answers */
+.ic.ic:has(> .ph-user) { color: #FFC24A; }                            /* who comes */
+.ic.ic:has(> .ph-clock) { color: #4FD6EC; }
+.ic.ic:has(> .ph-house) { color: #43D1C6; }
+.svc-card .shot .ic.ic { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35); }
 
 /* ---------- the first screen's headline (2026-12-09): "Nove mestieri, un numero." and, on its own line,
    "Sempre disponibili." in the red of the logo, upright and heavier, with a short red rule under it ---------- */
@@ -992,24 +993,8 @@ main:has(> .closing:last-child) + .footer { margin-top: 0; border-top: 1px solid
 /* ---------- the map (2026-12-09): 16:9 on phones, 4:3 beside the town search on wide screens; rounded, framed.
    Until it is asked for, a cover with the place and the button stands in its frame. ---------- */
 .map { margin: 0; }
-.map-frame {
-  position: relative; aspect-ratio: 4 / 3; border-radius: 16px; overflow: hidden; border: 1px solid var(--line);
-  background-color: #EEF1EC;
-  background-image:
-    linear-gradient(115deg, transparent 47%, #fff 47.5% 49.5%, transparent 50%),
-    linear-gradient(35deg, transparent 58%, #fff 58.5% 60%, transparent 60.5%),
-    linear-gradient(170deg, transparent 30%, #fff 30.5% 31.5%, transparent 32%),
-    repeating-linear-gradient(0deg, transparent 0 46px, rgba(0, 0, 0, 0.04) 46px 47px),
-    repeating-linear-gradient(90deg, transparent 0 46px, rgba(0, 0, 0, 0.04) 46px 47px);
-}
+.map-frame { position: relative; aspect-ratio: 4 / 3; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: #EEF1EC; }
 .map-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-.map-on .map-cover { display: none; }
-.map-cover { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--s3); padding: var(--s4); text-align: center; }
-.map-pin { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--red); color: #fff; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25); }
-.map-pin .ph { transform: rotate(45deg); font-size: 1.75rem; }
-.map-place { display: flex; flex-direction: column; font-size: var(--fs-small); color: var(--muted); }
-.map-place strong { font-family: var(--display); font-size: var(--fs-h3); color: var(--ink); }
-.js .map-cover .js-only { display: inline-flex; }
 .map figcaption { margin-top: var(--s2); font-size: var(--fs-small); color: var(--muted); }
 .map figcaption a { color: var(--ink); font-weight: 700; }
 @media (max-width: 599.98px) { .map-frame { aspect-ratio: 16 / 10; } }
@@ -1040,3 +1025,60 @@ main:has(> .closing:last-child) + .footer { margin-top: 0; border-top: 1px solid
   .ozone-proof { grid-template-columns: 1fr 1fr; }
   .ozone-text .actions { grid-auto-flow: column; justify-content: start; }
 }
+
+/* Google's page translator (components/Translate.jsx): its own bar and pop-ups stay hidden, the page does not move. */
+body { top: 0 !important; }
+body > .skiptranslate, iframe.skiptranslate, .goog-te-banner-frame, #goog-gt-tt, .goog-te-balloon-frame, .VIpgJd-ZVi9od-ORHb-OEVmcd { display: none !important; }
+.goog-text-highlight { background: none !important; box-shadow: none !important; }
+font[style*="vertical-align"] { vertical-align: baseline !important; }
+
+/* The closing section runs straight into the footer: no white strip between the two black blocks. */
+main:has(.closing) + .footer { margin-top: 0; border-top: 1px solid #2C2C2C; }
+
+/* ---------- "Cosa si è rotto?" as tiles (2026-12-09): twelve tiles, so every row is full at 2, 3, 4 and 6
+   columns (2 × 6 on a phone, two rows of six on a wide screen). Dark tiles with a hairline edge. ---------- */
+.broke-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); margin-top: var(--s4); }
+.broke-grid li { display: flex; }
+.broke-grid a {
+  position: relative; flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: var(--s2);
+  min-height: 148px; padding: var(--s3); border-radius: 14px;
+  background: #141416; border: 1px solid rgba(255, 255, 255, 0.08); color: #fff; text-decoration: none;
+  transition: border-color 200ms var(--ease), background-color 200ms var(--ease);
+}
+.broke-grid a:hover, .broke-grid a:focus-visible { background: #1C1C20; border-color: rgba(255, 255, 255, 0.28); }
+.broke-grid .ic { width: 44px; height: 44px; }
+.broke-grid .ic .ph { font-size: 1.5rem; }
+.broke-grid .what { margin-top: var(--s1); font-family: var(--display); font-weight: 700; font-size: 1.125rem; line-height: 1.15; }
+.broke-grid .who { font-size: 0.8125rem; line-height: 1.35; color: var(--on-black-muted); }
+.broke-grid a > .ph-caret-right { position: absolute; top: var(--s3); right: var(--s3); font-size: 1rem; color: var(--on-black-muted); transition: transform 200ms var(--ease); }
+.broke-grid a:hover > .ph-caret-right { transform: translateX(3px); color: #fff; }
+.broke-grid .other a { border-style: dashed; border-color: rgba(255, 255, 255, 0.22); }
+@media (min-width: 600px) { .broke-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 900px) { .broke-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s4); } .broke-grid .what { font-size: 1.25rem; } }
+@media (min-width: 1200px) { .broke-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+
+/* the twelfth service card: no photo, a dark frame with the question mark */
+.svc-card .shot-blank { display: grid; place-items: center; background: #141416; }
+.svc-card .shot-blank .ic.ic { position: static; width: 72px; height: 72px; border-radius: 18px; box-shadow: none; }
+.svc-card .shot-blank .ic .ph { font-size: 2.5rem; }
+.svc-card-ask { border-style: dashed; border-color: var(--line-strong); }
+
+/* ozone: each use has its own colour */
+.ozone-uses .ph-drop-half { color: #E3AE78; }
+.ozone-uses .ph-plant { color: #5BD47A; }
+.ozone-uses .ph-virus { color: #FF8F57; }
+.ozone-uses .ph-buildings { color: #5AA9FF; }
+.ozone-uses .ph-car { color: #B9A3FF; }
+.map figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s2) var(--s4); align-items: center; }
+.map-open { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
+
+/* ozone uses (2026-12-09, second pass): six small dark tiles, 2 × 3 on phones, 3 × 2 on wide screens */
+.ozone-uses { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2); }
+.ozone-uses li { min-height: 52px; padding: var(--s2) var(--s3); border-radius: 12px; background: #18181B; border: 1px solid rgba(255, 255, 255, 0.08); font-size: 0.9375rem; line-height: 1.25; }
+.ozone-uses .ph { font-size: 1.5rem; flex: none; }
+.ozone-uses .ph-couch { color: #FF78AC; }
+@media (min-width: 900px) { .ozone-uses { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* the lockup grows where the header has room (2026-12-09, second pass) */
+@media (min-width: 600px) and (max-width: 899.98px) { .logo .badge { height: 46px; } .logo .long { height: 38px; } }
+@media (min-width: 900px) { .logo .badge { height: 68px; } .logo .long { height: 60px; } .header .wrap { min-height: 92px; } }

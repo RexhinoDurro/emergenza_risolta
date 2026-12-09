@@ -2,23 +2,22 @@ import { Fragment } from 'react';
 import Icon from './Icon';
 import Translate from './Translate';
 import { MENU, TEL_HREF, TEL_SHOWN } from './nav';
-import { ORIGIN } from '@/lib/site';
 
 export default function Header() {
   return (
     <header className="header on-black">
       <div className="wrap">
         {/* The two logos together: the client's round badge and the long logo, upright (2026-12-09). */}
-        <a className="logo" href="/" aria-label="Emergenza Risolta, home">
+        <a className="logo" href="/" aria-label="Emergenza Risolta, home" translate="no">
           <img className="badge" src="/assets/brand/logo-badge.png" alt="" width="320" height="320" />
           <img className="long" src="/assets/brand/logo-long-upright-on-dark.svg" alt="" width="312" height="126" />
         </a>
 
         <a className="header-call" href={TEL_HREF} aria-label={`Chiama ${TEL_SHOWN}`}>
-          <Icon name="phone" /><span className="verb">Chiama</span><span className="num">{TEL_SHOWN}</span>
+          <Icon name="phone" /><span className="verb">Chiama</span><span className="num" translate="no">{TEL_SHOWN}</span>
         </a>
 
-        <Translate origin={ORIGIN} />
+        <Translate />
 
         {/* Every link lives behind the burger, on phones and computers alike (2026-12-09). */}
         <details className="menu" data-menu="">

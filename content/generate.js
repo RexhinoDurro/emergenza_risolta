@@ -50,6 +50,8 @@ const HOME_CARDS = [
   { href: 'servizi/sgombero/', n: 'svc-sgombero-v4-ai', title: 'Sgombero', sub: 'Case, cantine, uffici: sopralluogo e preventivo', icon: 'package', pos: '50% 50%' },
   { href: 'sanificazione-ozono/', n: 'ozono-macchina-ai', title: 'Sanificazione a ozono', sub: 'Odori, muffe, ambienti e veicoli', icon: 'wind', booked: true, wa: waUrl('Ciao, vorrei informazioni sulla sanificazione a ozono. Zona: … Cosa trattare: …') },
   { href: 'videoassistenza/', n: 'video-hero-v4-ai', title: 'Videoassistenza', sub: 'Un tecnico guarda il guasto con te', icon: 'video-camera', booked: true, wa: waUrl('Ciao, vorrei una videoassistenza. Problema: …'), pos: '50% 50%' },
+  /* the twelfth card: twelve fill every row at 2, 3 and 4 columns */
+  { href: 'servizi/', title: 'Non sai chi serve?', sub: 'Mandaci una foto del guasto: ti diciamo noi quale tecnico serve.', icon: 'question', more: 'Tutti i servizi', wa: waUrl('Ciao, ho un problema e non so quale tecnico serve. Zona: … Problema: …') },
 ];
 
 const pages = [];
@@ -72,7 +74,7 @@ function page({ dir, file = 'index.html', title, desc, wa, main }) {
 }
 
 /* ---------- components (IDs from website-building/_shared/master-concepts.md) ---------- */
-const icon = n => `<i class="ph-bold ph-${n} ph" aria-hidden="true"></i>`;
+const icon = n => `<i class="ph-duotone ph-${n} ph" aria-hidden="true"></i>`;
 const callBtn = (xl) => `<a class="btn btn-call${xl ? ' btn-xl' : ''}" href="tel:+390280889678">${icon('phone')}<span class="verb">Chiama</span> <span class="num">02 8088 9678</span></a>`; /* A1 */
 const waBtn = (label = 'Scrivi su WhatsApp') => `<a class="btn btn-wa" href="{WA}">${icon('whatsapp-logo')}${label}</a>`; /* A2 */
 const reqBtn = (label, service) => `<a class="btn btn-ink" href="contatti/#richiesta" data-service="${service}">${label}</a>`; /* A5 */
