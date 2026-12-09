@@ -467,7 +467,7 @@ const privacyCheck = id => `<div class="check">
         <p class="field-error" style="display:none"></p>`;
 /* The forms that become a job in the dashboard's queue (lib/enhance.js sends them when
    NEXT_PUBLIC_REQUESTS_URL is set). The others are not connected yet and say so. */
-const REQUEST_FORMS = { 'richiesta-form': 'richiesta', 'video-form': 'videoassistenza' };
+const REQUEST_FORMS = { 'richiesta-form': 'richiesta', 'video-form': 'videoassistenza', 'candidatura-form': 'candidatura' };
 const formShell = (id, inner, btn, done) => `<div class="error-summary" data-error-summary tabindex="-1" role="alert" hidden>
         <h3>Controlla questi campi</h3>
         <ul></ul>
