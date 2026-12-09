@@ -949,36 +949,7 @@ main:has(> .closing:last-child) + .footer { margin-top: 0; border-top: 1px solid
   .menu > summary { width: 44px; height: 44px; }
 }
 
-/* =====================================================================
-   Icons (client decision, 2026-12-09, second pass): one style on the whole
-   site, Phosphor Duotone (regular strokes, round caps, a soft fill of the
-   same colour). Icons that stand in a chip sit on a dark tile, never on a
-   filled colour square: #18181B with a 1 px white border at 8 %, 12 px
-   corners. Each trade and each idea has its own bright colour (each at
-   least 4.5:1 on the tile); red stays for calling and "what to do now".
-   ===================================================================== */
-.ph-duotone::before { opacity: 0.3; }
-.ic, .ic.ic { border-radius: 12px; background: #18181B; border: 1px solid rgba(255, 255, 255, 0.08); color: #FF7A6E; }
-.ic.ic:has(> .ph-drop) { color: #5AA9FF; }                            /* water: idraulico */
-.ic.ic:has(> .ph-lightning) { color: #FFC24A; }                       /* power: elettricista */
-.ic.ic:has(> .ph-key), .ic.ic:has(> .ph-garage) { color: #D5DBE3; }   /* locks, shutters: fabbro */
-.ic.ic:has(> .ph-toilet), .ic.ic:has(> .ph-truck) { color: #5BD47A; } /* drains: spurghi */
-.ic.ic:has(> .ph-tire) { color: #B9A3FF; }                            /* cambio gomma */
-.ic.ic:has(> .ph-bug) { color: #FF8F57; }                             /* disinfestazione */
-.ic.ic:has(> .ph-snowflake) { color: #4FD6EC; }                       /* climatizzazione */
-.ic.ic:has(> .ph-hammer) { color: #B0BAC6; }                          /* carpenteria metallica */
-.ic.ic:has(> .ph-package) { color: #E3AE78; }                         /* sgombero */
-.ic.ic:has(> .ph-wind) { color: #43D1C6; }                            /* ozono */
-.ic.ic:has(> .ph-video-camera) { color: #FF78AC; }                    /* videoassistenza */
-.ic.ic:has(> .ph-first-aid), .ic.ic:has(> .ph-map-pin) { color: #FF6B5E; }
-.ic.ic:has(> .ph-question), .ic.ic:has(> .ph-newspaper), .ic.ic:has(> .ph-image) { color: #D9D4CE; }
-.ic.ic:has(> .ph-tag), .ic.ic:has(> .ph-shield-check), .ic.ic:has(> .ph-seal-check) { color: #5BD47A; } /* price, trust */
-.ic.ic:has(> .ph-receipt) { color: #5AA9FF; }                         /* invoice */
-.ic.ic:has(> .ph-phone-call), .ic.ic:has(> .ph-hand-heart) { color: #B9A3FF; } /* a person answers */
-.ic.ic:has(> .ph-user) { color: #FFC24A; }                            /* who comes */
-.ic.ic:has(> .ph-clock) { color: #4FD6EC; }
-.ic.ic:has(> .ph-house) { color: #43D1C6; }
-.svc-card .shot .ic.ic { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35); }
+/* (the icon chips are styled at the end of this file: "Icons, third pass") */
 
 /* ---------- the first screen's headline (2026-12-09): "Nove mestieri, un numero." and, on its own line,
    "Sempre disponibili." in the red of the logo, upright and heavier, with a short red rule under it ---------- */
@@ -997,7 +968,7 @@ main:has(> .closing:last-child) + .footer { margin-top: 0; border-top: 1px solid
 .map-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .map figcaption { margin-top: var(--s2); font-size: var(--fs-small); color: var(--muted); }
 .map figcaption a { color: var(--ink); font-weight: 700; }
-@media (max-width: 599.98px) { .map-frame { aspect-ratio: 16 / 10; } }
+@media (max-width: 599.98px) { .map-frame { aspect-ratio: 4 / 3.4; } }
 .where .map { margin-top: var(--s5); }
 @media (min-width: 900px) { .where .map { grid-column: 1 / -1; margin-top: 0; } .where .map-frame { aspect-ratio: 21 / 8; } }
 
@@ -1035,27 +1006,6 @@ font[style*="vertical-align"] { vertical-align: baseline !important; }
 /* The closing section runs straight into the footer: no white strip between the two black blocks. */
 main:has(.closing) + .footer { margin-top: 0; border-top: 1px solid #2C2C2C; }
 
-/* ---------- "Cosa si è rotto?" as tiles (2026-12-09): twelve tiles, so every row is full at 2, 3, 4 and 6
-   columns (2 × 6 on a phone, two rows of six on a wide screen). Dark tiles with a hairline edge. ---------- */
-.broke-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); margin-top: var(--s4); }
-.broke-grid li { display: flex; }
-.broke-grid a {
-  position: relative; flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: var(--s2);
-  min-height: 148px; padding: var(--s3); border-radius: 14px;
-  background: #141416; border: 1px solid rgba(255, 255, 255, 0.08); color: #fff; text-decoration: none;
-  transition: border-color 200ms var(--ease), background-color 200ms var(--ease);
-}
-.broke-grid a:hover, .broke-grid a:focus-visible { background: #1C1C20; border-color: rgba(255, 255, 255, 0.28); }
-.broke-grid .ic { width: 44px; height: 44px; }
-.broke-grid .ic .ph { font-size: 1.5rem; }
-.broke-grid .what { margin-top: var(--s1); font-family: var(--display); font-weight: 700; font-size: 1.125rem; line-height: 1.15; }
-.broke-grid .who { font-size: 0.8125rem; line-height: 1.35; color: var(--on-black-muted); }
-.broke-grid a > .ph-caret-right { position: absolute; top: var(--s3); right: var(--s3); font-size: 1rem; color: var(--on-black-muted); transition: transform 200ms var(--ease); }
-.broke-grid a:hover > .ph-caret-right { transform: translateX(3px); color: #fff; }
-.broke-grid .other a { border-style: dashed; border-color: rgba(255, 255, 255, 0.22); }
-@media (min-width: 600px) { .broke-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (min-width: 900px) { .broke-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s4); } .broke-grid .what { font-size: 1.25rem; } }
-@media (min-width: 1200px) { .broke-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 
 /* the twelfth service card: no photo, a dark frame with the question mark */
 .svc-card .shot-blank { display: grid; place-items: center; background: #141416; }
@@ -1082,3 +1032,113 @@ main:has(.closing) + .footer { margin-top: 0; border-top: 1px solid #2C2C2C; }
 /* the lockup grows where the header has room (2026-12-09, second pass) */
 @media (min-width: 600px) and (max-width: 899.98px) { .logo .badge { height: 46px; } .logo .long { height: 38px; } }
 @media (min-width: 900px) { .logo .badge { height: 68px; } .logo .long { height: 60px; } .header .wrap { min-height: 92px; } }
+
+/* =====================================================================
+   Icons, third pass (client decision, 2026-12-09): one style on the
+   whole site, Phosphor Duotone, in Google's palette. A chip is a soft
+   tint of the icon's own colour (12 % on white, 16 % on black), never a
+   heavy or dark fill: on white the icon takes the deep shade, on black
+   the light one. Red stays for calling and "what to do now".
+   ===================================================================== */
+.ph-duotone::before { opacity: 0.25; }
+.ic, .ic.ic {
+  --c: #5F6368; --cb: #DADCE0;
+  border: 0; border-radius: 12px;
+  background: color-mix(in srgb, var(--c) 12%, #fff); color: var(--c);
+}
+.dark .ic.ic, .on-black .ic.ic, .ozone-panel .ic.ic { background: color-mix(in srgb, var(--cb) 16%, transparent); color: var(--cb); }
+.ic:has(> .ph-drop), .ic:has(> .ph-receipt) { --c: #1A73E8; --cb: #8AB4F8; }
+.ic:has(> .ph-lightning), .ic:has(> .ph-user) { --c: #C26401; --cb: #FDD663; }
+.ic:has(> .ph-key), .ic:has(> .ph-garage), .ic:has(> .ph-question), .ic:has(> .ph-newspaper), .ic:has(> .ph-image) { --c: #5F6368; --cb: #DADCE0; }
+.ic:has(> .ph-toilet), .ic:has(> .ph-truck), .ic:has(> .ph-tag), .ic:has(> .ph-shield-check), .ic:has(> .ph-seal-check) { --c: #188038; --cb: #81C995; }
+.ic:has(> .ph-tire), .ic:has(> .ph-phone-call), .ic:has(> .ph-hand-heart) { --c: #8430CE; --cb: #C58AF9; }
+.ic:has(> .ph-bug) { --c: #C5530A; --cb: #FCAD70; }
+.ic:has(> .ph-snowflake), .ic:has(> .ph-clock) { --c: #0B7D8C; --cb: #78D9EC; }
+.ic:has(> .ph-hammer) { --c: #546E7A; --cb: #B0BEC5; }
+.ic:has(> .ph-package) { --c: #8D4E1F; --cb: #E6A776; }
+.ic:has(> .ph-wind), .ic:has(> .ph-house) { --c: #00796B; --cb: #6FDBC7; }
+.ic:has(> .ph-video-camera) { --c: #C2185B; --cb: #FF8BCB; }
+.ic:has(> .ph-first-aid), .ic:has(> .ph-map-pin) { --c: #C5221F; --cb: #F28B82; }
+
+/* ---------- "Cosa si è rotto?" (third pass): its own white section, twelve light tiles that fill every row
+   at 2, 3, 4 and 6 columns; the icon on its soft tint, the problem, the trade ---------- */
+.broke { padding-top: var(--s7); }
+.broke-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); margin-top: var(--s4); }
+.broke-grid li { display: flex; }
+.broke-grid a {
+  position: relative; flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: var(--s1);
+  min-height: 132px; padding: var(--s3); border-radius: 14px;
+  background: #fff; border: 1px solid var(--line); color: var(--ink); text-decoration: none;
+  transition: border-color 200ms var(--ease), box-shadow 200ms var(--ease);
+}
+.broke-grid a:hover, .broke-grid a:focus-visible { border-color: var(--line-strong); box-shadow: 0 6px 18px rgba(20, 20, 20, 0.08); }
+.broke-grid .ic { width: 44px; height: 44px; margin-bottom: var(--s2); }
+.broke-grid .ic .ph { font-size: 1.625rem; }
+.broke-grid .what { font-family: var(--display); font-weight: 700; font-size: 1.125rem; line-height: 1.15; }
+.broke-grid .who { font-size: 0.8125rem; line-height: 1.35; color: var(--muted); }
+.broke-grid a > .ph-caret-right { position: absolute; top: var(--s3); right: var(--s3); font-size: 1rem; color: var(--line-strong); transition: transform 200ms var(--ease), color 200ms var(--ease); }
+.broke-grid a:hover > .ph-caret-right { transform: translateX(3px); color: var(--ink); }
+.broke-grid .other a { border-style: dashed; border-color: var(--line-strong); background: var(--surface-warm); }
+.broke .warning { margin-top: var(--s5); }
+@media (min-width: 600px) { .broke-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 900px) { .broke-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s4); } .broke-grid .what { font-size: 1.25rem; } }
+@media (min-width: 1200px) { .broke-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+
+/* ---------- the nine trades (third pass): borderless cards, the photo with round corners, the icon next to the
+   name, one line, then Chiama and "Vedi il servizio". 3 × 3 from 600 px; on phones two columns and the ninth
+   card across both, so no slot is empty. ---------- */
+.svc-cards { gap: var(--s6) var(--s4); }
+.svc-card, .svc-card-ask { background: none; border: 0; border-radius: 0; overflow: visible; }
+.svc-main { padding-bottom: 0; gap: var(--s2); }
+.svc-card .shot { border-radius: 14px; margin-bottom: var(--s2); }
+.svc-head { display: flex; align-items: center; gap: var(--s2); }
+.svc-head .ic { width: 36px; height: 36px; border-radius: 10px; flex: none; }
+.svc-head .ic .ph { font-size: 1.25rem; }
+.svc-card .svc-head .what { padding: 0; }
+.svc-card .who { padding: 0; }
+.svc-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s4); margin-top: var(--s3); }
+.svc-foot .svc-act { margin: 0; min-height: 44px; padding-inline: var(--s4); }
+.svc-foot .more { margin: 0; padding: 0; min-height: 44px; display: inline-flex; align-items: center; gap: 2px; font-size: var(--fs-small); font-weight: 700; color: var(--ink); text-decoration: underline; text-underline-offset: 0.2em; }
+.svc-card:hover, .svc-card:focus-within { border-color: transparent; }
+@media (max-width: 599.98px) {
+  .svc-cards > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .svc-cards > li:last-child:nth-child(odd) .shot { aspect-ratio: 16 / 9; }
+  .svc-foot .svc-act { flex: 1 1 100%; }
+}
+@media (min-width: 600px) { .svc-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s7) var(--s5); } }
+@media (min-width: 900px) { .svc-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* ---------- Videoassistenza (2026-12-09): a full-width split, the picture to the edge on the left, the words with
+   room on the right; stacked on phones ---------- */
+.video-split { display: grid; margin-top: var(--section-gap); background: var(--surface-warm); }
+.video-pic { aspect-ratio: 4 / 3; overflow: hidden; }
+.video-pic img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; }
+.video-text { padding: var(--s6) var(--gutter) var(--s7); }
+.video-text .kind { display: flex; align-items: center; gap: var(--s2); font-size: var(--fs-small); font-weight: 700; color: var(--muted); }
+.video-text .kind .ic { width: 36px; height: 36px; }
+.video-text .kind .ic .ph { font-size: 1.25rem; }
+.video-text h2 { margin-top: var(--s3); max-width: 20ch; }
+.video-text .lead { margin-top: var(--s3); max-width: 34rem; }
+.video-steps { counter-reset: v; display: grid; gap: var(--s3); margin-top: var(--s5); max-width: 34rem; }
+.video-steps li { counter-increment: v; position: relative; padding-left: 48px; }
+.video-steps li::before { content: counter(v); position: absolute; left: 0; top: -2px; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #fff; border: 1px solid var(--line); font-family: var(--display); font-weight: 800; }
+.video-note { display: flex; gap: var(--s2); margin-top: var(--s5); max-width: 34rem; font-size: var(--fs-small); color: var(--muted); }
+.video-note .ph { flex: none; font-size: 1.25rem; color: #C26401; }
+.video-text .actions { margin-top: var(--s5); display: flex; flex-wrap: wrap; gap: var(--s3); }
+@media (min-width: 900px) {
+  .video-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 620px; }
+  .video-pic { aspect-ratio: auto; position: relative; }
+  .video-pic img { position: absolute; inset: 0; }
+  .video-text { align-self: center; padding: var(--s8) var(--s8) var(--s8) var(--s8); }
+}
+
+/* ---------- the live map (2026-12-09, third pass): MapLibre fills the frame; a red pin with a label on Cernusco ---------- */
+.map-frame .map-live { position: absolute; inset: 0; } /* beats MapLibre's own .maplibregl-map { position: relative } */
+.map-live iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.map-wait { position: absolute; inset: 0; display: grid; place-items: center; font-size: var(--fs-small); color: var(--muted); }
+.map-ready .map-wait { display: none; }
+.map-marker { display: flex; flex-direction: column; align-items: center; pointer-events: none; }
+.map-marker-label { order: -1; margin-bottom: 6px; padding: 4px 10px; border-radius: 999px; background: #fff; color: var(--ink); font-family: var(--display); font-weight: 700; font-size: 0.9375rem; white-space: nowrap; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2); }
+.map-marker-dot { width: 22px; height: 22px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--red); border: 3px solid #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35); }
+.map-frame .maplibregl-ctrl-group button { width: 40px; height: 40px; }
+.map-frame .maplibregl-cooperative-gesture-screen { font-family: var(--text); font-size: 1rem; }

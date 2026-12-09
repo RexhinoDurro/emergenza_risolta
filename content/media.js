@@ -177,7 +177,8 @@ const card = ({ href, n, title, sub = '', icon = '', booked = false, wa = '', po
   const action = booked
     ? `<a class="svc-act svc-act-wa" href="${wa}"><i class="ph-duotone ph-whatsapp-logo ph" aria-hidden="true"></i>Scrivici<span class="vh"> su WhatsApp per ${title}</span></a>`
     : `<a class="svc-act" href="${TEL}"><i class="ph-duotone ph-phone ph" aria-hidden="true"></i>Chiama<span class="vh"> per ${title}, 02 8088 9678</span></a>`;
-  return `<li class="svc-card"><a class="svc-main" href="${href}"><span class="shot">${pic}${icon ? `<span class="ic" aria-hidden="true"><i class="ph-duotone ph-${icon} ph"></i></span>` : ''}</span><span class="what">${title}</span>${sub ? `<span class="who">${sub}</span>` : ''}<span class="more">Vedi il servizio<i class="ph-duotone ph-caret-right ph" aria-hidden="true"></i></span></a>${action}</li>`;
+  /* the photo stays clean; the trade's icon stands next to its name (2026-12-09, third pass) */
+  return `<li class="svc-card"><a class="svc-main" href="${href}"><span class="shot">${pic}</span><span class="svc-head">${icon ? `<span class="ic" aria-hidden="true"><i class="ph-duotone ph-${icon} ph"></i></span>` : ''}<span class="what">${title}</span></span>${sub ? `<span class="who">${sub}</span>` : ''}</a><span class="svc-foot">${action}<a class="more" href="${href}">${more}<i class="ph-duotone ph-caret-right ph" aria-hidden="true"></i><span class="vh">: ${title}</span></a></span></li>`;
 };
 const EXTRA_TILES = [['sanificazione-ozono/', 'ozono-macchina-ai', 'Sanificazione a ozono', 'Odori, muffe, ambienti e veicoli'], ['videoassistenza/', 'video-hero-v4-ai', 'Videoassistenza', 'Un tecnico guarda il guasto con te']];
 

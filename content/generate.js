@@ -37,7 +37,8 @@ const LD = {
 };
 const COMUNI = require('./comuni.json');
 
-/* {SERVICE_CARDS}: the services of the home page, as cards (photo, icon, name, line, one action). */
+/* {SERVICE_CARDS}: the nine trades of the home page, as cards (photo, icon and name, line, Chiama, Vedi il servizio).
+   Ozone and video assistance have their own sections (2026-12-09). Nine cards: 3 × 3 on wide screens. */
 const HOME_CARDS = [
   { href: 'servizi/idraulico/', n: 'real-idraulico-sifone', title: 'Idraulico', sub: 'Perdite, tubi rotti, scarichi intasati', icon: 'drop' },
   { href: 'servizi/elettricista/', n: 'real-elettricista-quadro', title: 'Elettricista', sub: 'Manca la corrente, salta il salvavita, cortocircuiti', icon: 'lightning' },
@@ -48,10 +49,6 @@ const HOME_CARDS = [
   { href: 'servizi/climatizzazione/', n: 'svc-climatizzazione-v4-ai', title: 'Climatizzazione', sub: 'Non raffredda, perde acqua, ricarica gas, installazione', icon: 'snowflake', pos: '100% 50%' },
   { href: 'servizi/carpenteria-metallica/', n: 'svc-carpenteria-metallica-v4-ai', title: 'Carpenteria metallica', sub: 'Cancelli, inferriate, ringhiere, saldature', icon: 'hammer' },
   { href: 'servizi/sgombero/', n: 'svc-sgombero-v4-ai', title: 'Sgombero', sub: 'Case, cantine, uffici: sopralluogo e preventivo', icon: 'package', pos: '50% 50%' },
-  { href: 'sanificazione-ozono/', n: 'ozono-macchina-ai', title: 'Sanificazione a ozono', sub: 'Odori, muffe, ambienti e veicoli', icon: 'wind', booked: true, wa: waUrl('Ciao, vorrei informazioni sulla sanificazione a ozono. Zona: … Cosa trattare: …') },
-  { href: 'videoassistenza/', n: 'video-hero-v4-ai', title: 'Videoassistenza', sub: 'Un tecnico guarda il guasto con te', icon: 'video-camera', booked: true, wa: waUrl('Ciao, vorrei una videoassistenza. Problema: …'), pos: '50% 50%' },
-  /* the twelfth card: twelve fill every row at 2, 3 and 4 columns */
-  { href: 'servizi/', title: 'Non sai chi serve?', sub: 'Mandaci una foto del guasto: ti diciamo noi quale tecnico serve.', icon: 'question', more: 'Tutti i servizi', wa: waUrl('Ciao, ho un problema e non so quale tecnico serve. Zona: … Problema: …') },
 ];
 
 const pages = [];
