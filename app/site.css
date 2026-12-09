@@ -724,7 +724,12 @@ img.doc { width: 100%; max-width: 20rem; height: auto; border: 1px solid var(--l
    is opened up (display: contents) and the film is ordered in between its lead and its buttons.
    The still shown before the film starts is the frame's background, one for each film. */
 .page-hero.with-film { position: relative; overflow: hidden; }
-.hero-blend video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hero-blend video { display: block; width: 100%; height: 100%; object-fit: cover; position: relative; }
+/* Speed (2026-12-09): the film's still is a real picture, loaded first, so the first screen is complete at once;
+   the film starts after the page has loaded (lib/enhance.js) and plays over it. */
+.hero-blend .film-frame { position: relative; }
+.hero-still, .hero-still img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero-still img { object-fit: cover; }
 @media (max-width: 719.98px) {
   .page-hero.with-film .hero-grid, .first.with-film .first-grid { display: flex; flex-direction: column; gap: 0; }
   .page-hero.with-film .hero-grid > div:first-child, .first.with-film .promise { display: contents; }
@@ -750,7 +755,7 @@ img.doc { width: 100%; max-width: 20rem; height: auto; border: 1px solid var(--l
     -webkit-mask-image: linear-gradient(to right, transparent 0, #000 46%);
     mask-image: linear-gradient(to right, transparent 0, #000 46%);
   }
-  .hero-blend video { object-position: 70% 50%; }
+  .hero-blend video, .hero-still img { object-position: 70% 50%; }
 }
 
 /* The home page's first screen, the same way: the promise on the left, the film of the nine trades on the right.

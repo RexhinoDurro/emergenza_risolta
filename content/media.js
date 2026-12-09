@@ -165,7 +165,8 @@ const film = (file, poster, label, desc, w = 1080, h = 1080, cls = '') => {
    the buttons (client decision, the same month); what it says the page says in text around it. */
 const heroFilm = (slug, film = `${slug}-it`, poster = `${slug}-poster-it`) => `<div class="hero-blend" aria-hidden="true">
           <div class="film-frame" style="--poster:url('/assets/photos/${slug}-hero-poster-it.webp');--poster-phone:url('/assets/photos/${poster}.webp')">
-            <video autoplay muted loop playsinline preload="metadata" tabindex="-1" width="960" height="720">
+            <picture class="hero-still"><source media="(max-width: 719px)" srcset="/assets/photos/${poster}.webp"><img src="/assets/photos/${slug}-hero-poster-it.webp" alt="" width="960" height="720" fetchpriority="high" decoding="async"></picture>
+            <video muted loop playsinline preload="none" tabindex="-1" width="960" height="720" data-autoplay>
               <source media="(max-width: 719px)" src="assets/video/${film}.mp4" type="video/mp4">
               <source src="assets/video/${slug}-hero-it.mp4" type="video/mp4">
             </video>

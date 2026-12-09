@@ -2,6 +2,7 @@ import { Atkinson_Hyperlegible_Next, Barlow_Semi_Condensed } from 'next/font/goo
 import '@phosphor-icons/web/duotone';
 import './site.css';
 import SiteBehaviour from '@/components/SiteBehaviour';
+import { headers } from 'next/headers';
 import { ORIGIN } from '@/lib/site';
 
 /* Both families are downloaded at build time and served from this site: no request goes to Google. */
@@ -23,12 +24,14 @@ export const metadata = {
 
 export const viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover', themeColor: '#0E0E0E' };
 
-export default function RootLayout({ children }) {
+export default async function RootLayout({ children }) {
+  /* The page's nonce (proxy.js): the one inline script below carries it, so the policy lets it run. */
+  const nonce = (await headers()).get('x-nonce') ?? undefined;
   return (
     <html lang="it" className={`${display.variable} ${text.variable}`} suppressHydrationWarning>
       <head>
         {/* The stylesheet shows a few things only when scripts run (.js …): say so before the first paint. */}
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        <script nonce={nonce} dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
       </head>
       <body>
         {children}

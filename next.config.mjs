@@ -1,36 +1,5 @@
-/* Where the website talks to the dashboard (forms, statistics, blog pictures): the origin of the forms' address. */
-const DASHBOARD = (() => {
-  try {
-    return new URL(process.env.NEXT_PUBLIC_REQUESTS_URL || '').origin;
-  } catch {
-    return '';
-  }
-})();
-
-/* Security rules sent with every page (2026-12-09). Each outside address is there for one reason:
-   Google's page translator (the EN button), the OpenFreeMap map, the YouTube and Vimeo players in blog posts,
-   the OpenStreetMap frame shown when the map cannot start, and the dashboard (forms, statistics, pictures).
-   Only in the production build: the development server needs 'unsafe-eval' for its live reload. */
-const CSP = [
-  "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com https://www.gstatic.com",
-  "style-src 'self' 'unsafe-inline' https://translate.googleapis.com https://www.gstatic.com",
-  `img-src 'self' data: blob: https: ${DASHBOARD}`.trim(),
-  "font-src 'self' data:",
-  `connect-src 'self' ${DASHBOARD} https://tiles.openfreemap.org https://translate.googleapis.com https://translate-pa.googleapis.com`.replace(/\s+/g, ' '),
-  "worker-src 'self' blob:",
-  "child-src 'self' blob:",
-  "frame-src 'self' https://www.youtube-nocookie.com https://player.vimeo.com https://www.openstreetmap.org https://translate.google.com",
-  "media-src 'self'",
-  "object-src 'none'",
-  "base-uri 'self'",
-  "form-action 'self'",
-  "frame-ancestors 'none'",
-  ...(DASHBOARD.startsWith('https:') ? ['upgrade-insecure-requests'] : []),
-].join('; ');
-
+/* The Content-Security-Policy is set per page in proxy.js (a new nonce each time, 2026-12-09). */
 const SECURITY = [
-  { key: 'Content-Security-Policy', value: CSP },
   { key: 'X-Content-Type-Options', value: 'nosniff' },
   { key: 'X-Frame-Options', value: 'DENY' },
   { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
