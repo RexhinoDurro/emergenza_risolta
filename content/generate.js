@@ -11,6 +11,7 @@ const fs = require('fs');
 const path = require('path');
 const TRADES = require('./trades.js');
 const M = require('./media.js');
+const P = require('./pictos.js');
 const T = TRADES.T;
 const PUBLIC = path.join(__dirname, '..', 'public');
 
@@ -65,7 +66,7 @@ pages.push({
 });
 function page({ dir, file = 'index.html', title, desc, wa, main }) {
   const waPage = wa ? waUrl(wa) : WA_HOME;
-  if (CLOSING.has(dir) || /^servizi\/[a-z-]+$/.test(dir)) main += closing();
+  /* the closing band, "Come funziona", is on every page: components/HowItWorks.jsx, in the shell (2026-12-09) */
   const entry = { slug: dir, title: `${title} | Emergenza Risolta`, desc, wa: waPage, noindex: NOINDEX.has(dir), html: relink(main.split('{P}').join('').split('{WA}').join(waPage)).trim() };
   if (file === 'index.html') pages.push(entry); else notFound = { ...entry, slug: '404', noindex: true };
 }
@@ -87,20 +88,6 @@ ${trail.map(([label, href], i) => `      <li${i === trail.length - 2 ? ' class="
   </nav>`;
 /* The tag above the heading on every page whose first button is the call: the phone is answered day and night. */
 /* The last section of the pages that sell the service: the night photo behind the words, call and WhatsApp. */
-const closing = () => `
-
-  <section class="closing on-black" aria-labelledby="h-closing">
-    ${M.img('home-night-v4-ai', { cls: 'bg', alt: '' })}
-    <div class="wrap">
-      <h2 id="h-closing">Giorno e notte, 7 giorni su 7.</h2>
-      <p class="lead">Di notte risponde una persona, non una segreteria.</p>
-      <div class="actions">
-        ${callBtn(true)}
-        ${waBtn()}
-      </div>
-    </div>
-  </section>`;
-const CLOSING = new Set(['servizi', 'pronto-intervento', 'prezzi', 'zone-servite', 'chi-siamo', 'sanificazione-ozono', 'videoassistenza']);
 /* `media`: ready-made markup for the right column instead of a photo (a trade's film). */
 const hero =({ h1, lead, actions, fee, photo, media }) => `<section class="page-hero dark on-black${media ? ' with-film' : ''}" aria-labelledby="h-hero">
     <div class="wrap${photo || media ? ' hero-grid' : ''}">
@@ -194,8 +181,8 @@ for (const t of TRADES) {
   ${hero({ h1: t.h1, lead: t.lead, actions: `${callBtn(true)}\n        ${waBtn(t.waLabel || 'Manda una foto su WhatsApp')}`, fee: feeNow('Vale per Milano e tutta la provincia.'), media: M.heroFilm(t.slug) })}
 
   <!-- 2. Safety steps (S4 + S1) -->
-  ${section('now', t.nowTitle, `<ol class="now-steps">
-${t.steps.map(s => `        <li>${s}</li>`).join('\n')}
+  ${section('now', t.nowTitle, `<ol class="step-cards">
+${t.steps.map((s, i) => `        <li><span class="step-pic">${P.picto((P.STEP_PICTOS[t.slug] || [])[i] || 'chiami-scrivi')}</span><span class="step-no" aria-hidden="true">${i + 1}</span><p>${s}</p></li>`).join('\n')}
       </ol>
       ${t.warning ? warning(t.warning) : ''}`)}
 
@@ -220,8 +207,8 @@ ${t.rows.map(([a, b]) => `        <div class="row"><span class="what">${a}</span
       ${covers()}`)}
 
   <!-- 5. How it goes (P3) -->
-  ${section('how', 'Dalla chiamata alla fattura, in cinque passi.', `<ol class="steps-long">
-${steps.map(([a, b]) => `        <li><div><strong>${a}</strong> ${b}</div></li>`).join('\n')}
+  ${section('how', 'Dalla chiamata alla fattura, in cinque passi.', `<ol class="flow">
+${steps.map(([a, b], i) => `        <li><span class="flow-pic">${P.picto((t.planned ? P.FLOW_PICTOS_PLANNED : P.FLOW_PICTOS)[i])}</span><div><strong>${a}</strong> ${b}</div></li>`).join('\n')}
       </ol>`)}
 
   <!-- 6. Who comes (P5) -->

@@ -37,37 +37,24 @@ function Picture({ picture, eager, className = 'pic hero-photo wide-subject' }) 
   );
 }
 
-/* Call and WhatsApp, as at the end of the trade pages, without a photo behind. */
-function Closing({ title, lead }) {
-  return (
-    <section className="closing on-black" aria-labelledby="h-closing">
-      <div className="wrap">
-        <h2 id="h-closing">{title}</h2>
-        <p className="lead">{lead}</p>
-        <div className="actions">
-          <a className="btn btn-call btn-xl" href={TEL_HREF}><Icon name="phone" /><span className="verb">Chiama</span> <span className="num">{TEL_SHOWN}</span></a>
-          <a className="btn btn-wa" href={WA}><Icon name="whatsapp-logo" />Scrivi su WhatsApp</a>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 /** /blog, /guide, and the page of one category in either. */
-export function PostList({ section, posts, categories, category }) {
+export function PostList({ section, posts, categories, category, services = [], service }) {
   const info = SECTIONS[section];
   const base = `/${info.path}`;
   const others = (categories ?? []).filter(item => item[section] > 0 && item.slug !== category?.slug);
   const crumbs = category
     ? [['/', 'Home'], [base, info.name], [`${base}/categoria/${category.slug}`, category.name]]
-    : [['/', 'Home'], [base, info.name]];
+    : service
+      ? [['/', 'Home'], [base, info.name], [`${base}/servizio/${service.slug}`, service.name]]
+      : [['/', 'Home'], [base, info.name]];
+  const otherServices = services.filter(item => item.slug !== service?.slug);
   return (
     <SiteShell page={PAGE}>
       <Breadcrumb items={crumbs} />
       <section className="page-hero dark on-black" aria-labelledby="h-hero">
         <div className="wrap">
-          <h1 id="h-hero">{category ? category.name : info.h1}</h1>
-          <p className="lead">{category ? (category.description || `${info.name} sull’argomento ${category.name}.`) : info.lead}</p>
+          <h1 id="h-hero">{category ? category.name : service ? `${service.name}: ${info.name.toLowerCase()}` : info.h1}</h1>
+          <p className="lead">{category ? (category.description || `${info.name} sull’argomento ${category.name}.`) : service ? `Cosa fare, cosa sapere e quando chiamare, per il servizio ${service.name}.` : info.lead}</p>
         </div>
       </section>
 
@@ -77,10 +64,18 @@ export function PostList({ section, posts, categories, category }) {
           {posts === null ? (
             <p className="measure">In questo momento non riesco a mostrare gli articoli. Riprova tra qualche minuto, oppure chiamaci: <a href={TEL_HREF}>{TEL_SHOWN}</a>.</p>
           ) : posts.length === 0 ? (
-            <p className="measure">{info.empty} Intanto, se hai un guasto adesso, guarda <a href="/pronto-intervento">cosa fare subito</a>.</p>
+            <p className="measure">{service ? `Per ora non abbiamo pubblicato niente su ${service.name}.` : info.empty} Intanto, se hai un guasto adesso, guarda <a href={service ? `/servizi/${service.slug}#now` : '/pronto-intervento'}>cosa fare subito</a>.</p>
           ) : (
             <PostCards posts={posts} />
           )}
+          {otherServices.length > 0 ? (
+            <>
+              <h3 className="group-title" style={{ marginTop: 'var(--s7)' }}>{service ? 'Altri servizi' : 'Per servizio'}</h3>
+              <p className="related">
+                {otherServices.map(item => <a key={item.slug} href={`${base}/servizio/${item.slug}`}>{item.name}</a>)}
+              </p>
+            </>
+          ) : null}
           {others.length > 0 ? (
             <>
               <h3 className="group-title" style={{ marginTop: 'var(--s7)' }}>{category ? 'Altri argomenti' : 'Argomenti'}</h3>
@@ -92,7 +87,6 @@ export function PostList({ section, posts, categories, category }) {
         </div>
       </section>
 
-      <Closing title="Hai un guasto adesso?" lead="Chiama: risponde una persona, giorno e notte." />
     </SiteShell>
   );
 }
@@ -156,7 +150,6 @@ export function Article({ post }) {
         </section>
       ) : null}
 
-      <Closing title="Giorno e notte, 7 giorni su 7." lead="Di notte risponde una persona, non una segreteria." />
     </SiteShell>
   );
 }

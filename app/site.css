@@ -1142,3 +1142,77 @@ main:has(.closing) + .footer { margin-top: 0; border-top: 1px solid #2C2C2C; }
 .map-marker-dot { width: 22px; height: 22px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--red); border: 3px solid #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35); }
 .map-frame .maplibregl-ctrl-group button { width: 40px; height: 40px; }
 .map-frame .maplibregl-cooperative-gesture-screen { font-family: var(--text); font-size: 1rem; }
+
+/* =====================================================================
+   Drawings for instructions (2026-12-09): content/pictos.js. Line pictures
+   in the text colour with one accent; shown on a light panel on white,
+   on a dark tile in the black band.
+   ===================================================================== */
+.picto { display: block; width: 100%; height: 100%; }
+
+/* "While you wait" on a trade page: numbered cards, the drawing on top. One column on phones (drawing beside the
+   words), as many columns as steps on wide screens. */
+.step-cards { display: grid; gap: var(--s3); margin-top: var(--s5); counter-reset: none; }
+.step-cards li { position: relative; display: grid; grid-template-columns: 96px minmax(0, 1fr); align-items: center; gap: var(--s4); padding: var(--s3); border-radius: 14px; background: #fff; border: 1px solid var(--line); }
+.step-cards .step-pic { display: block; width: 96px; height: 96px; padding: 8px; border-radius: 12px; background: #F1F3F4; color: var(--ink); }
+.step-cards .step-no { position: absolute; left: calc(var(--s3) - 6px); top: calc(var(--s3) - 6px); display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: var(--ink); color: #fff; font-family: var(--display); font-weight: 800; font-size: 1rem; }
+.step-cards p { font-family: var(--display); font-weight: 700; font-size: 1.1875rem; line-height: 1.25; }
+@media (min-width: 900px) {
+  .step-cards { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--s4); }
+  .step-cards li { grid-template-columns: 1fr; align-items: start; padding: var(--s4); }
+  .step-cards .step-pic { width: 100%; height: auto; aspect-ratio: 4 / 3; padding: 16px 20%; }
+  .step-cards .step-no { left: var(--s4); top: var(--s4); }
+}
+
+/* "Dalla chiamata alla fattura": five steps, each with its drawing; a vertical line joins them on phones,
+   a row of five on wide screens */
+.flow { display: grid; gap: var(--s4); margin-top: var(--s5); }
+.flow li { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: var(--s4); align-items: center; }
+.flow-pic { display: block; width: 72px; height: 72px; padding: 6px; border-radius: 12px; background: #F1F3F4; color: var(--ink); }
+.flow strong { display: block; font-family: var(--display); font-size: var(--fs-lead); line-height: 1.2; }
+@media (min-width: 900px) {
+  .flow { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--s5); }
+  .flow li { grid-template-columns: 1fr; align-items: start; gap: var(--s3); }
+  .flow-pic { width: 88px; height: 88px; }
+}
+
+/* ---------- "Come funziona": the black band that closes every page ---------- */
+.how-band { margin-top: var(--section-gap); padding-block: var(--s8); background: #1F2227; color: #fff; }
+.how-band + .footer { margin-top: 0; border-top: 1px solid #2C2C2C; }
+.how-band h2 { color: #fff; }
+.how-band h2::after { content: ""; display: block; width: 56px; height: 5px; margin-top: var(--s3); background: #fff; }
+.how-grid { display: grid; gap: var(--s7); }
+.how-steps { display: grid; gap: var(--s5); margin-top: var(--s6); }
+.how-steps li { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: var(--s4); align-items: center; }
+.how-pic { display: block; width: 96px; height: 96px; padding: 10px; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 12px; color: #fff; }
+.how-steps h3 { font-size: 1.375rem; color: #fff; }
+.how-steps p { margin-top: var(--s1); color: rgba(255, 255, 255, 0.78); }
+.how-band .actions { margin-top: var(--s6); display: flex; flex-wrap: wrap; gap: var(--s3); }
+.how-film { margin: 0; align-self: center; }
+.how-film .film-frame { border-radius: 14px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.12); }
+.how-film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+.how-band .film-caption { color: rgba(255, 255, 255, 0.78); }
+@media (min-width: 900px) {
+  .how-band { padding-block: var(--s9); }
+  .how-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--s8); align-items: center; }
+  .how-pic { width: 112px; height: 112px; }
+  .how-steps li { grid-template-columns: 112px minmax(0, 1fr); }
+}
+
+/* ---------- guide cards: while there are no posts, "cosa fare subito" from the trade pages ---------- */
+.guide-cards { display: grid; gap: var(--s4); margin-top: var(--s5); }
+.guide-card { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: var(--s4); align-items: start; padding: var(--s3); border-radius: 14px; border: 1px solid var(--line); background: #fff; color: var(--ink); text-decoration: none; transition: border-color 200ms var(--ease), box-shadow 200ms var(--ease); }
+.guide-card:hover, .guide-card:focus-visible { border-color: var(--line-strong); box-shadow: 0 6px 18px rgba(20, 20, 20, 0.08); }
+.guide-pic { display: block; width: 96px; height: 96px; padding: 8px; border-radius: 12px; background: #F1F3F4; color: var(--ink); }
+.guide-text { display: flex; flex-direction: column; gap: var(--s1); }
+.guide-title { font-family: var(--display); font-weight: 700; font-size: 1.25rem; line-height: 1.2; }
+.guide-step { font-size: var(--fs-small); color: var(--muted); }
+@media (min-width: 900px) {
+  .guide-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .guide-card { grid-template-columns: 1fr; padding: var(--s4); }
+  .guide-pic { width: 100%; height: auto; aspect-ratio: 16 / 9; padding: 12px 30%; }
+}
+@media (min-width: 900px) {
+  .step-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .step-cards .step-pic { height: 150px; aspect-ratio: auto; padding: 14px; }
+}
