@@ -19,5 +19,12 @@ export default async function ContentPage({ params }) {
   const { slug } = await params;
   const page = getPage(slug.join('/'));
   if (!page) notFound();
-  return <SiteShell page={page} />;
+  return (
+    <>
+      {(page.ld ?? []).map((item, index) => (
+        <script key={index} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(item).replace(/</g, '\u003c') }} />
+      ))}
+      <SiteShell page={page} />
+    </>
+  );
 }

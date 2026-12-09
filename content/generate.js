@@ -66,10 +66,10 @@ pages.push({
     /* the photos written by hand in home.html get their smaller copies too (scripts/photo-sizes.js) */
     .replace(/<img src="assets\/photos\/([\w-]+)\.webp"([^>]*?) width="(\d+)"/g, (all, n, rest, w) => `<img src="assets/photos/${n}.webp"${M.srcset(n, Number(w), false)}${rest} width="${w}"`))
 });
-function page({ dir, file = 'index.html', title, desc, wa, main }) {
+function page({ dir, file = 'index.html', title, desc, wa, main, ld }) {
   const waPage = wa ? waUrl(wa) : WA_HOME;
   /* the closing band, "Come funziona", is on every page: components/HowItWorks.jsx, in the shell (2026-12-09) */
-  const entry = { slug: dir, title: `${title} | Emergenza Risolta`, desc, wa: waPage, noindex: NOINDEX.has(dir), html: relink(main.split('{P}').join('').split('{WA}').join(waPage)).trim() };
+  const entry = { slug: dir, title: `${title} | Emergenza Risolta`, desc, wa: waPage, noindex: NOINDEX.has(dir), html: relink(main.split('{P}').join('').split('{WA}').join(waPage)).trim(), ...(ld ? { ld } : {}) };
   if (file === 'index.html') pages.push(entry); else notFound = { ...entry, slug: '404', noindex: true };
 }
 
@@ -173,8 +173,27 @@ for (const t of TRADES) {
   const steps = t.planned
     ? [['Chiami o scrivi.', 'Ci dici quanti locali sono e a che piano, e mandi qualche foto.'], ['Facciamo il sopralluogo.', 'Vediamo gli ambienti e cosa c’è da portare via.'], ['Ti diamo il preventivo.', 'Prima di iniziare.'], ['Decidi tu.', 'Senza il tuo sì non si inizia.'], ['Lavoro fatto, fattura.', 'Sempre.']]
     : [['Chiami o scrivi.', 'Ci dici dove sei e cosa vedi.'], ['Ti diciamo chi arriva e quando.', `${cap(t.role)} parte già preparat${t.role === 'la squadra' ? 'a' : 'o'} per il tuo problema.`], ['Il tecnico guarda il problema e ti dice il prezzo.', 'Prima di iniziare.'], ['Decidi tu.', 'Senza il tuo sì non si inizia.'], ['Lavoro fatto, fattura.', 'Sempre.']];
+  /* What Google reads on a service page (2026-12-09, as the old site had): the service, the path to it, and its questions. */
+  const plain = text => String(text === 'PRICE' ? PRICE_A : text === 'ZONE' ? ZONE_A : text).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+  const tradeLd = [
+    {
+      '@context': 'https://schema.org', '@type': 'Service', name: `${t.name} a Milano`, serviceType: t.name,
+      url: `${ORIGIN}/servizi/${t.slug}`, description: t.desc,
+      provider: { '@type': 'EmergencyService', name: 'Emergenza Risolta', telephone: '+390280889678', url: ORIGIN },
+      areaServed: { '@type': 'AdministrativeArea', name: 'Città metropolitana di Milano' }
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+      itemListElement: [['Home', ORIGIN], ['Servizi', `${ORIGIN}/servizi`], [t.name, `${ORIGIN}/servizi/${t.slug}`]]
+        .map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item }))
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'FAQPage',
+      mainEntity: O.tradeFaq(t).map(([q, a]) => ({ '@type': 'Question', name: plain(q), acceptedAnswer: { '@type': 'Answer', text: plain(a) } }))
+    }
+  ];
   page({
-    dir: `servizi/${t.slug}`, title: t.title, wa: t.wa,
+    dir: `servizi/${t.slug}`, title: t.title, wa: t.wa, ld: tradeLd,
     desc: `${t.desc} Uscita a prezzo fisso da € 61,00 IVA inclusa, prezzo del lavoro detto prima di iniziare, fattura sempre.`,
     main: `
   ${crumbs([['Home', ''], ['Servizi', 'servizi/'], [t.name]])}
