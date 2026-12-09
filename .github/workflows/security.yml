@@ -1,0 +1,19 @@
+name: Security checks
+# 2026-12-09: every week and on every push to main, the site's pieces of program checked against the
+# public list of known flaws. A failure is an email.
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+jobs:
+  dependencies:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm audit --omit=dev --audit-level=high
