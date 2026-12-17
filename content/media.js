@@ -89,6 +89,20 @@ const SHOTS = {
   sgombero: ['svc-sgombero-lavoro-1-v4-ai', 'svc-sgombero-lavoro-2-ai']
 };
 
+/* The nine disinfestation services (2026-12-17). Until their photos exist (prompts in the project files,
+   disinfestazione-image-prompts/), the card photo and the two photos of "Il lavoro" are frames of the
+   service's own film (the treatment and the result). Swap in svc-<slug>-1-ai (card) and -4-ai / -5-ai (work) when they arrive. */
+const DIS_SUBS = ['derattizzazione', 'blatte-scarafaggi', 'formiche-insetti-striscianti', 'insetti-volanti', 'vespe-calabroni',
+  'cimici-dei-letti', 'pulci-zecche-acari', 'tarli-derrate', 'muffe-ozono'];
+for (const s of DIS_SUBS) {
+  DIMS[`${s}-hero-poster-it`] = [960, 720];
+  DIMS[`${s}-poster-it`] = [1280, 720];
+  DIMS[`${s}-film-1`] = [1280, 720];
+  DIMS[`${s}-film-2`] = [1280, 720];
+  HERO[s] = `${s}-hero-poster-it`;
+  SHOTS[s] = [`${s}-film-1`, `${s}-film-2`];
+}
+
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 const isAI = n => /-ai$/.test(n);
 
@@ -197,7 +211,8 @@ const EXTRA_TILES = [['sanificazione-ozono/', 'ozono-macchina-ai', 'Sanificazion
 /* One icon per trade, all in the same colour (website rules: never a different colour per service). */
 const TRADE_ICON = {
   idraulico: 'drop', elettricista: 'lightning', 'fabbro-serramenti': 'key', spurghi: 'toilet', 'cambio-gomma': 'tire',
-  disinfestazione: 'bug', climatizzazione: 'snowflake', 'carpenteria-metallica': 'hammer', sgombero: 'package'
+  disinfestazione: 'bug', derattizzazione: 'bug', 'blatte-scarafaggi': 'bug', 'formiche-insetti-striscianti': 'bug', 'insetti-volanti': 'bug',
+  'vespe-calabroni': 'bug', 'cimici-dei-letti': 'bug', 'pulci-zecche-acari': 'bug', 'tarli-derrate': 'bug', 'muffe-ozono': 'wind', climatizzazione: 'snowflake', 'carpenteria-metallica': 'hammer', sgombero: 'package'
 };
 const ic = name => `<span class="ic" aria-hidden="true"><i class="ph-duotone ph-${name} ph"></i></span>`;
 
