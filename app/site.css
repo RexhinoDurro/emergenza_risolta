@@ -1305,32 +1305,126 @@ main:has(.closing) + .footer { margin-top: 0; border-top: 1px solid #2C2C2C; }
 /* ---------- Google Ads landing pages (/lp/<service>, 2026-12-19) ----------
    One job: call, WhatsApp or a call back. components/LandingShell.jsx, content/landing.js. */
 .lp-header .logo { pointer-events: none; }
-@media (min-width: 600px) { .lp-header .header-call .num { display: inline; font-weight: 800; font-style: italic; } }
-.lp-callback { margin-top: var(--s4); }
-.lp-callback a {
-  display: inline-flex; align-items: center; gap: var(--s2); min-height: 48px;
-  color: #fff; font-weight: 700; text-underline-offset: 0.2em;
+.lp-header .header-call { display: none; }
+@media (min-width: 900px) {
+  .lp-header .header-call { display: inline-flex; visibility: hidden; opacity: 0; transition: opacity 150ms var(--ease), visibility 150ms; }
+  .lp-past .lp-header .header-call { visibility: visible; opacity: 1; }
 }
+
+/* 1. First screen. Phone: the job at the top, fading into the black, the headline on the fade. From 720 px: the photo on
+   the right, to the edge of the screen. */
+.lp-hero { position: relative; overflow: hidden; }
+.lp-hero.lp-hero h1 { max-width: 16ch; }
+.lp-shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--focus-phone); }
+.lp-words { position: relative; z-index: 1; }
+.lp-hero .lead { margin-top: var(--s3); }
+.lp-fee { border-left: 4px solid var(--amber); padding-left: var(--s3); }
+.lp-hero .lp-fee .amount { font-size: var(--fs-h3); }
+.lp-hero .actions { margin-top: var(--s4); }
+.lp-callback { margin-top: var(--s2); }
+.lp-callback a { display: inline-flex; align-items: center; gap: var(--s2); min-height: 48px; color: #fff; font-weight: 700; text-underline-offset: 0.2em; }
 .lp-callback a:hover { text-decoration-thickness: 2px; }
-.lp-points .points { margin-top: 0; }
-.lp-textarea { min-height: 6rem; }
+@media (max-width: 719.98px) {
+  .page-hero.dark.lp-hero { padding-top: 0; padding-bottom: var(--s5); }
+  .lp-shot { height: clamp(150px, 29svh, 260px); margin-inline: calc(-1 * var(--gutter)); -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
+  .lp-words { margin-top: calc(-1 * var(--s5)); }
+  .lp-more { display: none; }
+}
+@media (min-width: 720px) {
+  .page-hero.dark.lp-hero { padding-block: var(--s7); }
+  .lp-hero > .wrap { display: grid; align-items: center; min-height: 31rem; }
+  .lp-words { width: min(50%, 34rem); }
+  .lp-words .lead { max-width: 27rem; }
+  .lp-shot {
+    position: absolute; inset: 0 0 0 auto; width: min(56%, 60rem);
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 34%); mask-image: linear-gradient(to right, transparent 0, #000 34%);
+  }
+  .lp-shot img { object-position: var(--focus); }
+  /* a photo too small for half a screen: framed beside the words */
+  .lp-framed .lp-shot { position: static; grid-area: 1 / 1; justify-self: end; width: min(38%, 24rem); aspect-ratio: 4 / 5; -webkit-mask-image: none; mask-image: none; }
+  .lp-framed .lp-shot img { border-radius: var(--radius); box-shadow: 14px 14px 0 var(--red); }
+  .lp-framed .lp-words { grid-area: 1 / 1; }
+}
+
+/* 3. Cases: quiet icons, so the red of "Chiama" is the only colour; two columns on wide screens */
+.lp-hero ~ .section .rows a.case .ic.ic { --c: #3C4043; }
+.lp-hero ~ .section .case-one { margin-top: var(--s5); }
+@media (min-width: 900px) {
+  .lp-hero ~ .section .case-one { max-width: none; }
+  .lp-hero ~ .section .case-one .cases { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s8); }
+}
+
+/* 4. Price */
+.lp-price-lead { margin-top: var(--s3); max-width: 44rem; }
+.lp-three { margin-top: var(--s5); }
+
+/* 5. The work: words and photographs side by side */
+.lp-work { display: grid; gap: var(--s5); margin-top: var(--s5); }
+.lp-pics { display: grid; gap: var(--s3); }
+.lp-work.two .lp-pics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.lp-work .pic img { border-radius: 12px; }
+.lp-does { display: grid; gap: var(--s3); list-style: none; padding: 0; margin: 0; }
+.lp-does li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: var(--s3); font-weight: 700; line-height: 1.35; }
+.lp-does .ph { font-size: 1.5rem; color: var(--green); }
+@media (max-width: 899.98px) { .lp-work .lp-pics { order: -1; } }
+@media (min-width: 900px) {
+  .lp-work { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s8); align-items: center; }
+  .lp-work:not(.two) { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); }
+  .lp-does { gap: var(--s4); }
+}
+
+/* 6. While you wait: no empty place whatever the number of steps */
+.lp-steps.lp-steps p { font-size: 1.125rem; }
+@media (max-width: 599.98px) {
+  .lp-steps li { grid-template-columns: 72px minmax(0, 1fr); border: 0; border-radius: 0; padding: var(--s3) 0; border-bottom: 1px solid var(--line); }
+  .lp-steps { gap: 0; }
+  .lp-steps .step-pic { width: 72px; height: 72px; padding: 6px; }
+}
+@media (min-width: 600px) {
+  .lp-steps.n2, .lp-steps.n4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lp-steps.n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 900px) { .lp-steps.n4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } .lp-steps.n2 { max-width: 44rem; } }
+
+/* 8. The end: black, the words on the left, the form on a white card */
+.lp-end { margin-top: var(--section-gap); padding-block: var(--s7); background: var(--black); color: #fff; scroll-margin-top: 64px; }
+.lp-end > .wrap { display: grid; gap: var(--s6); }
+.lp-end h2 { max-width: 16ch; }
+.lp-end .lead { margin-top: var(--s3); }
+.lp-end .actions { margin-top: var(--s5); }
+.lp-who { display: grid; gap: var(--s4); margin: var(--s6) 0 0; padding: 0; list-style: none; }
+.lp-who li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: var(--s3); align-items: center; font-size: var(--fs-small); line-height: 1.45; color: var(--on-black-muted); }
+.lp-who strong { display: block; font-size: var(--fs-body); color: #fff; }
+.lp-who .ic.ic { width: 44px; height: 44px; font-size: 1.375rem; }
+.lp-card { background: #fff; color: var(--ink); border-radius: 14px; padding: var(--s5) var(--s4); }
+.lp-card .form { margin-top: 0; max-width: none; gap: var(--s4); }
+.lp-card .error-summary:not([hidden]) { margin-bottom: var(--s5); }
+.lp-card .form-done { margin-top: 0; }
+.lp-textarea { min-height: 5rem; }
 .lp-submit { width: 100%; }
-@media (min-width: 600px) { .lp-submit { width: auto; } }
-.lp-last .actions { margin-top: var(--s5); }
-.lp-footer { padding-block: var(--s6) calc(var(--s6) + 72px + env(safe-area-inset-bottom)); }
+@media (max-width: 719.98px) { .lp-who { display: none; } }
+@media (min-width: 720px) { .lp-card { padding: var(--s6); } .lp-end .actions .btn { width: auto; justify-self: start; } }
+@media (min-width: 900px) { .lp-end { padding-block: var(--s8); } .lp-end > .wrap { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--s8); align-items: center; } }
+
+.lp-footer { margin-top: 0; border-top: 1px solid #2c2c2c; padding-block: var(--s6) calc(var(--s6) + 72px + env(safe-area-inset-bottom)); }
 .lp-footer .company { border-top: 0; padding-top: 0; }
 .lp-legal { margin-top: var(--s3); font-size: var(--fs-small); color: var(--on-black-muted); }
-.lp-legal a { color: inherit; }
+.lp-legal a { color: inherit; display: inline-flex; align-items: center; min-height: 48px; }
 @media (min-width: 900px) { .lp-footer { padding-bottom: var(--s6); } }
 
-/* Phones: Chiama and WhatsApp, always on screen (hidden only while the keyboard is open, lib/enhance.js). */
+/* Phones: Chiama and WhatsApp at the foot, once the first screen's own buttons are out of sight
+   (hidden again while the keyboard is open, lib/enhance.js). */
 .lp-bar {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
   display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--s2);
   padding: var(--s2) var(--gutter) calc(var(--s2) + env(safe-area-inset-bottom));
   background: var(--surface); border-top: 1px solid var(--line-strong);
+  transform: translateY(100%); visibility: hidden; transition: transform 200ms var(--ease), visibility 200ms;
 }
+.lp-past .lp-bar { transform: none; visibility: visible; }
+@media (scripting: none) { .lp-bar { transform: none; visibility: visible; } }
 .lp-bar .btn { width: 100%; padding-inline: var(--s3); }
+@media (prefers-reduced-motion: reduce) { .lp-bar, .lp-header .header-call { transition: none; } }
 @media (min-width: 900px) { .lp-bar { display: none; } }
 @media print { .lp-bar { display: none !important; } }
 @media (max-width: 374px) { .lp-bar .btn { padding-inline: var(--s2); gap: var(--s1); font-size: 1.125rem; } }

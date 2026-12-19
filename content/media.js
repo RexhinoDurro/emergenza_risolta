@@ -263,4 +263,4 @@ const ic = name => ANIMALS[name]
   ? `<span class="ic ic-pest" aria-hidden="true"><svg class="ph" viewBox="0 0 256 256" focusable="false"><path class="tint" d="${ANIMALS[name][0]}"/>${ANIMALS[name][1]}</svg></span>`
   : `<span class="ic" aria-hidden="true"><i class="ph-duotone ph-${name} ph"></i></span>`;
 
-module.exports = { DIMS, ALT, HERO, SHOTS, EXTRA_TILES, TRADE_ICON, ic, img, photo, film, heroFilm, heroShot, tile, card, isAI, pick, srcset };
+module.exports = { DIMS, ALT, HERO, SHOTS, EXTRA_TILES, TRADE_ICON, ic, img, photo, film, heroFilm, heroShot, SHOT_FOCUS, tile, card, isAI, pick, srcset };

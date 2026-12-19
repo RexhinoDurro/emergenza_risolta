@@ -222,3 +222,7 @@ ${groupRows.map(r => '        ' + r).join('\n')}
 
   return { main, questions };
 };
+
+/* The ad landing pages (content/landing.js) show the same cases and the same steps. */
+module.exports.CASES = CASES;
+module.exports.WORK = WORK;

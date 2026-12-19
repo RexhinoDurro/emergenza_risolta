@@ -202,3 +202,16 @@ Asked for by Rexhino: the company no longer offers tyre change; Sgombero takes i
 - **Home grid**: Sgombero is the fifth card, where tyre change was. Four columns from 900 px, two below, so no slot is empty. The phone menu's "Gomma forata" is now "Casa o cantina da svuotare".
 - **Films cut, not remade.** `home-hero-it.mp4` goes from the sink straight to the air conditioner (11.8 s, was 13.8). `emergenza-risolta-16x9-it.mp4` and `come-funziona-2d-it.mp4` lose the "Nove mestieri." seconds with the tyre tile and keep "Un numero." (31.1 s, was 34). The sources in Media Production still hold the old cut: do the same there before the next export.
 - **Apertura auto** had the tyre photo; it now has `svc-apertura-auto-v1-ai`, a crop of it with the technician and the car and no wheel: a stand-in until there is a photo of a car being opened.
+
+## Seventeenth round (19 December 2026): the ad landing pages, second version
+
+Asked for by Rexhino: the `/lp/` pages had "a bad ui"; make them as good as the pest-control pages, after research. Only the nine landing pages change (and the ten versions of the Sanificazione e disinfestazione one); the service pages stay.
+
+- **One red action at a time.** The first phone screen had three "Chiama" (header, hero, bar). Now the big button is alone; the bar, and on wide screens the header's button, come when it has scrolled away (`html.lp-past`, `lib/enhance.js`). Without scripts the bar is always there.
+- **Order:** photo, headline, the fee of this hour, call, WhatsApp, "Ti richiamiamo noi" / three promises / the visitor's case / price / the work / while you wait / questions / call-back form. Where somebody can get hurt (wasps) the safety steps come before the cases.
+- **The case is the button** (`.case`, as on the pest pages): urgent ones call, the others open WhatsApp with the case already written. Grey icons, so red means "Chiama" only. Which row does what: `HOW` in `content/landing.js`.
+- **Price early, in steps.** The fee table with "Adesso" on the current hours, beside what happens: the technician looks, says the price, you decide.
+- **Calmer pages** for what is booked or planned: Sgombero says survey and quote first, ozone has its four steps, neither shows the fee of this hour up top.
+- **Form: three fields** (town is now part of the free box), on a white card beside the company's name, VAT number and address.
+- **Light:** the header badge is a small WebP here, and phones take the middle-size photo instead of the full one.
+- **No reviews**: the company has none yet. When there are real ones they go under the first screen's buttons.

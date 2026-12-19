@@ -28,7 +28,7 @@ Node 20 or newer.
 
 ## Google Ads landing pages
 
-`/lp/<service>` (for example `/lp/idraulico`, `/lp/apertura-auto`): one short page per service for the ads, with no menu and a four-field call-back form. They are written by `content/landing.js`, shown in `components/LandingShell.jsx`, kept out of Google and out of the menu. A request sent from one reaches the dashboard's Richieste as "Google Ads · <service>". See DESIGN.md, twelfth round.
+`/lp/<service>` (for example `/lp/idraulico`, `/lp/apertura-auto`): one short page per service for the ads, with no menu and a short call-back form (name, phone, one free box). They are written by `content/landing.js`, shown in `components/LandingShell.jsx`, kept out of Google and out of the menu. A request sent from one reaches the dashboard's Richieste as "Google Ads · <service>". See DESIGN.md, twelfth and seventeenth rounds.
 
 The Sanificazione e disinfestazione campaign has one page for all its ad groups: `/lp/sanificazione-disinfestazione?servizio=<ad group>`, where the ad group is `derattizzazione`, `blatte-scarafaggi`, `formiche-insetti-striscianti`, `insetti-volanti`, `vespe-calabroni`, `cimici-dei-letti`, `pulci-zecche-acari`, `tarli-derrate`, `muffe-ozono` or `sanificazione-ozono` (none: the whole group). The server shows that ad group's headline and list (`app/lp/sanificazione-disinfestazione/page.jsx`) and the request reaches Richieste as "Google Ads · <that service>". The old `/lp/<pest>` addresses redirect there, keeping Google's click id. See DESIGN.md, thirteenth round.
 

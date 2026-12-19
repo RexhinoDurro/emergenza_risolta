@@ -892,7 +892,7 @@ if (english.missing.length) console.warn(`content/en: ${english.missing.length} 
 
 /* ---------- the Google Ads landing pages (2026-12-19), /lp/<service>: content/landing.js ----------
    After the English pages: they have no English twin. Hidden from Google and from the menu. */
-pages.push(...require('./landing.js')({ M, P, T, TRADES, SUBS, AUTO: AUTO_PAGE, feeTable, warning, privacyCheck, fText, waUrl })
+pages.push(...require('./landing.js')({ faq, M, P, T, TRADES, SUBS, AUTO: AUTO_PAGE, feeTable, warning, privacyCheck, fText, waUrl })
   .map(p => ({ ...p, html: relink(p.html), ...(p.variants ? { variants: Object.fromEntries(Object.entries(p.variants).map(([k, v]) => [k, { ...v, html: relink(v.html) }])) } : {}) })));
 
 /* ---------- hand the pages to Next (app/ reads this file; the sitemap and robots.txt are app/sitemap.js and app/robots.js) ---------- */

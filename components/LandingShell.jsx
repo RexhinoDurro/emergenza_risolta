@@ -5,7 +5,8 @@ import { TEL_HREF, TEL_SHOWN } from './nav';
 /* The shell of the Google Ads landing pages (/lp/<service>, content/landing.js, 2026-12-19).
    One job: a call, a WhatsApp message or a call back. So no menu, no language button, no blog and no
    "Come funziona" band; the logo is not a link. The footer keeps only what the law asks for (the company's
-   data, privacy and cookies). On phones a bar with Chiama and WhatsApp stays on screen. */
+   data, privacy and cookies). On phones a bar with Chiama and WhatsApp comes up once the
+   first screen's own buttons have scrolled away (lib/enhance.js), so there is one red button at a time. */
 export default function LandingShell({ page }) {
   return (
     <div lang="it" style={{ display: 'contents' }}>
@@ -13,7 +14,7 @@ export default function LandingShell({ page }) {
       <header className="header on-black lp-header">
         <div className="wrap">
           <span className="logo" role="img" aria-label="Emergenza Risolta" translate="no">
-            <img className="badge" src="/assets/brand/logo-badge.png" alt="" width="320" height="320" />
+            <img className="badge" src="/assets/brand/logo-badge-204.webp" alt="" width="204" height="204" />
             <img className="long" src="/assets/brand/logo-long-upright-on-dark.svg" alt="" width="312" height="126" />
           </span>
           <a className="header-call" href={TEL_HREF} aria-label={`Chiama ${TEL_SHOWN}`}>
