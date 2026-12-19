@@ -141,7 +141,7 @@ ${rows.map(([a, b]) => `        <li><div><strong>${a}</strong> ${b}</div></li>`)
     HOME_FILM, filmFrame,
 
     /* ---- trade pages ---- */
-    tradeWork: t => {
+    tradeWork: (t, { scope = true } = {}) => {
       const w = t.work || WORK[t.slug];
       return `<!-- 3b. The work (original: "Il lavoro") -->
   ${section('lavoro', 'Il lavoro.', `<div class="shots">
@@ -149,12 +149,12 @@ ${rows.map(([a, b]) => `        <li><div><strong>${a}</strong> ${b}</div></li>`)
         ${w.shots.map(([cap], i) => M.photo(M.SHOTS[t.slug][i], cap)).join('\n        ')}
       </div>`)}
 
-  <!-- 3c. What we do (original: "Di cosa ci occupiamo") -->
+  ${scope ? `<!-- 3c. What we do (original: "Di cosa ci occupiamo") -->
   ${section('scope', 'Di cosa ci occupiamo.', w.groups
     ? `<div class="covers">
 ${w.groups.map(([title, items]) => `        <div><h3>${title}</h3><ul>${items.map(s => `<li>${s}</li>`).join('')}</ul></div>`).join('\n')}
       </div>`
-    : ul(w.scope, 'plain cols'))}`;
+    : ul(w.scope, 'plain cols'))}` : ''}`;
     },
     tradeFaq: t => {
       const w = t.work || WORK[t.slug];
@@ -248,49 +248,54 @@ ${EMERGENCIES.map(([id, title, tips, slug, link]) => `        <div id="${id}"><h
   ${section('dati', 'Dati aziendali.', facts())}`,
 
     /* ---- ozone ---- */
-    ozonoBenefits: () => section('vantaggi', 'I vantaggi del trattamento professionale con ozono.', `<p class="measure" style="margin-top: var(--s3)">Negli ambienti interni, in condizioni operative appropriate e validate, il trattamento con ozono porta questi vantaggi.</p>
-      ${titled([
-        ['Batteri e virus', 'Riduzione e inattivazione di determinati microrganismi.', 'shield-check'],
-        ['Muffe e funghi', 'Riduzione della contaminazione microbica.', 'drop'],
+    /* The ozone page (2026-12-19): what it is for and what not, then the machine and the documents together. */
+    ozonoForYou: () => section('per-te', 'Per cosa serve, e quando no.', `${titled([
         ['Cattivi odori', 'Fumo, cucina, animali domestici e altre fonti persistenti.', 'wind'],
-        ['Sanificazione degli ambienti', 'Ambienti interni trattati con apparecchiature avanzate per la generazione di ozono.', 'house'],
-        ['Senza pesticidi tradizionali', 'Nessuna applicazione abituale di pesticidi chimici convenzionali.', 'hand-heart'],
-        [T('Fino al 99,9% di riduzione microbica'), 'Ove supportato dalla documentazione tecnica del produttore e da test di laboratorio.', 'seal-check']
-      ])}`),
-    ozonoRemoves: () => section('elimina', 'Cosa elimina.', ul(['Odori: fumo, animali, muffa, cibo, sudore, vomito', 'Batteri e virus nell’aria e sulle superfici', 'Muffe e lieviti', 'Allergeni e acari della polvere', 'Pollini e polveri sottili'], 'plain cols')),
-    ozonoDocs: () => `${section('documenti', 'Formazione e documentazione.', `<p class="measure" style="margin-top: var(--s3)">I documenti, così come li abbiamo ricevuti. Apri l’immagine o il PDF per leggerli per intero.</p>
-      <div class="split">
-        <div>
-          <h3>Attestato di partecipazione al corso di formazione</h3>
-          <ul>
-            <li>IWM International Water Machines · 3 aprile 2026</li>
-            <li>Corso «OZONO: biocida e virustatico. Come sanificare un ambiente mediante ozono», per l’utilizzo del generatore di ozono Ozocid 400. L’attestato è rilasciato al Sig. Vincenzo Basile per conto della società Emergenza Risolta SRL ed è firmato dal legale rappresentante di IWM.</li>
-            <li><a href="documenti/ozono/attestato-corso-ozono-iwm-2026-04-03.pdf">Apri il PDF (291 KB)</a></li>
-            <li><a href="documenti/ozono/attestato-corso-ozono-iwm-2026-04-03.pdf"><img class="doc" src="documenti/ozono/attestato-corso-ozono-iwm-2026-04-03.webp" alt="Attestato di partecipazione al corso IWM, 3 aprile 2026" width="900" height="636" loading="lazy" decoding="async"></a></li>
-          </ul>
+        ['Muffe e funghi', 'Riduzione della contaminazione microbica.', 'drop'],
+        ['Batteri e virus', 'Riduzione e inattivazione di determinati microrganismi.', 'shield-check'],
+        ['Ambienti e veicoli', 'Vuoi sanificare un ambiente o un veicolo prima di usarlo.', 'car'],
+        ['Senza pesticidi tradizionali', 'Nessuna applicazione abituale di pesticidi chimici convenzionali.', 'hand-heart']
+      ])}
+      <div class="not-for">
+        <h3>Serve altro se</h3>
+        <ul class="plain">
+          <li>Hai vespe, topi, blatte o cimici: serve la <a href="servizi/disinfestazione/#tipi">disinfestazione</a>.</li>
+          <li>C’è una perdita o uno scarico intasato: l’odore torna finché non si ripara.</li>
+          <li>C’è muffa sui muri: prima si cerca la causa. <a href="servizi/disinfestazione/muffe-ozono/">Muffe e cattivi odori</a>.</li>
+        </ul>
+      </div>`),
+    ozonoProof: () => section('proof', 'L’apparecchio, chi lo usa e i documenti.', `<div class="who-grid">
+        ${M.photo('ozono-macchina-ai', 'Il nostro generatore di ozono Ozocid 400.', 'crop')}
+        <div class="stack">
+          <p class="lead">Usiamo il generatore professionale Ozocid 400 di IWM International Water Machines, con marchio CE e timer digitale.</p>
+          <p>Il nostro tecnico Vincenzo Basile ha seguito il corso IWM «OZONO: biocida e virustatico» per l’uso dell’Ozocid 400. Attestato del 3 aprile 2026, rilasciato per conto di Emergenza Risolta SRL.</p>
         </div>
-        <div>
-          <h3>Validazioni scientifiche dell’uso dell’ozono</h3>
-          <ul>
-            <li>Documento di sintesi · riporta il protocollo n. 24482 del 31 luglio 1996</li>
-            <li>${T('Riporta il riconoscimento dell’ozono da parte del Ministero della Salute (protocollo n. 24482 del 31 luglio 1996) come «presidio naturale per la sterilizzazione degli ambienti contaminati». Cita due studi: Università di Trieste (2007-2008) e Università di Pavia (2004). Elenca anche i protocolli delle Università di Napoli, Udine e Parma e dell’Istituto Superiore di Sanità.')}</li>
-            <li><a href="documenti/ozono/validazioni-scientifiche-ozono.pdf">Apri il PDF (316 KB)</a></li>
-            <li><a href="documenti/ozono/validazioni-scientifiche-ozono.pdf"><img class="doc" src="documenti/ozono/validazioni-scientifiche-ozono.webp" alt="Documento di sintesi sulle validazioni scientifiche dell’ozono" width="900" height="1272" loading="lazy" decoding="async"></a></li>
-          </ul>
-        </div>
-      </div>`)}
-
-  ${section('tradizionale', 'Per insetti e roditori serve la disinfestazione tradizionale.', `<p class="measure" style="margin-top: var(--s3)">Per ogni tipo di infestazione usiamo il trattamento professionale adatto.</p>
-      <div class="split">
-        <div>
-          <h3>Disinfestazione tradizionale</h3>
-          <ul><li>Cimici dei letti</li><li>Blatte</li><li>Vespe e nidi di vespe</li><li>Ratti e topi</li><li>Pulci, zecche e acari</li><li>Tarme e altri infestanti domestici</li></ul>
-        </div>
-        <div>
-          <h3>L’ozono a supporto della disinfestazione</h3>
-          <ul><li>Acari</li><li>Muffe e batteri che attirano gli insetti</li><li>${T('Blatte, formiche, topi, zanzare e cimici')}</li><li><a href="servizi/disinfestazione/">Vai alla disinfestazione</a></li></ul>
-        </div>
-      </div>`)}`,
+      </div>
+      <h3 class="docs-title">I documenti, così come li abbiamo ricevuti</h3>
+      <ul class="docs">
+        <li>
+          <a class="doc-pic" href="documenti/ozono/attestato-corso-ozono-iwm-2026-04-03.pdf" tabindex="-1" aria-hidden="true"><img src="documenti/ozono/attestato-corso-ozono-iwm-2026-04-03.webp" alt="" width="900" height="636" loading="lazy" decoding="async"></a>
+          <div class="doc-head">
+            <strong>Attestato di partecipazione al corso di formazione</strong>
+            <span class="doc-meta">IWM International Water Machines · 3 aprile 2026</span>
+          </div>
+          <div class="doc-body">
+            <p>Corso «OZONO: biocida e virustatico. Come sanificare un ambiente mediante ozono», per l’utilizzo del generatore di ozono Ozocid 400. L’attestato è rilasciato al Sig. Vincenzo Basile per conto della società Emergenza Risolta SRL ed è firmato dal legale rappresentante di IWM.</p>
+            <a href="documenti/ozono/attestato-corso-ozono-iwm-2026-04-03.pdf">Apri il PDF (291 KB)</a>
+          </div>
+        </li>
+        <li>
+          <a class="doc-pic" href="documenti/ozono/validazioni-scientifiche-ozono.pdf" tabindex="-1" aria-hidden="true"><img src="documenti/ozono/validazioni-scientifiche-ozono.webp" alt="" width="900" height="1272" loading="lazy" decoding="async"></a>
+          <div class="doc-head">
+            <strong>Validazioni scientifiche dell’uso dell’ozono</strong>
+            <span class="doc-meta">Documento di sintesi · riporta il protocollo n. 24482 del 31 luglio 1996</span>
+          </div>
+          <div class="doc-body">
+            <p>${T('Riporta il riconoscimento dell’ozono da parte del Ministero della Salute (protocollo n. 24482 del 31 luglio 1996) come «presidio naturale per la sterilizzazione degli ambienti contaminati». Cita due studi: Università di Trieste (2007-2008) e Università di Pavia (2004). Elenca anche i protocolli delle Università di Napoli, Udine e Parma e dell’Istituto Superiore di Sanità.')}</p>
+            <a href="documenti/ozono/validazioni-scientifiche-ozono.pdf">Apri il PDF (316 KB)</a>
+          </div>
+        </li>
+      </ul>`),
 
     /* ---- video assistance: the original has its own form on the page ---- */
     videoForm: () => `${section('richiesta', 'Richiedi la videoassistenza.', `<p class="measure" style="margin-top: var(--s3)">Se è un’emergenza in corso, non aspettare la videochiamata: chiama.</p>

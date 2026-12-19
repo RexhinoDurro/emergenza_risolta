@@ -1,7 +1,7 @@
 import Icon from './Icon';
 import PostCards from './PostCards';
 import SiteShell from './SiteShell';
-import { TEL_HREF, TEL_SHOWN, URGENT } from './nav';
+import { TEL_HREF, TEL_SHOWN, URGENT, tradeHref } from './nav';
 import { SECTIONS, dayOf, isoDay, ldScript, postLd, postPath } from '@/lib/blog';
 import { ORIGIN } from '@/lib/site';
 
@@ -112,7 +112,7 @@ const WA_SHARE = url => `https://wa.me/?text=${encodeURIComponent(url)}`;
 export function Article({ post }) {
   const info = SECTIONS[post.section];
   const base = `/${info.path}`;
-  const trade = post.trade ? URGENT.find(([href]) => href === `/servizi/${post.trade.slug}`) : null;
+  const trade = post.trade ? URGENT.find(([href]) => href === tradeHref(post.trade.slug)) : null;
   const url = ORIGIN + postPath(post);
   const tags = [
     ...(post.trade ? [{ href: `${base}/servizio/${post.trade.slug}`, label: post.trade.name }] : []),

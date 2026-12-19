@@ -10,7 +10,7 @@
 const fs = require('fs');
 const path = require('path');
 const TRADES = require('./trades.js');
-/* The nine disinfestation services (2026-12-17), pages under servizi/disinfestazione/ */
+/* The nine disinfestation services (2026-12-17), pages under servizi/sanificazione-disinfestazione/ (GROUP) */
 const SUBS = require('./disinfestazione.js');
 const M = require('./media.js');
 const P = require('./pictos.js');
@@ -21,9 +21,17 @@ const WA_BASE = 'https://wa.me/390280889678?text=';
 const WA_HOME = WA_BASE + encodeURIComponent('Ciao, ho bisogno di un intervento. Zona: … Problema: …').replace(/'/g, '%27');
 const waUrl = text => WA_BASE + encodeURIComponent(text);
 
+/* Sanificazione e disinfestazione (2026-12-19): the ozone page and the nine pest-control pages hang from one hub,
+   servizi/sanificazione-disinfestazione/. Links still written to the old addresses are moved here, in one place;
+   next.config.mjs sends visitors of the old addresses to the new ones. */
+const GROUP = 'servizi/sanificazione-disinfestazione';
+const OZONE = `${GROUP}/sanificazione-ozono`;
+const moved = p => p.replace(/^servizi\/disinfestazione(?=\/|$)/, GROUP).replace(/^sanificazione-ozono(?=\/|$)/, OZONE);
+
 /* "servizi/idraulico/" becomes "/servizi/idraulico", "contatti/#richiesta" becomes "/contatti#richiesta", "" becomes "/" */
 const clean = u => {
-  const [p, hash] = u.split('#');
+  const [p0, hash] = u.split('#');
+  const p = moved(p0);
   return '/' + p.replace(/(^|\/)index\.html$/, '$1').replace(/\/$/, '') + (hash !== undefined ? '#' + hash : '');
 };
 const relink = html => html.replace(/(href|src|poster)="(?!https?:|tel:|mailto:|#|\/)([^"]*)"/g, (m, a, u) => `${a}="${clean(u)}"`);
@@ -165,10 +173,12 @@ const facts = () => `<dl class="facts">
       </dl>`; /* P4 */
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 const bySlug = Object.fromEntries(TRADES.concat(SUBS).map(t => [t.slug, t]));
-/* A trade's address: the nine trades under servizi/, the disinfestation services under servizi/disinfestazione/ */
-const tradePath = t => t.parent ? `servizi/${t.parent}/${t.slug}` : `servizi/${t.slug}`;
-const tradeRowPic = t => `<li><a class="has-thumb" href="servizi/${t.slug}/">${M.img(M.HERO[t.slug], { cls: 'thumb', alt: '' })}<span class="what">${t.name}</span><span class="who">${t.typical}</span>${icon('caret-right')}</a></li>`;
+/* A trade's address: the nine trades under servizi/; the pest-control services under the hub (see GROUP) */
+const tradePath = t => moved(t.parent ? `servizi/${t.parent}/${t.slug}` : `servizi/${t.slug}`);
+const tradeRowPic = t => `<li><a class="has-thumb" href="${tradePath(t)}/">${M.img(M.HERO[t.slug], { cls: 'thumb', alt: '' })}<span class="what">${t.name}</span><span class="who">${t.typical}</span>${icon('caret-right')}</a></li>`;
 const tradeRow = t => `<li><a class="has-ic" href="servizi/${t.slug}/">${M.ic(M.TRADE_ICON[t.slug] || 'wrench')}<span class="what">${t.name}</span><span class="who">${t.typical}</span>${icon('caret-right')}</a></li>`;
+/* The hub's ten services, in this order: the nine pest-control pages, then the ozone page (on appointment). */
+const GROUP_ROWS = SUBS.map(tradeRowPic).concat(`<li><a class="has-thumb" href="${OZONE}/">${M.img('ozono-macchina-ai', { cls: 'thumb', alt: '' })}<span class="what">Sanificazione a ozono</span><span class="who">Odori, muffe, ambienti e veicoli</span>${icon('caret-right')}</a></li>`);
 const X = require('./extra.js')({ section, band, faq, feeTable, townSearch, callBtn, T, TRADES });
 const O = require('./original.js')({ M, section, band, faq, feeTable, callBtn, waBtn, warning, T, facts, TRADES });
 
@@ -176,6 +186,7 @@ const O = require('./original.js')({ M, section, band, faq, feeTable, callBtn, w
 for (const t of TRADES.concat(SUBS)) {
   const tp = tradePath(t);
   const parent = t.parent ? bySlug[t.parent] : null;
+  const isHub = t.slug === 'disinfestazione';
   const steps = t.planned
     ? [['Chiami o scrivi.', 'Ci dici quanti locali sono e a che piano, e mandi qualche foto.'], ['Facciamo il sopralluogo.', 'Vediamo gli ambienti e cosa c’è da portare via.'], ['Ti diamo il preventivo.', 'Prima di iniziare.'], ['Decidi tu.', 'Senza il tuo sì non si inizia.'], ['Lavoro fatto, fattura.', 'Sempre.']]
     : [['Chiami o scrivi.', 'Ci dici dove sei e cosa vedi.'], ['Ti diciamo chi arriva e quando.', `${cap(t.role)} parte già preparat${t.role === 'la squadra' ? 'a' : 'o'} per il tuo problema.`], ['Il tecnico guarda il problema e ti dice il prezzo.', 'Prima di iniziare.'], ['Decidi tu.', 'Senza il tuo sì non si inizia.'], ['Lavoro fatto, fattura.', 'Sempre.']];
@@ -190,7 +201,7 @@ for (const t of TRADES.concat(SUBS)) {
     },
     {
       '@context': 'https://schema.org', '@type': 'BreadcrumbList',
-      itemListElement: [['Home', ORIGIN], ['Servizi', `${ORIGIN}/servizi`], ...(parent ? [[parent.name, `${ORIGIN}/servizi/${parent.slug}`]] : []), [t.name, `${ORIGIN}/${tp}`]]
+      itemListElement: [['Home', ORIGIN], ['Servizi', `${ORIGIN}/servizi`], ...(parent ? [[parent.name, `${ORIGIN}/${tradePath(parent)}`]] : []), [t.name, `${ORIGIN}/${tp}`]]
         .map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item }))
     },
     {
@@ -207,6 +218,12 @@ for (const t of TRADES.concat(SUBS)) {
   <!-- 1. Hero -->
   ${hero({ h1: t.h1, lead: t.lead, actions: `${callBtn(true)}\n        ${waBtn(t.waLabel || 'Manda una foto su WhatsApp')}`, fee: feeNow('Vale per Milano e tutta la provincia.'), media: M.heroFilm(t.slug) })}
 
+  ${isHub ? `<!-- 1a. The hub (2026-12-19): the ten services first, one short row each, so nobody scrolls to find theirs -->
+  ${section('tipi', 'Cosa ti serve? Scegli il tuo caso.', `<ul class="rows two" style="margin-top: var(--s5)">
+${GROUP_ROWS.map(r => '        ' + r).join('\n')}
+      </ul>
+      <p class="booked">Non sai quale scegliere? Chiama, o <a href="{WA}">manda una foto su WhatsApp</a>: ti diciamo noi cosa serve.</p>`)}` : ''}
+
   <!-- 2. Safety steps (S4 + S1) -->
   ${section('now', t.nowTitle, `<ol class="step-cards">
 ${t.steps.map((s, i) => `        <li><span class="step-pic">${P.picto((t.pictos || P.STEP_PICTOS[t.slug] || [])[i] || 'chiami-scrivi')}</span><span class="step-no" aria-hidden="true">${i + 1}</span><p>${s}</p></li>`).join('\n')}
@@ -215,16 +232,11 @@ ${t.steps.map((s, i) => `        <li><span class="step-pic">${P.picto((t.pictos 
 
   ${X.tradeUrgent(t)}
 
-  <!-- 3. Problems we fix (N2) -->
+  ${isHub ? '' : `<!-- 3. Problems we fix (N2): on the hub the list of services above does this -->
   ${section('fix', 'Dicci cosa vedi: arriviamo con quello che serve.', `<div class="rows two" style="margin-top: var(--s5)">
 ${t.rows.map(([a, b]) => `        <div class="row"><span class="what">${a}</span><span class="tell">${b}</span></div>`).join('\n')}
       </div>
-      <p class="booked">Non trovi il tuo problema? Chiama, o <a href="{WA}">scrivici su WhatsApp</a>: ti diciamo noi chi serve.${t.extraLink ? ` Vedi anche: <a href="${t.extraLink[0]}">${t.extraLink[1]}</a>.` : ''}</p>`)}
-
-  ${t.slug === 'disinfestazione' ? `<!-- 3a. The nine disinfestation services (2026-12-17): one card each, with a frame of its film -->
-  ${section('tipi', 'Nove servizi di disinfestazione. Scegli il tuo.', `<ul class="svc-cards" style="margin-top: var(--s5)">
-${SUBS.map(s => '        ' + M.card({ href: `${tradePath(s)}/`, n: M.HERO[s.slug], title: s.name, sub: s.typical, icon: M.TRADE_ICON[s.slug] || 'bug', booked: !!s.bookable, wa: waUrl(`Ciao, vorrei informazioni su: ${s.name}. Zona: …`) })).join('\n')}
-      </ul>`)}` : ''}
+      <p class="booked">Non trovi il tuo problema? Chiama, o <a href="{WA}">scrivici su WhatsApp</a>: ti diciamo noi chi serve.${t.extraLink ? ` Vedi anche: <a href="${t.extraLink[0]}">${t.extraLink[1]}</a>.` : ''}</p>`)}`}
 
   <!-- 4. What you pay (P1 + P2): the one band -->
   ${band('prezzi', t.priceH2, `<div class="price-grid">
@@ -254,7 +266,7 @@ ${steps.map(([a, b], i) => `        <li><span class="flow-pic">${P.picto((t.plan
       </div>`)}
 
   <!-- 6b. The work in photos and what we do: after price, steps and who comes (the order of the rules) -->
-  ${O.tradeWork(t)}
+  ${O.tradeWork(t, { scope: !isHub })}
 
   ${X.coverage()}
 
@@ -272,7 +284,7 @@ ${steps.map(([a, b], i) => `        <li><span class="flow-pic">${P.picto((t.plan
       <ul class="svc-cards">
 ${t.related.map(s => '        ' + M.card({ href: `${tradePath(bySlug[s])}/`, n: M.HERO[s], title: bySlug[s].name, sub: bySlug[s].typical, icon: M.TRADE_ICON[s] || '', booked: !!bySlug[s].bookable, wa: waUrl(`Ciao, vorrei informazioni su: ${bySlug[s].name}. Zona: …`) })).join('\n')}
       </ul>
-      <p class="booked">${parent ? `<a href="servizi/${parent.slug}/">Tutti i servizi di disinfestazione</a> · ` : ''}<a href="servizi/">Tutti i servizi</a></p>
+      <p class="booked">${parent ? `<a href="servizi/${parent.slug}/">Tutti i servizi di sanificazione e disinfestazione</a> · ` : ''}<a href="servizi/">Tutti i servizi</a></p>
     </div>
   </section>`
   });
@@ -582,20 +594,47 @@ ${serviceOptions.map(o => `            <option>${o}</option>`).join('\n')}
 fs.writeFileSync(path.join(PUBLIC, 'emergenza-risolta.vcf'), ['BEGIN:VCARD', 'VERSION:3.0', 'FN:Emergenza Risolta', 'ORG:EMERGENZA RISOLTA SRL', 'TEL;TYPE=WORK,VOICE:+390280889678', 'EMAIL:info@emergenzarisolta.eu', 'ADR;TYPE=WORK:;;Via Giuseppe Mazzini 3/A;Cernusco sul Naviglio;MI;20063;Italia', 'URL:https://emergenzarisolta.eu/', 'NOTE:Pronto intervento 24 ore su 24 a Milano e provincia. Stesso numero su WhatsApp.', 'END:VCARD', ''].join('\r\n'));
 
 /* ---------- booked services (Request) ---------- */
+/* The ozone page (moved under the hub on 2026-12-19, GROUP). Ordered by what a visitor asks, in turn:
+   is it for my problem, how does it go and must I leave, what does it cost and how do I book, where is it used,
+   who does it and with what, questions; last, the way to pest control for insects and rodents.
+   The client's brief of 17 December holds here too: ozone is not offered against rodents, insects or mites,
+   no "99%", no "senza residui", no re-entry times (content/disinfestazione.js). */
 page({
-  dir: 'sanificazione-ozono', title: 'Sanificazione a ozono a Milano, su appuntamento',
+  dir: OZONE, title: 'Sanificazione a ozono a Milano, su appuntamento',
   desc: 'Sanificazione a ozono e trattamento odori a Milano e provincia per case, uffici, locali e veicoli. Generatore Ozocid 400 e tecnico formato IWM.',
   wa: 'Ciao, vorrei una sanificazione a ozono. Zona: … Ambiente o veicolo: …',
   main: `
-  ${crumbs([['Home', ''], ['Servizi', 'servizi/'], ['Sanificazione a ozono']])}
+  ${crumbs([['Home', ''], ['Servizi', 'servizi/'], ['Sanificazione e disinfestazione', `${GROUP}/`], ['Sanificazione a ozono']])}
 
   ${hero({ photo: 'real-ozono-finestra', h1: 'Sanificazione a ozono a Milano, su appuntamento.', lead: 'Contro cattivi odori, muffe e contaminazione microbica, in case, uffici, locali e veicoli. Senza l’applicazione abituale di pesticidi chimici convenzionali.', actions: `${reqBtn('Richiedi la sanificazione', 'Sanificazione a ozono')}\n        ${waBtn('Manda le foto su WhatsApp')}` })}
 
-  ${O.ozonoBenefits()}
+  <!-- 2. Is it for me, and when is it not -->
+  ${O.ozonoForYou()}
 
-  <section class="section" aria-labelledby="h-where3">
+  <!-- 3. How it goes: nobody stays inside -->
+  ${section('how', 'Come si svolge, in quattro passi.', `<ol class="steps-long">
+        <li><div><strong>Ambienti liberi.</strong> Durante la generazione di ozono non restano dentro persone, animali o piante.</div></li>
+        <li><div><strong>Generatore in funzione.</strong> Il tecnico posiziona il generatore, imposta il timer e chiude l’ambiente.</div></li>
+        <li><div><strong>Controllo dell’ozono.</strong> A fine trattamento controlliamo la concentrazione di ozono nell’ambiente.</div></li>
+        <li><div><strong>Rientro.</strong> Si arieggia, e quando il tecnico ha verificato la sicurezza torni a usare gli ambienti.</div></li>
+      </ol>
+      ${warning('Durante il trattamento nessuno resta dentro: né persone, né animali, né piante.')}
+      <div class="pair pair-phone">
+        ${M.photo('ozono-pannello-ai', 'Il timer del generatore: il ciclo è impostato dal tecnico.', 'crop')}
+        ${M.photo('ozono-sicurezza-ai', 'Durante il trattamento la stanza resta chiusa e vuota.', 'crop')}
+      </div>`)}
+
+  <!-- 4. Price and booking: the one band -->
+  ${band('prezzo', 'Prezzo e appuntamento.', `<div class="agreement">
+        <p class="lead" style="margin-top: var(--s4)">${T('Prezzo e durata: te li diciamo prima, dopo aver visto le foto o fatto un sopralluogo.')}</p>
+        <div class="actions">${reqBtn('Richiedi la sanificazione', 'Sanificazione a ozono')}
+        ${waBtn('Manda le foto su WhatsApp')}</div>
+      </div>`)}
+
+  <!-- 5. Where it is used -->
+  <section class="section" id="dove" aria-labelledby="h-dove">
     <div class="wrap">
-      <h2 id="h-where3">Dove si usa: ambienti, veicoli, tessuti.</h2>
+      <h2 id="h-dove">Dove si usa: ambienti, veicoli, tessuti.</h2>
       <div class="covers">
         <div><h3>Ambienti</h3><ul><li>Case, appartamenti, uffici e negozi</li><li>Ristoranti, bar, hotel e B&amp;B</li><li>Scuole, palestre, studi medici</li><li>Magazzini, cantine e garage</li></ul></div>
         <div><h3>Veicoli</h3><ul><li>Auto, taxi e NCC</li><li>Furgoni, camion, camper</li><li>Ambulanze e auto mediche</li><li>Autobus e minibus</li></ul></div>
@@ -604,47 +643,23 @@ page({
     </div>
   </section>
 
-  ${O.ozonoRemoves()}
+  <!-- 6. The machine, who uses it, the documents -->
+  ${O.ozonoProof()}
 
-  ${section('how', 'Come si svolge, in quattro passi.', `<ol class="steps-long">
-        <li><div><strong>Ambienti liberi.</strong> Durante la generazione di ozono non restano dentro persone, animali o piante.</div></li>
-        <li><div><strong>Generatore in funzione.</strong> Il tecnico posiziona il generatore, imposta il timer e chiude l’ambiente.</div></li>
-        <li><div><strong>Controllo dell’ozono.</strong> A fine trattamento controlliamo la concentrazione di ozono nell’ambiente.</div></li>
-        <li><div><strong>Rientro.</strong> Si arieggia, e quando il tecnico ha verificato la sicurezza torni a usare gli ambienti. ${T('Tempo di rientro: il sito attuale indica 20 minuti in un punto e 30-40 in un altro.')}</div></li>
-      </ol>
-      ${warning('Durante il trattamento nessuno resta dentro: né persone, né animali, né piante.')}`)}
+  <!-- 7. Questions -->
+  ${section('faq', 'Domande sulla sanificazione a ozono', faq([
+    ['Devo uscire durante il trattamento?', 'Sì. Durante la generazione di ozono nelle aree trattate non devono esserci persone, animali domestici né piante.', true],
+    ['Dopo quanto tempo posso rientrare?', 'Quando il tecnico ha controllato la concentrazione di ozono e verificato la sicurezza.'],
+    ['Cosa fare contro l’odore di fumo in casa?', 'Il trattamento con ozono interviene sugli odori persistenti negli ambienti interni, come quelli di fumo, cucina e animali domestici.'],
+    ['E per insetti e roditori?', 'Per cimici dei letti, blatte, vespe, topi, pulci, zecche, acari e tarme serve la disinfestazione, con il trattamento adatto a ciascuna infestazione. Trovi il tuo caso qui sotto.']
+  ]))}
 
-  ${X.ozonoKnow()}
-
-  ${section('not', 'Quando non serve l’ozono.', `<div class="split">
-        <div>
-          <h3>Fa per te se</h3>
-          <ul><li>C’è odore di fumo, muffa, animali o cucina che non va via.</li><li>Vuoi sanificare un ambiente o un veicolo prima di usarlo.</li><li>Vuoi un trattamento che non lascia residui chimici.</li></ul>
-        </div>
-        <div>
-          <h3>Chiama il pronto intervento se</h3>
-          <ul><li>Hai vespe, topi, blatte o cimici: serve la <a href="servizi/disinfestazione/">disinfestazione</a>.</li><li>C’è una perdita o uno scarico intasato: l’odore torna finché non si ripara.</li></ul>
-        </div>
-      </div>`)}
-
-  ${section('sicurezza', 'Durante il trattamento la stanza resta chiusa e vuota.', `<div class="pair">
-        ${M.photo('ozono-pannello-ai', 'Il timer del generatore: il ciclo è impostato dal tecnico.', 'crop')}
-        ${M.photo('ozono-sicurezza-ai', 'Durante il trattamento la stanza resta chiusa e vuota.', 'crop')}
-      </div>`)}
-
-  ${section('proof', 'L’apparecchio e chi lo usa.', `<div class="who-grid">
-        ${M.photo('ozono-macchina-ai', 'Il nostro generatore di ozono Ozocid 400.', 'crop')}
-        <div class="stack">
-          <p class="lead">Usiamo il generatore professionale Ozocid 400 di IWM International Water Machines, con marchio CE e timer digitale.</p>
-          <p>Il nostro tecnico Vincenzo Basile ha seguito il corso IWM «OZONO: biocida e virustatico» per l’uso dell’Ozocid 400. Attestato del 3 aprile 2026, rilasciato per conto di Emergenza Risolta SRL.</p>
-          <p>${T('Prezzo e durata: te li diciamo prima, dopo aver visto le foto o fatto un sopralluogo.')}</p>
-        </div>
-      </div>
-      <div class="actions" style="margin-top: var(--s6)">${reqBtn('Richiedi la sanificazione', 'Sanificazione a ozono')}</div>`)}
-
-  ${O.ozonoDocs()}
-
-  ${X.ozonoExtra()}`
+  <!-- 8. Insects or rodents: the pest-control pages of the same hub -->
+  ${section('disinfestazione', 'Insetti o topi? Serve la disinfestazione.', `<p class="measure" style="margin-top: var(--s3)">Per ogni tipo di infestazione usiamo il trattamento professionale adatto.</p>
+      <ul class="rows two" style="margin-top: var(--s5)">
+${SUBS.map(s => '        ' + tradeRowPic(s)).join('\n')}
+      </ul>
+      <p class="booked"><a href="${GROUP}/">Tutti i servizi di sanificazione e disinfestazione</a> · <a href="servizi/">Tutti i servizi</a></p>`)}`
 });
 
 page({
@@ -878,7 +893,7 @@ if (english.missing.length) console.warn(`content/en: ${english.missing.length} 
 /* ---------- the Google Ads landing pages (2026-12-19), /lp/<service>: content/landing.js ----------
    After the English pages: they have no English twin. Hidden from Google and from the menu. */
 pages.push(...require('./landing.js')({ M, P, T, TRADES, SUBS, AUTO: AUTO_PAGE, feeTable, warning, privacyCheck, fText, waUrl })
-  .map(p => ({ ...p, html: relink(p.html) })));
+  .map(p => ({ ...p, html: relink(p.html), ...(p.variants ? { variants: Object.fromEntries(Object.entries(p.variants).map(([k, v]) => [k, { ...v, html: relink(v.html) }])) } : {}) })));
 
 /* ---------- hand the pages to Next (app/ reads this file; the sitemap and robots.txt are app/sitemap.js and app/robots.js) ---------- */
 fs.writeFileSync(path.join(__dirname, 'pages.json'), JSON.stringify({ origin: ORIGIN, pages, notFound }, null, 1) + '\n');

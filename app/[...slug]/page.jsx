@@ -6,7 +6,8 @@ import { getPage, pageMetadata, pages } from '@/lib/site';
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return pages.filter(p => p.slug).map(p => ({ slug: p.slug.split('/') }));
+  /* a page with versions has its own route (app/lp/sanificazione-disinfestazione/) */
+  return pages.filter(p => p.slug && !p.variants).map(p => ({ slug: p.slug.split('/') }));
 }
 
 export async function generateMetadata({ params }) {

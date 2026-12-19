@@ -150,11 +150,14 @@ module.exports = [
     related: ['fabbro-serramenti', 'idraulico', 'elettricista']
   },
   {
-    slug: 'disinfestazione', name: 'Disinfestazione', typical: 'Vespe, topi, blatte, cimici dei letti',
-    title: 'Disinfestazione a Milano: vespe, topi, insetti',
-    desc: 'Disinfestazione, derattizzazione e sanificazione a Milano e provincia per case, condomini, uffici e negozi.',
-    h1: 'Disinfestazione a Milano: vespe, topi, insetti.',
-    lead: 'Per case, condomini, uffici e negozi. Ci dici cosa hai visto e dove, e ti spieghiamo come interveniamo.',
+    /* Since 2026-12-19 the hub of "Sanificazione e disinfestazione": its address is servizi/sanificazione-disinfestazione/
+       (content/generate.js, GROUP), with the ozone page and the nine pest-control pages under it. The slug stays
+       "disinfestazione": it is the trade the dashboard knows. */
+    slug: 'disinfestazione', name: 'Sanificazione e disinfestazione', typical: 'Ozono, vespe, topi, blatte, cimici dei letti',
+    title: 'Sanificazione e disinfestazione a Milano: ozono, vespe, topi, insetti',
+    desc: 'Disinfestazione, derattizzazione e sanificazione a ozono a Milano e provincia per case, condomini, uffici e negozi.',
+    h1: 'Sanificazione e disinfestazione a Milano.',
+    lead: 'Per case, condomini, uffici e negozi. Scegli qui sotto cosa hai visto, oppure chiamaci: ti spieghiamo come interveniamo.',
     wa: 'Ciao, ho un problema di insetti, topi o vespe. Zona: … Cosa ho visto: …',
     nowTitle: 'Mentre aspetti, stai lontano dal nido.',
     steps: ['Tieni lontani bambini e animali.', 'Se è un nido di vespe o calabroni, non avvicinarti e non provare a toglierlo.'],
@@ -168,7 +171,6 @@ module.exports = [
     priceH2: 'Per la disinfestazione paghi l’uscita, da € 61 a € 122. Il lavoro lo approvi prima.',
     role: 'il tecnico',
     scope: 'Disinfestazione da blatte, formiche e altri insetti; cimici dei letti, pulci, zecche e acari; zanzare, vespe e calabroni con rimozione dei nidi; derattizzazione; prevenzione e monitoraggio; sanificazione ambientale.',
-    extraLink: ['sanificazione-ozono/', 'Sanificazione a ozono, su appuntamento'],
     faqTitle: 'Domande sulla disinfestazione',
     faq: [
       ['Quanto costa una disinfestazione?', 'PRICE', true],

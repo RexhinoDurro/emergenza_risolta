@@ -1,4 +1,5 @@
-/* The Google Ads landing pages (2026-12-19), one per service, at /lp/<service>.
+/* The Google Ads landing pages (2026-12-19), one per service, at /lp/<service>; one for the whole
+   Sanificazione e disinfestazione campaign, at /lp/sanificazione-disinfestazione?servizio=<ad group> (see below).
    Asked for in the Google Ads review of 18 December 2026: every ad sent people to the full website, with 84 links,
    about 13 phone screens and no short form. A landing page has one job: a call, a WhatsApp message or a call back.
    - No menu, no footer links but the legal ones, no blog, no "Come funziona" band: nothing to wander off to
@@ -53,7 +54,7 @@ module.exports = function landingPages({ M, P, T, TRADES, SUBS, AUTO, feeTable, 
     waLabel: t.waLabel || 'Manda una foto su WhatsApp'
   });
   const LANDINGS = [
-    ...TRADES.map(fromTrade),
+    ...TRADES.filter(t => t.slug !== 'disinfestazione').map(fromTrade),
     {
       key: 'apertura-auto', name: AUTO.name, h1: 'Apertura auto a Milano, giorno e notte.',
       lead: 'Chiavi chiuse in macchina, perse o nel bagagliaio? Ti raggiungiamo dove si trova l’auto e la apriamo senza forzarla. Il prezzo del lavoro lo senti sul posto, prima di iniziare.',
@@ -62,7 +63,17 @@ module.exports = function landingPages({ M, P, T, TRADES, SUBS, AUTO, feeTable, 
       pictos: ['chiami-scrivi', 'chi-mandiamo', 'risolto'], nowTitle: 'Mentre aspetti, tre cose.',
       warning: 'Bambino o animale chiuso in auto, soprattutto al caldo? Chiama subito il <a href="tel:112">112</a>.',
       photo: M.HERO['cambio-gomma'], icon: 'car', trade: '', waLabel: 'Manda la posizione su WhatsApp'
-    },
+    }
+  ];
+
+  /* Sanificazione e disinfestazione (2026-12-19): one page for the whole Google Ads campaign, whose ad groups are
+     the nine pest-control services and ozone. /lp/sanificazione-disinfestazione?servizio=<key> shows that ad group's
+     headline, list and safety steps (app/lp/sanificazione-disinfestazione/page.jsx picks it on the server), and a
+     form sent from it carries the ad group's name to the dashboard. Without ?servizio, or with an unknown one,
+     the page speaks of the whole group. The old /lp/<service> addresses come here (next.config.mjs). */
+  const hub = TRADES.find(t => t.slug === 'disinfestazione');
+  const GROUP_LANDINGS = [
+    { ...fromTrade(hub), lead: 'Per case, condomini, uffici e negozi. Ci dici cosa hai visto e dove, e ti spieghiamo come interveniamo.' },
     ...SUBS.map(fromTrade),
     {
       key: 'sanificazione-ozono', name: 'Sanificazione a ozono', h1: 'Sanificazione a ozono a Milano, su appuntamento.',
@@ -191,5 +202,16 @@ ${l.steps.map((s, i) => `        <li><span class="step-pic">${P.picto((l.pictos 
     };
   };
 
-  return LANDINGS.map(page);
+  const [first, ...rest] = GROUP_LANDINGS.map(l => ({ key: l.key, ...page(l) }));
+  const pick = ({ title, desc, wa, adGroup, html }) => ({ title, desc, wa, adGroup, html });
+  const group = {
+    ...first, key: undefined, slug: 'lp/sanificazione-disinfestazione',
+    variants: Object.fromEntries([first, ...rest].map(v => [v.key, pick(v)]))
+  };
+  delete group.key;
+  return [...LANDINGS.map(page), group];
 };
+
+/* The ad groups of the Sanificazione e disinfestazione campaign, for next.config.mjs (the old addresses). */
+module.exports.GROUP_KEYS = ['disinfestazione', 'derattizzazione', 'blatte-scarafaggi', 'formiche-insetti-striscianti', 'insetti-volanti',
+  'vespe-calabroni', 'cimici-dei-letti', 'pulci-zecche-acari', 'tarli-derrate', 'muffe-ozono', 'sanificazione-ozono'];

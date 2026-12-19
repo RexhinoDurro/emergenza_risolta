@@ -1,3 +1,5 @@
+import { createRequire } from 'node:module';
+
 /* The Content-Security-Policy is set per page in proxy.js (a new nonce each time, 2026-12-09). */
 const SECURITY = [
   { key: 'X-Content-Type-Options', value: 'nosniff' },
@@ -8,6 +10,20 @@ const SECURITY = [
   { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains; preload' },
 ];
 
+/* Sanificazione e disinfestazione (2026-12-19): the ozone page and the nine pest-control pages moved under one hub
+   (content/generate.js, GROUP), and the campaign's landing pages became one (content/landing.js). The old addresses
+   send visitors, Google and old ads to the new ones, for good (308); the query, a Google click id included, goes
+   along. */
+const require = createRequire(import.meta.url);
+const { GROUP_KEYS } = require('./content/landing.js');
+const GROUP = '/servizi/sanificazione-disinfestazione';
+const MOVED = [
+  { source: '/sanificazione-ozono', destination: `${GROUP}/sanificazione-ozono` },
+  { source: '/servizi/disinfestazione', destination: GROUP },
+  { source: '/servizi/disinfestazione/:service', destination: `${GROUP}/:service` },
+  ...GROUP_KEYS.map(key => ({ source: `/lp/${key}`, destination: `/lp/sanificazione-disinfestazione?servizio=${key}` }))
+].map(rule => ({ ...rule, permanent: true }));
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   /* The site runs as a Next.js server ("npm run build", then "npm start"). The 26 pages of
@@ -17,6 +33,9 @@ const nextConfig = {
   images: { unoptimized: true },
   /* No "X-Powered-By: Next.js": nothing tells a visitor what the site is built with. */
   poweredByHeader: false,
+  async redirects() {
+    return MOVED;
+  },
   async headers() {
     if (process.env.NODE_ENV !== 'production') return [];
     return [{ source: '/:path*', headers: SECURITY }];
