@@ -42,7 +42,7 @@ const LD = {
   '@context': 'https://schema.org', '@type': ['HomeAndConstructionBusiness', 'EmergencyService'],
   name: 'Emergenza Risolta', legalName: 'EMERGENZA RISOLTA SRL', url: 'https://emergenzarisolta.eu/',
   telephone: '+390280889678', email: 'info@emergenzarisolta.eu', vatID: 'IT14625640967',
-  address: { '@type': 'PostalAddress', streetAddress: 'Via Giuseppe Mazzini 3/A', postalCode: '20063', addressLocality: 'Cernusco sul Naviglio', addressRegion: 'MI', addressCountry: 'IT' },
+  address: { '@type': 'PostalAddress', streetAddress: 'Via Gaetano Negri 8', postalCode: '20123', addressLocality: 'Milano', addressRegion: 'MI', addressCountry: 'IT' },
   areaServed: { '@type': 'AdministrativeArea', name: 'Città metropolitana di Milano' },
   openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], opens: '00:00', closes: '23:59' }
 };
@@ -164,7 +164,7 @@ const townSearch = () => `<div class="where-grid">
       </div>`; /* S2 */
 const facts = () => `<dl class="facts">
         <div><dt>Ragione sociale</dt><dd>EMERGENZA RISOLTA SRL</dd></div>
-        <div><dt>Sede legale</dt><dd>Via Giuseppe Mazzini 3/A, 20063 Cernusco sul Naviglio (MI)</dd></div>
+        <div><dt>Sede legale</dt><dd>Via Gaetano Negri 8, 20123 Milano (MI)</dd></div>
         <div><dt>P.IVA e C.F.</dt><dd>14625640967</dd></div>
         <div><dt>Numero REA</dt><dd>MI-2796707</dd></div>
         <div><dt>Registro Imprese</dt><dd>Milano Monza Brianza Lodi</dd></div>
@@ -583,7 +583,7 @@ ${serviceOptions.map(o => `            <option>${o}</option>`).join('\n')}
   ${section('other', 'Email, PEC e sede.', `<dl class="contact-lines">
         <div><dt>Email</dt><dd><a href="mailto:info@emergenzarisolta.eu">info@emergenzarisolta.eu</a></dd></div>
         <div><dt>PEC</dt><dd><a href="mailto:emergenzarisoltasrl@pec.it">emergenzarisoltasrl@pec.it</a></dd></div>
-        <div><dt>Sede legale</dt><dd>Via Giuseppe Mazzini 3/A, 20063 Cernusco sul Naviglio (MI)</dd></div>
+        <div><dt>Sede legale</dt><dd>Via Gaetano Negri 8, 20123 Milano (MI)</dd></div>
         <div><dt>Rubrica</dt><dd><a href="emergenza-risolta.vcf">Salva il nostro numero in rubrica</a></dd></div>
         <div><dt>Prezzi</dt><dd><a href="prezzi/">Quanto costa l’uscita</a></dd></div>
       </dl>`)}
@@ -592,7 +592,7 @@ ${serviceOptions.map(o => `            <option>${o}</option>`).join('\n')}
 
   ${X.contattiExtra()}`
 });
-fs.writeFileSync(path.join(PUBLIC, 'emergenza-risolta.vcf'), ['BEGIN:VCARD', 'VERSION:3.0', 'FN:Emergenza Risolta', 'ORG:EMERGENZA RISOLTA SRL', 'TEL;TYPE=WORK,VOICE:+390280889678', 'EMAIL:info@emergenzarisolta.eu', 'ADR;TYPE=WORK:;;Via Giuseppe Mazzini 3/A;Cernusco sul Naviglio;MI;20063;Italia', 'URL:https://emergenzarisolta.eu/', 'NOTE:Pronto intervento 24 ore su 24 a Milano e provincia. Stesso numero su WhatsApp.', 'END:VCARD', ''].join('\r\n'));
+fs.writeFileSync(path.join(PUBLIC, 'emergenza-risolta.vcf'), ['BEGIN:VCARD', 'VERSION:3.0', 'FN:Emergenza Risolta', 'ORG:EMERGENZA RISOLTA SRL', 'TEL;TYPE=WORK,VOICE:+390280889678', 'EMAIL:info@emergenzarisolta.eu', 'ADR;TYPE=WORK:;;Via Gaetano Negri 8;Milano;MI;20123;Italia', 'URL:https://emergenzarisolta.eu/', 'NOTE:Pronto intervento 24 ore su 24 a Milano e provincia. Stesso numero su WhatsApp.', 'END:VCARD', ''].join('\r\n'));
 
 /* ---------- booked services (Request) ---------- */
 /* The ozone page (moved under the hub on 2026-12-19, GROUP). Ordered by what a visitor asks, in turn:

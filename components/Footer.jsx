@@ -5,8 +5,8 @@ export function Company({ en = false }) {
   return (
     <div className="company">
       {en
-        ? <p><strong>EMERGENZA RISOLTA SRL</strong> · Registered office: Via Giuseppe Mazzini 3/A, 20063 Cernusco sul Naviglio (MI) · VAT and tax no. 14625640967 · REA MI-2796707, Companies Register of Milano Monza Brianza Lodi · <span className="todo">Share capital € … fully paid</span></p>
-        : <p><strong>EMERGENZA RISOLTA SRL</strong> · Sede legale: Via Giuseppe Mazzini 3/A, 20063 Cernusco sul Naviglio (MI) · P.IVA e C.F. 14625640967 · REA MI-2796707, Registro Imprese di Milano Monza Brianza Lodi · <span className="todo">Capitale sociale € … i.v.</span></p>}
+        ? <p><strong>EMERGENZA RISOLTA SRL</strong> · Registered office: Via Gaetano Negri 8, 20123 Milano (MI) · VAT and tax no. 14625640967 · REA MI-2796707, Companies Register of Milano Monza Brianza Lodi · <span className="todo">Share capital € … fully paid</span></p>
+        : <p><strong>EMERGENZA RISOLTA SRL</strong> · Sede legale: Via Gaetano Negri 8, 20123 Milano (MI) · P.IVA e C.F. 14625640967 · REA MI-2796707, Registro Imprese di Milano Monza Brianza Lodi · <span className="todo">Capitale sociale € … i.v.</span></p>}
       <p>PEC <a href="mailto:emergenzarisoltasrl@pec.it">emergenzarisoltasrl@pec.it</a> · <a href="mailto:info@emergenzarisolta.eu">info@emergenzarisolta.eu</a></p>
     </div>
   );

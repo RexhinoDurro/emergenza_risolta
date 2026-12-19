@@ -190,7 +190,7 @@ export function Article({ post }) {
             </div>
             <div className="side-card side-nap">
               <h2>Emergenza Risolta</h2>
-              <p>Via Giuseppe Mazzini 3/A<br />20063 Cernusco sul Naviglio (MI)</p>
+              <p>Via Gaetano Negri 8<br />20123 Milano (MI)</p>
               <p><a href={TEL_HREF} translate="no">{TEL_SHOWN}</a></p>
             </div>
           </aside>

@@ -20,7 +20,7 @@ ${rows.map(([name, who, what, life]) => `        <li><strong>${name}</strong> Fo
   const privacy = `${draft}
 
       <h2>Chi è il titolare del trattamento</h2>
-      <p>Il titolare del trattamento è EMERGENZA RISOLTA SRL, con sede legale in Via Giuseppe Mazzini 3/A, 20063 Cernusco sul Naviglio (MI).</p>
+      <p>Il titolare del trattamento è EMERGENZA RISOLTA SRL, con sede legale in Via Gaetano Negri 8, 20123 Milano (MI).</p>
       ${facts()}
       <p>Per qualsiasi domanda sui tuoi dati puoi scriverci a <a href="mailto:info@emergenzarisolta.eu">info@emergenzarisolta.eu</a> oppure via PEC a <a href="mailto:emergenzarisoltasrl@pec.it">emergenzarisoltasrl@pec.it</a>. Non abbiamo nominato un responsabile della protezione dei dati (DPO).</p>
 

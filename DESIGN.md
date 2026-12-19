@@ -183,3 +183,12 @@ Asked for by Rexhino: the pages had no clear structure and scrolled for 15 phone
 - **Hub**: the ten services as rows with icons instead of 3D thumbnails (mouse, cockroach, ant, mosquito and wasp drawn in the Phosphor Duotone manner, `ANIMALS` in `content/media.js`), and three photographed jobs.
 - **Photographs match the page's own pest.** First screen `svc-<slug>-4-ai`, work section `svc-<slug>-5-ai` (a close-up of the same job). Without `-ai`: licensed stock (Pexels), a stand-in until the client has its own: fleas and woodworm. Never another company's logo in frame, never a 3D frame, never ozone beside insects or rodents.
 - **Out**: the town search (the area is in the questions), general blog posts (only posts about that very service show), "Dalla chiamata alla fattura" (the "Come funziona" band says it), the second price text.
+
+## Fifteenth round (19 December 2026): home page order, new address
+
+Asked for by Rexhino; the address comes from the client, with the company register extract.
+
+- **"Cosa si è rotto?" is gone from the home page**: "Nove mestieri, un numero." does the same job. Its one safety line (smell of gas or burning: 112) stays, under the service cards.
+- **Order**: first screen · nove mestieri · ozone · where we come, with the address · come lavoriamo · the rest as before.
+- **New registered office: Via Gaetano Negri 8, 20123 Milano**, in the footer, contacts, company data, privacy page, blog, the data for Google and the contact card.
+- **The map is a picture first** (`public/assets/maps/sede-wide.webp`, `sede-phone.webp`: MapLibre, OpenFreeMap "Liberty", no 3D buildings or shops, centred on 45.46524, 9.1842). The address is plain text. The movable map loads only on "Muovi la mappa". On a throttled phone the map was there after about 5 s and 2.4 MB; now under 0.6 s and under 80 KB. A new address needs new pictures.

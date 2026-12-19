@@ -1,4 +1,4 @@
-  <!-- 1 + 2. Promise and call · What has broken -->
+  <!-- 1. Promise and call -->
   <div class="first dark on-black with-film">
     <div class="wrap first-grid">
 
@@ -26,32 +26,6 @@
     </div>
   </div>
 
-  <!-- 2. What has broken (2026-12-09): its own white section after the first screen, twelve tiles -->
-  <section class="section broke" aria-labelledby="h-problems">
-    <div class="wrap">
-          <h2 id="h-problems">Cosa si è rotto?</h2>
-          <ul class="broke-grid">
-            <li><a class="has-ic" href="servizi/idraulico/index.html"><span class="ic" aria-hidden="true"><i class="ph-duotone ph-drop ph"></i></span><span class="what">Perde acqua</span><span class="who">Idraulico</span><i class="ph-duotone ph-caret-right ph" aria-hidden="true"></i></a></li>
-            <li><a class="has-ic" href="servizi/fabbro-serramenti/index.html"><span class="ic" aria-hidden="true"><i class="ph-duotone ph-key ph"></i></span><span class="what">Chiuso fuori casa</span><span class="who">Fabbro</span><i class="ph-duotone ph-caret-right ph" aria-hidden="true"></i></a></li>
-            <li><a class="has-ic" href="servizi/elettricista/index.html"><span class="ic" aria-hidden="true"><i class="ph-duotone ph-lightning ph"></i></span><span class="what">Salta la corrente</span><span class="who">Elettricista</span><i class="ph-duotone ph-caret-right ph" aria-hidden="true"></i></a></li>
-            <li><a class="has-ic" href="servizi/spurghi/index.html"><span class="ic" aria-hidden="true"><i class="ph-duotone ph-toilet ph"></i></span><span class="what">WC o scarico intasato</span><span class="who">Idraulico, spurghi</span><i class="ph-duotone ph-caret-right ph" aria-hidden="true"></i></a></li>
-            <li><a class="has-ic" href="servizi/spurghi/index.html"><span class="ic" aria-hidden="true"><i class="ph-duotone ph-truck ph"></i></span><span class="what">Fossa piena</span><span class="who">Spurghi</span><i class="ph-duotone ph-caret-right ph" aria-hidden="true"></i></a></li>
-            <li><a class="has-ic" href="servizi/fabbro-serramenti/index.html"><span class="ic" aria-hidden="true"><i class="ph-duotone ph-garage ph"></i></span><span class="what">Tapparella o serranda bloccata</span><span class="who">Fabbro e serramenti</span><i class="ph-duotone ph-caret-right ph" aria-hidden="true"></i></a></li>
-            <li><a class="has-ic" href="servizi/cambio-gomma/index.html"><span class="ic" aria-hidden="true"><i class="ph-duotone ph-tire ph"></i></span><span class="what">Gomma forata</span><span class="who">Cambio gomma, con il tuo ruotino</span><i class="ph-duotone ph-caret-right ph" aria-hidden="true"></i></a></li>
-            <li><a class="has-ic" href="servizi/disinfestazione/index.html"><span class="ic" aria-hidden="true"><i class="ph-duotone ph-bug ph"></i></span><span class="what">Vespe, topi, insetti</span><span class="who">Disinfestazione</span><i class="ph-duotone ph-caret-right ph" aria-hidden="true"></i></a></li>
-            <li><a class="has-ic" href="servizi/climatizzazione/index.html"><span class="ic" aria-hidden="true"><i class="ph-duotone ph-snowflake ph"></i></span><span class="what">Condizionatore fermo</span><span class="who">Climatizzazione</span><i class="ph-duotone ph-caret-right ph" aria-hidden="true"></i></a></li>
-            <li><a class="has-ic" href="servizi/carpenteria-metallica/index.html"><span class="ic" aria-hidden="true"><i class="ph-duotone ph-hammer ph"></i></span><span class="what">Cancello o ringhiera da riparare</span><span class="who">Carpenteria metallica</span><i class="ph-duotone ph-caret-right ph" aria-hidden="true"></i></a></li>
-            <li><a class="has-ic" href="servizi/sgombero/index.html"><span class="ic" aria-hidden="true"><i class="ph-duotone ph-package ph"></i></span><span class="what">Casa o cantina da svuotare</span><span class="who">Sgombero</span><i class="ph-duotone ph-caret-right ph" aria-hidden="true"></i></a></li>
-            <li class="other"><a class="has-ic" href="https://wa.me/390280889678?text=Ciao%2C%20ho%20un%20problema%20e%20non%20so%20quale%20tecnico%20serve.%20Zona%3A%20%E2%80%A6%20Problema%3A%20%E2%80%A6"><span class="ic" aria-hidden="true"><i class="ph-duotone ph-question ph"></i></span><span class="what">Non so, o è altro</span><span class="who">Chiama o manda una foto su WhatsApp</span><i class="ph-duotone ph-caret-right ph" aria-hidden="true"></i></a></li>
-          </ul>
-
-          <div class="warning" role="note">
-            <span class="mark" aria-hidden="true">!</span>
-            <p>Odore di gas o di bruciato? Esci, non toccare gli interruttori e chiama il <a href="tel:112">112</a>.</p>
-          </div>
-    </div>
-  </section>
-
   <!-- 2b. Services by name (N3): for people who already know which trade they need -->
   <section class="section" aria-labelledby="h-services">
     <div class="wrap">
@@ -60,6 +34,84 @@
       <ul class="svc-cards">
 {SERVICE_CARDS}
       </ul>
+
+      <div class="warning" role="note">
+        <span class="mark" aria-hidden="true">!</span>
+        <p>Odore di gas o di bruciato? Esci, non toccare gli interruttori e chiama il <a href="tel:112">112</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2d. Ozone (original: "Sanificazione all'ozono e trattamento odori"). Restyled 2026-12-09: a dark panel with
+       the photo, what it treats, where, the machine and the course, and two actions. The time before you can go back
+       in stays out until the client gives one figure (the old site says 20 minutes in one place, 30-40 in another). -->
+  <section class="section ozone" id="ozono" aria-labelledby="h-ozono">
+    <div class="wrap">
+      <div class="ozone-panel dark on-black">
+        <figure class="ozone-pic">
+          <img src="assets/photos/real-ozono-generatore.webp" alt="Un tecnico in tuta protettiva, mascherina e guanti accende il generatore di ozono sul tappeto del soggiorno" width="1200" height="1600" loading="lazy" decoding="async">
+        </figure>
+        <div class="ozone-text">
+          <p class="ozone-kind"><span class="ic" aria-hidden="true"><i class="ph-duotone ph-wind ph"></i></span>Su appuntamento</p>
+          <h2 id="h-ozono">Sanificazione all’ozono e trattamento odori.</h2>
+          <p class="lead">Contro cattivi odori, muffe e contaminazione microbica, con generatori di ozono professionali e personale formato.</p>
+          <ul class="ozone-uses">
+            <li><i class="ph-duotone ph-drop-half ph" aria-hidden="true"></i>Cattivi odori</li>
+            <li><i class="ph-duotone ph-plant ph" aria-hidden="true"></i>Muffe</li>
+            <li><i class="ph-duotone ph-virus ph" aria-hidden="true"></i>Batteri e virus</li>
+            <li><i class="ph-duotone ph-buildings ph" aria-hidden="true"></i>Case, uffici, locali</li>
+            <li><i class="ph-duotone ph-car ph" aria-hidden="true"></i>Veicoli</li>
+            <li><i class="ph-duotone ph-couch ph" aria-hidden="true"></i>Tessuti e imbottiti</li>
+          </ul>
+          <dl class="ozone-proof">
+            <div><dt>Il generatore</dt><dd>Ozocid 400 di IWM, con marchio CE e timer digitale</dd></div>
+            <div><dt>Il tecnico</dt><dd>Formato con il corso IWM per l’uso dell’Ozocid 400 (aprile 2026)</dd></div>
+          </dl>
+          <div class="actions">
+            <a class="btn btn-wa" href="sanificazione-ozono/index.html">Scopri la sanificazione all’ozono<i class="ph-duotone ph-arrow-right ph" aria-hidden="true"></i></a>
+            <a class="btn btn-line" href="https://wa.me/390280889678?text=Ciao%2C%20vorrei%20informazioni%20sulla%20sanificazione%20a%20ozono.%20Zona%3A%20%E2%80%A6%20Cosa%20trattare%3A%20%E2%80%A6"><i class="ph-duotone ph-whatsapp-logo ph" aria-hidden="true"></i>Chiedi un appuntamento</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Where we go -->
+  <section class="section where" aria-labelledby="h-where">
+    <div class="wrap">
+      <h2 id="h-where">Veniamo a Milano e in tutti i 133 comuni della provincia.</h2>
+
+      <div class="where-grid">
+        <form class="field js-only" data-town-form>
+          <label for="town">Controlla il tuo comune</label>
+          <span class="hint" id="town-hint">Per Milano città scrivi Milano.</span>
+          <div class="input-row">
+            <input class="input" id="town" name="comune" type="text" list="comuni" autocomplete="address-level2" aria-describedby="town-hint" placeholder="Es. Segrate">
+            <button class="btn btn-ink" type="submit">Controlla</button>
+          </div>
+          <datalist id="comuni"></datalist>
+        </form>
+        <p class="answer" data-town-answer role="status" aria-live="polite"></p>
+        <p class="measure"><a href="zone-servite/index.html">Tutti i comuni serviti</a>. Sei fuori provincia? Chiamaci: ti diciamo subito se arriviamo.</p>
+      </div>
+      <!-- The office (2026-12-19): the address is plain text and the map a ready-made picture (OpenStreetMap data,
+           OpenFreeMap style, no request to another site), so both are there at once. The movable map, over 1 MB of
+           code, loads only on "Muovi la mappa" (lib/enhance.js). New address: new pictures in assets/maps. -->
+      <figure class="map">
+        <div class="map-frame" data-map>
+          <picture>
+            <source media="(min-width: 900px)" srcset="/assets/maps/sede-wide.webp" width="1800" height="687">
+            <img src="/assets/maps/sede-phone.webp" width="840" height="714" alt="Mappa del centro di Milano con la nostra sede in Via Gaetano Negri 8" loading="lazy" decoding="async">
+          </picture>
+          <span class="map-marker map-marker-still" aria-hidden="true"><span class="map-marker-dot"></span><span class="map-marker-label">Via Gaetano Negri 8</span></span>
+          <button class="btn btn-wa map-move js-only" type="button" data-map-start><i class="ph-duotone ph-hand ph" aria-hidden="true"></i>Muovi la mappa</button>
+          <small class="map-credit">© <a href="https://www.openstreetmap.org/copyright" rel="noopener" target="_blank">OpenStreetMap</a>, OpenMapTiles, OpenFreeMap</small>
+        </div>
+        <figcaption>
+          <p class="map-address"><span>La nostra sede legale</span> <strong>Via Gaetano Negri 8, 20123 Milano</strong></p>
+          <a class="map-open" href="https://www.google.com/maps/search/?api=1&amp;query=Via%20Gaetano%20Negri%208%2C%2020123%20Milano" rel="noopener" target="_blank"><i class="ph-duotone ph-arrow-square-out ph" aria-hidden="true"></i>Apri in Google Maps</a>
+        </figcaption>
+      </figure>
     </div>
   </section>
 
@@ -139,72 +191,6 @@
         </div>
       </div>
       <p class="booked">Nel dubbio <a href="https://wa.me/390280889678?text=Ciao%2C%20ho%20bisogno%20di%20un%20intervento.%20Zona%3A%20%E2%80%A6%20Problema%3A%20%E2%80%A6">manda una foto su WhatsApp</a>, oppure <a href="contatti/index.html#richiesta">lascia il numero e ti richiamiamo</a>.</p>
-    </div>
-  </section>
-
-  <!-- 4. Where we go -->
-  <section class="section where" aria-labelledby="h-where">
-    <div class="wrap">
-      <h2 id="h-where">Veniamo a Milano e in tutti i 133 comuni della provincia.</h2>
-
-      <div class="where-grid">
-        <form class="field js-only" data-town-form>
-          <label for="town">Controlla il tuo comune</label>
-          <span class="hint" id="town-hint">Per Milano città scrivi Milano.</span>
-          <div class="input-row">
-            <input class="input" id="town" name="comune" type="text" list="comuni" autocomplete="address-level2" aria-describedby="town-hint" placeholder="Es. Segrate">
-            <button class="btn btn-ink" type="submit">Controlla</button>
-          </div>
-          <datalist id="comuni"></datalist>
-        </form>
-        <p class="answer" data-town-answer role="status" aria-live="polite"></p>
-        <p class="measure"><a href="zone-servite/index.html">Tutti i comuni serviti</a>. Sei fuori provincia? Chiamaci: ti diciamo subito se arriviamo.</p>
-      </div>
-      <!-- The map (2026-12-09, third pass): a real, movable map in a Google-like style (MapLibre with OpenFreeMap's
-           "Liberty" style, no account, no tracking cookies), centred on Cernusco sul Naviglio with Milano in view.
-           lib/enhance.js starts it when the map comes near the screen; without JavaScript, or if it fails, an
-           OpenStreetMap frame takes its place. -->
-      <figure class="map">
-        <div class="map-frame">
-          <div class="map-live" data-live-map role="region" aria-label="Mappa: Cernusco sul Naviglio, Milano e la provincia"><span class="map-wait">Carico la mappa…</span></div>
-          <noscript><iframe src="https://www.openstreetmap.org/export/embed.html?bbox=9.02%2C45.40%2C9.62%2C45.63&amp;layer=mapnik&amp;marker=45.5253%2C9.3326" title="Mappa: Cernusco sul Naviglio, Milano e la provincia" loading="lazy"></iframe></noscript>
-        </div>
-        <figcaption><span>Cernusco sul Naviglio, Milano e tutta la provincia.</span> <a class="map-open" href="https://www.google.com/maps/search/?api=1&amp;query=Cernusco%20sul%20Naviglio%2C%20MI" rel="noopener" target="_blank"><i class="ph-duotone ph-arrow-square-out ph" aria-hidden="true"></i>Apri in Google Maps</a></figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- 2d. Ozone (original: "Sanificazione all'ozono e trattamento odori"). Restyled 2026-12-09: a dark panel with
-       the photo, what it treats, where, the machine and the course, and two actions. The time before you can go back
-       in stays out until the client gives one figure (the old site says 20 minutes in one place, 30-40 in another). -->
-  <section class="section ozone" id="ozono" aria-labelledby="h-ozono">
-    <div class="wrap">
-      <div class="ozone-panel dark on-black">
-        <figure class="ozone-pic">
-          <img src="assets/photos/real-ozono-generatore.webp" alt="Un tecnico in tuta protettiva, mascherina e guanti accende il generatore di ozono sul tappeto del soggiorno" width="1200" height="1600" loading="lazy" decoding="async">
-        </figure>
-        <div class="ozone-text">
-          <p class="ozone-kind"><span class="ic" aria-hidden="true"><i class="ph-duotone ph-wind ph"></i></span>Su appuntamento</p>
-          <h2 id="h-ozono">Sanificazione all’ozono e trattamento odori.</h2>
-          <p class="lead">Contro cattivi odori, muffe e contaminazione microbica, con generatori di ozono professionali e personale formato.</p>
-          <ul class="ozone-uses">
-            <li><i class="ph-duotone ph-drop-half ph" aria-hidden="true"></i>Cattivi odori</li>
-            <li><i class="ph-duotone ph-plant ph" aria-hidden="true"></i>Muffe</li>
-            <li><i class="ph-duotone ph-virus ph" aria-hidden="true"></i>Batteri e virus</li>
-            <li><i class="ph-duotone ph-buildings ph" aria-hidden="true"></i>Case, uffici, locali</li>
-            <li><i class="ph-duotone ph-car ph" aria-hidden="true"></i>Veicoli</li>
-            <li><i class="ph-duotone ph-couch ph" aria-hidden="true"></i>Tessuti e imbottiti</li>
-          </ul>
-          <dl class="ozone-proof">
-            <div><dt>Il generatore</dt><dd>Ozocid 400 di IWM, con marchio CE e timer digitale</dd></div>
-            <div><dt>Il tecnico</dt><dd>Formato con il corso IWM per l’uso dell’Ozocid 400 (aprile 2026)</dd></div>
-          </dl>
-          <div class="actions">
-            <a class="btn btn-wa" href="sanificazione-ozono/index.html">Scopri la sanificazione all’ozono<i class="ph-duotone ph-arrow-right ph" aria-hidden="true"></i></a>
-            <a class="btn btn-line" href="https://wa.me/390280889678?text=Ciao%2C%20vorrei%20informazioni%20sulla%20sanificazione%20a%20ozono.%20Zona%3A%20%E2%80%A6%20Cosa%20trattare%3A%20%E2%80%A6"><i class="ph-duotone ph-whatsapp-logo ph" aria-hidden="true"></i>Chiedi un appuntamento</a>
-          </div>
-        </div>
-      </div>
     </div>
   </section>
 

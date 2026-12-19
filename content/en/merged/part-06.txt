@@ -11,7 +11,7 @@
 890|Company name
 891|EMERGENZA RISOLTA SRL
 892|Registered office
-893|Via Giuseppe Mazzini 3/A, 20063 Cernusco sul Naviglio (MI)
+893|Via Gaetano Negri 8, 20123 Milano (MI)
 894|VAT and tax number
 895|REA number
 896|MI-2796707
