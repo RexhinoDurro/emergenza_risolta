@@ -1,4 +1,4 @@
-/* The nine disinfestation services, each with its own page under /servizi/disinfestazione/<slug>.
+/* The nine disinfestation services, each with its own page under /servizi/sanificazione-disinfestazione/<slug> (moved 2026-12-19).
    Written on 17 December 2026 from the client's brief "Disinfestazione e derattizzazione H24"
    (Dossier Web, sections 1–4): the eleven categories of section 2, with wood and pantry pests on one page and
    mould and odours on the ozone page. The brief's rules hold on every page: ozone is never offered against
@@ -6,7 +6,7 @@
    or re-entry times. Facts the business has not confirmed yet are wrapped in T() (see Open Questions.md).
 
    Same fields as content/trades.js, plus:
-   - parent: the hub page these pages hang from (servizi/disinfestazione/)
+   - parent: the hub these pages hang from, the trade "disinfestazione" (servizi/sanificazione-disinfestazione/)
    - work: what content/original.js keeps in WORK for the nine trades (film description, captions, scope, wait)
    - urgent: what content/extra.js keeps in URGENT ("Chiama subito se" / "Può aspettare se") */
 const T = s => `<span class="todo">${s}</span>`;

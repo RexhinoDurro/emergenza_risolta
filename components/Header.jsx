@@ -32,9 +32,8 @@ export default function Header({ lang = 'it', alt }) {
         <details className="menu" data-menu="">
           <summary title="Menu"><Icon name="list" /><Icon name="x" /><span className="vh">Menu</span></summary>
           <nav className="menu-panel" aria-label="Menu">
-            {menu.map(([title, list]) => (
-              <Fragment key={title}>
-                <h2>{title}</h2>
+            {menu.map(([title, list, kind]) => {
+              const links = (
                 <ul>
                   {list.map(([href, label, icon]) => (
                     <li key={href}>
@@ -45,8 +44,12 @@ export default function Header({ lang = 'it', alt }) {
                     </li>
                   ))}
                 </ul>
-              </Fragment>
-            ))}
+              );
+              /* a long group opens in place (2026-12-19): one line until it is needed */
+              return kind === 'fold'
+                ? <details key={title} className="menu-fold"><summary>{title}<Icon name="caret-down" /></summary>{links}</details>
+                : <Fragment key={title}><h2>{title}</h2>{links}</Fragment>;
+            })}
           </nav>
         </details>
       </div>

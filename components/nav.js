@@ -8,13 +8,28 @@ export const URGENT = [
   ['/servizi/fabbro-serramenti', 'Fabbro e serramenti'],
   ['/servizi/spurghi', 'Spurghi'],
   ['/servizi/cambio-gomma', 'Cambio gomma'],
-  ['/servizi/disinfestazione', 'Disinfestazione'],
+  ['/servizi/sanificazione-disinfestazione', 'Sanificazione e disinfestazione'],
   ['/servizi/climatizzazione', 'Climatizzazione'],
   ['/servizi/carpenteria-metallica', 'Carpenteria metallica'],
   ['/servizi/sgombero', 'Sgombero']
 ];
+/* Sanificazione e disinfestazione (2026-12-19): the hub, the nine pest-control pages and the ozone page under it
+   (content/generate.js, GROUP). The names are those of content/disinfestazione.js. */
+const G = '/servizi/sanificazione-disinfestazione';
+export const GROUP = [
+  [`${G}/derattizzazione`, 'Derattizzazione'],
+  [`${G}/blatte-scarafaggi`, 'Blatte e scarafaggi'],
+  [`${G}/formiche-insetti-striscianti`, 'Formiche e insetti striscianti'],
+  [`${G}/insetti-volanti`, 'Zanzare, mosche e insetti volanti'],
+  [`${G}/vespe-calabroni`, 'Vespe e calabroni'],
+  [`${G}/cimici-dei-letti`, 'Cimici dei letti'],
+  [`${G}/pulci-zecche-acari`, 'Pulci, zecche e acari'],
+  [`${G}/tarli-derrate`, 'Tarli e infestanti delle derrate'],
+  [`${G}/muffe-ozono`, 'Muffe e cattivi odori'],
+  [`${G}/sanificazione-ozono`, 'Sanificazione a ozono']
+];
 export const BOOKED = [
-  ['/sanificazione-ozono', 'Sanificazione a ozono'],
+  [`${G}/sanificazione-ozono`, 'Sanificazione a ozono'],
   ['/videoassistenza', 'Videoassistenza']
 ];
 export const MAIN = [
@@ -34,20 +49,25 @@ export const MENU = [
     ['/servizi/spurghi', 'WC o scarico intasato', 'toilet'],
     ['/servizi/cambio-gomma', 'Gomma forata', 'tire'],
     ['/servizi/apertura-auto', 'Chiavi chiuse in macchina', 'car'],
-    ['/servizi/disinfestazione', 'Vespe, topi, insetti', 'bug'],
+    [G, 'Vespe, topi, insetti', 'bug'],
     ['/pronto-intervento', 'Cosa fare subito, mentre aspetti', 'first-aid']
   ]],
+  /* folded: one line in the menu until it is opened, so the ten pages do not push everything else down */
+  ['Sanificazione e disinfestazione', [[G, 'Tutti i servizi'], ...GROUP], 'fold'],
   ['Servizi', [
     ['/servizi', 'Tutti e nove i mestieri'],
-    ...BOOKED
+    ['/videoassistenza', 'Videoassistenza']
   ]],
   ['Emergenza Risolta', MAIN.slice(1)]
 ];
 
 /* The footer lists the trades in its own order. */
 const byHref = Object.fromEntries(URGENT);
+/* the address of a trade by its slug (the dashboard's): disinfestazione is the hub */
+export const tradeHref = slug => (slug === 'disinfestazione' ? G : `/servizi/${slug}`);
 export const FOOTER = [
-  ['Servizi', [...['idraulico', 'elettricista', 'fabbro-serramenti', 'spurghi', 'climatizzazione', 'carpenteria-metallica', 'cambio-gomma', 'disinfestazione', 'sgombero'].map(s => [`/servizi/${s}`, byHref[`/servizi/${s}`]]), ['/servizi/apertura-auto', 'Apertura auto']], 'wide'],
+  ['Servizi', [...['idraulico', 'elettricista', 'fabbro-serramenti', 'spurghi', 'climatizzazione', 'carpenteria-metallica', 'cambio-gomma', 'disinfestazione', 'sgombero'].map(s => [tradeHref(s), byHref[tradeHref(s)]]), ['/servizi/apertura-auto', 'Apertura auto']], 'wide'],
+  ['Sanificazione e disinfestazione', GROUP],
   ['Su appuntamento', BOOKED],
   ['Aiuto', [
     ['/pronto-intervento', 'Pronto intervento: cosa fare subito'],

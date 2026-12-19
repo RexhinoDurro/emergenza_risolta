@@ -167,6 +167,16 @@ h3 { font-size: var(--fs-h3); line-height: 1.15; }
 .menu-panel a.has-ic { gap: var(--s3); min-height: 60px; }
 .menu-panel .ic { width: 40px; height: 40px; }
 .menu-panel .ic .ph { font-size: 1.375rem; }
+/* a long group of the menu, folded (2026-12-19): the line reads like a menu link and opens the list in place */
+.menu-panel ul + .menu-fold, .menu-fold + h2 { margin-top: var(--s5); }
+.menu-fold > summary { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); min-height: 48px; font-family: var(--display); font-weight: 700; font-size: 1.25rem; cursor: pointer; list-style: none; border-bottom: 1px solid #2c2c2c; }
+.menu-fold > summary::-webkit-details-marker { display: none; }
+.menu-fold > summary .ph { font-size: 1.25rem; color: var(--on-black-muted); transition: transform 200ms var(--ease-in); }
+.menu-fold[open] > summary .ph { transform: rotate(180deg); }
+.menu-fold > summary:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.menu-fold ul { padding-left: var(--s4); }
+.menu-fold a { font-size: 1.125rem; }
+@media (prefers-reduced-motion: reduce) { .menu-fold > summary .ph { transition: none; } }
 
 @media (min-width: 900px) {
   .header .wrap { min-height: 76px; gap: var(--s4); }
@@ -1345,3 +1355,28 @@ main:has(.closing) + .footer { margin-top: 0; border-top: 1px solid #2C2C2C; }
 @media (min-width: 900px) { .lp-bar { display: none; } }
 @media print { .lp-bar { display: none !important; } }
 @media (max-width: 374px) { .lp-bar .btn { padding-inline: var(--s2); gap: var(--s1); font-size: 1.125rem; } }
+
+/* ---------- Sanificazione a ozono (2026-12-19): "Serve altro se" and the documents as short rows ---------- */
+.not-for { margin-top: var(--s6); padding: var(--s5); background: var(--surface-warm); border-radius: 12px; }
+.not-for h3 { margin-bottom: var(--s2); }
+.not-for .plain li { padding-block: var(--s2); }
+.docs-title { margin-top: var(--s7); margin-bottom: var(--s3); }
+.docs { list-style: none; padding: 0; display: grid; gap: var(--s5); }
+/* phones: the picture beside the title, the text under both at full width */
+.docs li { display: grid; grid-template-columns: 72px minmax(0, 1fr); grid-template-areas: "pic head" "body body"; gap: var(--s3) var(--s4); align-items: start; padding-top: var(--s5); border-top: 1px solid var(--line); }
+.docs .doc-pic { grid-area: pic; }
+.docs .doc-head { grid-area: head; }
+.docs .doc-body { grid-area: body; }
+.docs .doc-pic img { display: block; width: 100%; height: auto; max-height: 124px; object-fit: contain; object-position: top; border: 1px solid var(--line); background: #fff; }
+.docs strong { display: block; font-family: var(--display); font-size: 1.125rem; line-height: 1.25; }
+.docs .doc-meta { display: block; margin-top: var(--s1); color: var(--muted); font-size: 0.9375rem; }
+.docs p { margin: 0; }
+.docs .doc-body > a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+@media (min-width: 900px) {
+  .docs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s6); }
+  .docs li { grid-template-columns: 140px minmax(0, 1fr); grid-template-areas: "pic head" "pic body"; }
+  .docs .doc-pic img { max-height: 198px; }
+}
+/* two photos side by side already on phones, where they are small enough to read (the ozone steps) */
+.pair.pair-phone { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); }
+@media (min-width: 600px) { .pair.pair-phone { gap: var(--s5); } }

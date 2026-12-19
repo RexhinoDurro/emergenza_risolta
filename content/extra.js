@@ -169,22 +169,6 @@ ${h.TRADES.map(t => `        <a href="servizi/${t.slug}/">${t.name}</a>`).join('
       ['Quanto costa l’uscita?', 'PRICE']
     ])),
 
-    /* ---- ozone ---- */
-    ozonoKnow: () => section('know', 'Quattro cose da sapere prima di prenotare.', `<ul class="plain">
-        <li>La stanza resta chiusa e vuota per tutto il trattamento.</li>
-        <li>Il ciclo lo imposta il tecnico, con il timer del generatore.</li>
-        <li>Non si spruzzano pesticidi chimici convenzionali.</li>
-        <li>Il trattamento non lascia residui chimici.</li>
-      </ul>`),
-    ozonoExtra: () => `${section('faq', 'Domande sulla sanificazione a ozono', faq([
-    ['Devo uscire durante il trattamento?', 'Sì. Durante la generazione di ozono nelle aree trattate non devono esserci persone, animali domestici né piante.', true],
-    ['Dopo quanto tempo posso rientrare?', `Quando il tecnico ha controllato la concentrazione di ozono e verificato la sicurezza. ${T('Tempo indicativo: da confermare.')}`],
-    ['Cosa fare contro l’odore di fumo in casa?', 'Il trattamento con ozono interviene sugli odori persistenti negli ambienti interni, come quelli di fumo, cucina e animali domestici.'],
-    ['E per insetti e roditori?', 'Per cimici dei letti, blatte, vespe, topi, pulci, zecche, acari e tarme serve la disinfestazione, con il trattamento adatto a ciascuna infestazione. <a href="servizi/disinfestazione/">Vai alla disinfestazione</a>.']
-  ]))}
-
-  ${onward('Ti può servire anche', [['Disinfestazione', 'servizi/disinfestazione/'], ['Sgombero', 'servizi/sgombero/'], ['Contatti', 'contatti/']])}`,
-
     /* ---- video assistance ---- */
     videoReady: () => section('ready', 'Per la videochiamata tieni pronte tre cose.', `<ul class="plain">
         <li>Il telefono carico, con la fotocamera che funziona.</li>
