@@ -66,10 +66,27 @@ Addresses have no trailing slash (`/servizi/idraulico`), as on the original site
 
 Until 2026-12-06 the site was a static export (`out/`, plain files on any static host). The blog needs a running server, so the host must now run Node (`npm start`); see the dashboard's build plan.
 
+## Variables
+
+No address of ours is written in the code: set these on the host. "Build" means the site must be built again after a change; "start" means a restart is enough.
+
+| Variable | What it is | Read at |
+| --- | --- | --- |
+| `SITE_ORIGIN` | The site's own public address, for canonical links, sitemap, robots.txt, link previews, contact card. Default `https://emergenzarisolta.eu` | build |
+| `NEXT_PUBLIC_REQUESTS_URL` | Where the forms go: `<dashboard>/api/public/requests/`. The cookie-free statistics go to `stats/` beside it | build |
+| `BLOG_API_ORIGIN` | The dashboard's address for the blog and the guides, as seen from this server. Default `http://localhost:8000` | build and start |
+| `NEXT_PUBLIC_GOOGLE_ADS_ID` | Google tag, `AW-…`. Empty: no tag, no cookie question, nothing sent | build |
+| `NEXT_PUBLIC_ADS_LABEL_CALL`, `NEXT_PUBLIC_ADS_LABEL_WHATSAPP`, `NEXT_PUBLIC_ADS_LABEL_FORM` | The label of each conversion (the part after the `/` in `send_to`). Empty: that conversion is not sent | build |
+| `ADS_LP_FORWARD` | `on`: visits to `/servizi/<slug>` with gclid, gbraid or wbraid go to the landing page (302, query kept). Anything else: off | start |
+
+## Addresses of the old site
+
+`npm run test:addresses` (after `npm run build`) asks for the 46 addresses of the old site's sitemap, the contact card and the ozone documents, with the ad bridge off and on, and fails on anything but 200 or a redirect listed in `scripts/test-addresses.js`. Against a running site: `npm run test:addresses -- https://emergenzarisolta.eu` (add `--bridge` when the bridge is on there).
+
 ## Still open before launch
 
 - The request forms of Contatti and Videoassistenza become a job in the dashboard's queue when `NEXT_PUBLIC_REQUESTS_URL` is set (the dashboard's `/api/public/requests/`; locally `http://localhost:8000/api/public/requests/` in `.env.local`, which git ignores). Without it they check the fields and stop, and say so. The dashboard accepts them only from the addresses in its `PUBLIC_FORM_ORIGINS`. Photos chosen in the form are not sent yet: the job says so and the office asks for them on WhatsApp. The careers, newsletter and review forms are not connected yet.
-- Cookie banner, the Accessibilità text and the English pages are not written.
+- The Accessibilità text is not written. The cookie page (19 December 2026) and the privacy page wait for the legal adviser; the privacy page does not mention Google Ads yet.
 - Places marked `class="todo"` in the content are facts the client has not confirmed.
 
 The first commit of this repository is the site before Next.js, as plain HTML with its own generator.

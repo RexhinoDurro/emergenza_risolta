@@ -36,11 +36,15 @@ const clean = u => {
 };
 const relink = html => html.replace(/(href|src|poster)="(?!https?:|tel:|mailto:|#|\/)([^"]*)"/g, (m, a, u) => `${a}="${clean(u)}"`);
 
-const ORIGIN = 'https://emergenzarisolta.eu';
-const NOINDEX = new Set(['news', 'recensioni']); /* empty until there is something to read */
+/* The site's own public address, for canonical links, the sitemap, link previews and the data for Google (2026-12-19):
+   the variable SITE_ORIGIN, read when the site is built (from the host or a .env file). */
+require('@next/env').loadEnvConfig(path.join(__dirname, '..'), process.env.npm_lifecycle_event === 'predev');
+const ORIGIN = new URL(process.env.SITE_ORIGIN || 'https://emergenzarisolta.eu').origin;
+/* Public pages are all for Google (2026-12-19, launch preparation); a page to keep out of it would be named here. */
+const NOINDEX = new Set([]);
 const LD = {
   '@context': 'https://schema.org', '@type': ['HomeAndConstructionBusiness', 'EmergencyService'],
-  name: 'Emergenza Risolta', legalName: 'EMERGENZA RISOLTA SRL', url: 'https://emergenzarisolta.eu/',
+  name: 'Emergenza Risolta', legalName: 'EMERGENZA RISOLTA SRL', url: `${ORIGIN}/`,
   telephone: '+390280889678', email: 'info@emergenzarisolta.eu', vatID: 'IT14625640967',
   address: { '@type': 'PostalAddress', streetAddress: 'Via Gaetano Negri 8', postalCode: '20123', addressLocality: 'Milano', addressRegion: 'MI', addressCountry: 'IT' },
   areaServed: { '@type': 'AdministrativeArea', name: 'Città metropolitana di Milano' },
@@ -591,7 +595,7 @@ ${serviceOptions.map(o => `            <option>${o}</option>`).join('\n')}
 
   ${X.contattiExtra()}`
 });
-fs.writeFileSync(path.join(PUBLIC, 'emergenza-risolta.vcf'), ['BEGIN:VCARD', 'VERSION:3.0', 'FN:Emergenza Risolta', 'ORG:EMERGENZA RISOLTA SRL', 'TEL;TYPE=WORK,VOICE:+390280889678', 'EMAIL:info@emergenzarisolta.eu', 'ADR;TYPE=WORK:;;Via Gaetano Negri 8;Milano;MI;20123;Italia', 'URL:https://emergenzarisolta.eu/', 'NOTE:Pronto intervento 24 ore su 24 a Milano e provincia. Stesso numero su WhatsApp.', 'END:VCARD', ''].join('\r\n'));
+fs.writeFileSync(path.join(PUBLIC, 'emergenza-risolta.vcf'), ['BEGIN:VCARD', 'VERSION:3.0', 'FN:Emergenza Risolta', 'ORG:EMERGENZA RISOLTA SRL', 'TEL;TYPE=WORK,VOICE:+390280889678', 'EMAIL:info@emergenzarisolta.eu', 'ADR;TYPE=WORK:;;Via Gaetano Negri 8;Milano;MI;20123;Italia', `URL:${ORIGIN}/`, 'NOTE:Pronto intervento 24 ore su 24 a Milano e provincia. Stesso numero su WhatsApp.', 'END:VCARD', ''].join('\r\n'));
 
 /* ---------- booked services (Request) ---------- */
 /* The ozone page (moved under the hub on 2026-12-19, GROUP). Ordered by what a visitor asks, in turn:
@@ -788,7 +792,7 @@ ${heads.map(h => `      <h2>${h}</h2>\n      <p class="small">…</p>`).join('\n
   </section>`
 });
 legal('privacy', 'Informativa privacy', 'Usiamo i tuoi dati solo per risponderti e organizzare l’intervento. Non li usiamo per pubblicità e non li vendiamo a nessuno.', ['Chi è il titolare del trattamento', 'Quali dati trattiamo', 'Perché li trattiamo e su quale base giuridica', 'Sei obbligato a darci i dati?', 'Per quanto tempo li conserviamo', 'Chi tratta i dati per nostro conto', 'Trasferimenti fuori dall’Unione europea', 'I tuoi diritti', 'Cookie', 'Modifiche a questa informativa']);
-legal('cookie', 'Cookie policy', 'Usiamo solo cookie tecnici. I cookie statistici si attivano solo se accetti.', ['Cosa sono i cookie', 'Cookie tecnici (sempre attivi)', 'Cookie statistici (solo se accetti)', 'Cookie di profilazione e pubblicità', 'Servizi di altri', 'Come cambiare la tua scelta', 'Titolare e diritti'], '<h2 id="preferenze">Preferenze cookie</h2>\n      <p class="small">…</p>');
+legal('cookie', 'Cookie policy', 'I cookie pubblicitari di Google si attivano solo se accetti. Puoi cambiare idea quando vuoi.', ['Cosa sono i cookie', 'Cookie tecnici (sempre attivi)', 'Cookie statistici (solo se accetti)', 'Cookie di profilazione e pubblicità', 'Servizi di altri', 'Come cambiare la tua scelta', 'Titolare e diritti'], '<h2 id="preferenze">Preferenze cookie</h2>\n      <p class="small">…</p>');
 legal('videoassistenza/termini', 'Termini della videoassistenza', 'La videoassistenza è una videochiamata con un tecnico. Il costo te lo diciamo prima; sul sito non si paga nulla.', ['Che cos’è la videoassistenza', 'Come si richiede', 'Prezzo e pagamento', 'Cosa non si può fare a distanza', 'Responsabilità', 'Se il problema non si risolve a distanza', 'Diritto di recesso', 'Privacy', 'Chi offre il servizio', 'Legge applicabile']);
 legal('accessibilita', 'Accessibilità', 'Vogliamo che il sito si usi con una mano sola, con la tastiera e con uno screen reader. Se qualcosa non funziona, scrivici.', ['Stato di conformità', 'Cosa abbiamo verificato', 'Come segnalare un problema', 'Data della dichiarazione']);
 
@@ -878,6 +882,67 @@ ${AUTO.rows.map(([a, b]) => `        <div class="row"><span class="what">${a}</s
   ${X.coverage()}
 
   ${section('faq', 'Domande sull’apertura auto', faq(AUTO.faq))}
+`
+  });
+}
+
+/* ---------- Batteria auto (2026-12-19, launch preparation): the original site's page, at its own address, built as the
+   trade pages are. Its words and its fixed price are in content/batteria.js. Not one of the eight trades. ---------- */
+{
+  const B = require('./batteria.js');
+  const plain = text => String(text === 'ZONE' ? ZONE_A : text).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+  const url = `${ORIGIN}/servizi/${B.slug}`;
+  page({
+    dir: `servizi/${B.slug}`, title: B.title, wa: B.wa, desc: B.desc,
+    ld: [
+      { '@context': 'https://schema.org', '@type': 'Service', name: 'Batteria auto scarica a Milano', serviceType: B.name, url, description: B.desc,
+        provider: { '@type': 'EmergencyService', name: 'Emergenza Risolta', telephone: '+390280889678', url: ORIGIN },
+        areaServed: { '@type': 'AdministrativeArea', name: 'Città metropolitana di Milano' } },
+      { '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+        itemListElement: [['Home', ORIGIN], ['Servizi', `${ORIGIN}/servizi`], [B.name, url]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },
+      { '@context': 'https://schema.org', '@type': 'FAQPage',
+        mainEntity: B.faq.map(([q, a]) => ({ '@type': 'Question', name: plain(q), acceptedAnswer: { '@type': 'Answer', text: plain(a) } })) }
+    ],
+    main: `
+  ${crumbs([['Home', ''], ['Servizi', 'servizi/'], [B.name]])}
+
+  ${hero({ h1: B.h1, lead: B.lead, actions: `${callBtn(true)}\n        ${waBtn(B.waLabel)}`, fee: `<p class="fee-now">
+        <span class="amount">${B.PRICE}</span>
+        <span>${B.included}</span>
+      </p>`, photo: M.HERO[B.slug] })}
+
+  ${section('now', B.nowTitle, `<ol class="step-cards">
+${B.steps.map((s, i) => `        <li><span class="step-pic">${P.picto(B.pictos[i])}</span><span class="step-no" aria-hidden="true">${i + 1}</span><p>${s}</p></li>`).join('\n')}
+      </ol>
+      ${warning(B.warning)}`)}
+
+  ${section('fix', 'Dicci cosa succede: arriviamo con quello che serve.', `<div class="rows two" style="margin-top: var(--s5)">
+${B.rows.map(([a, b]) => `        <div class="row"><span class="what">${a}</span><span class="tell">${b}</span></div>`).join('\n')}
+      </div>
+      <p class="booked">Chiavi chiuse in macchina o perse? Vedi <a href="servizi/apertura-auto/">Apertura auto</a>.</p>`)}
+
+  ${band('prezzi', B.priceH2, `<div class="price-grid">
+        <div>
+          ${B.table()}
+        </div>
+        <div class="agreement">
+          <p class="lead">Il prezzo dell’avviamento lo sai prima di chiamare. Se la batteria è da cambiare, il tecnico la controlla, ti dice quanto costa, e decidi tu.</p>
+          <div class="actions">${callBtn()}</div>
+        </div>
+      </div>
+      <div class="covers">
+${B.know.map(([a, b]) => `        <div><h3>${a}</h3><ul><li>${b}</li></ul></div>`).join('\n')}
+      </div>`)}
+
+  ${section('how', 'Dalla chiamata alla fattura, in cinque passi.', `<ol class="flow">
+${B.flow.map(([a, b], i) => `        <li><span class="flow-pic">${P.picto(P.FLOW_PICTOS[i])}</span><div><strong>${a}</strong> ${b}</div></li>`).join('\n')}
+      </ol>`)}
+
+  ${O.tradeWork({ slug: B.slug })}
+
+  ${X.coverage('Il prezzo dell’avviamento vale a Milano e in tutta la provincia.')}
+
+  ${section('faq', 'Domande sulla batteria dell’auto', faq(B.faq))}
 `
   });
 }

@@ -15,6 +15,7 @@ const DIMS = {
   'real-idraulico-scaldabagno': [1200, 1600], 'real-idraulico-sifone': [1200, 1600], 'real-ozono-finestra': [1199, 1600],
   'real-ozono-generatore': [1200, 1600], 'real-spurghi-cucina': [1199, 1600], 'real-spurghi-videoispezione': [1199, 1600],
   'reviews-hero-portrait-v4-ai': [1280, 1600], 'reviews-hero-v4-ai': [1400, 788], 'servizi-hero-ai': [1400, 934], 'svc-apertura-auto-v1-ai': [435, 544],
+  'svc-batteria-auto-ai': [1400, 934], 'svc-batteria-auto-lavoro-1-ai': [1400, 933], 'svc-batteria-auto-lavoro-2-ai': [1400, 933],
   'sgombero-poster-it': [1080, 1080], 'spurghi-poster-it': [1080, 1080],
   'svc-carpenteria-metallica-lavoro-1-v4-ai': [1400, 934],
   'svc-carpenteria-metallica-lavoro-2-ai': [1400, 934], 'svc-carpenteria-metallica-v4-ai': [1400, 934], 'svc-climatizzazione-lavoro-1-v4-ai': [1400, 934],
@@ -47,6 +48,9 @@ const ALT = {
   'home-night-portrait-v4-ai': 'Di notte, un tecnico lavora alla serratura di una porta sul pianerottolo',
   'home-night-v4-ai': 'Di notte, un tecnico lavora alla serratura di una porta sul pianerottolo',
   'svc-apertura-auto-v1-ai': 'Un tecnico di Emergenza Risolta accanto a un’auto ferma in strada',
+  'svc-batteria-auto-ai': 'Un tecnico di Emergenza Risolta collega l’avviatore alla batteria di un’auto ferma in strada, accanto al proprietario',
+  'svc-batteria-auto-lavoro-1-ai': 'Primo piano delle pinze rossa e nera dell’avviatore sui poli della batteria',
+  'svc-batteria-auto-lavoro-2-ai': 'Un tecnico controlla la batteria con uno strumento e mostra il risultato alla proprietaria dell’auto',
   'servizi-hero-ai': 'Gli attrezzi dei mestieri in ordine su un telo grigio: chiave per tubi, tester, cilindri delle serrature, sonda per scarichi, manometri, maschera da saldatore, chiave a bussola, nebulizzatore e coperta da trasloco',
   'ozono-macchina-ai': 'Il generatore di ozono Ozocid 400 visto di tre quarti: cassa in acciaio blu, maniglia in acciaio, pannello timer, spie e marchio CE',
   'real-idraulico-cassetta': 'Un idraulico di Emergenza Risolta, con il logo sulla felpa, lavora con il cacciavite sulla cassetta di scarico a incasso, dietro la placca del WC',
@@ -95,7 +99,7 @@ const ALT = {
 const HERO = {
   idraulico: 'real-idraulico-sifone', elettricista: 'real-elettricista-quadro', 'fabbro-serramenti': 'real-fabbro-cilindro',
   spurghi: 'real-spurghi-cucina', climatizzazione: 'svc-climatizzazione-v4-ai', 'carpenteria-metallica': 'svc-carpenteria-metallica-v4-ai',
-  disinfestazione: 'real-ozono-generatore', sgombero: 'svc-sgombero-v4-ai'
+  disinfestazione: 'real-ozono-generatore', sgombero: 'svc-sgombero-v4-ai', 'batteria-auto': 'svc-batteria-auto-ai'
 };
 /* The two photos of "Il lavoro", in the order of the captions in original.js. */
 const SHOTS = {
@@ -106,7 +110,8 @@ const SHOTS = {
   climatizzazione: ['svc-climatizzazione-lavoro-1-v4-ai', 'svc-climatizzazione-lavoro-2-ai'],
   'carpenteria-metallica': ['svc-carpenteria-metallica-lavoro-1-v4-ai', 'svc-carpenteria-metallica-lavoro-2-ai'],
   disinfestazione: ['real-ozono-finestra', 'svc-disinfestazione-lavoro-2-ai'],
-  sgombero: ['svc-sgombero-lavoro-1-v4-ai', 'svc-sgombero-lavoro-2-ai']
+  sgombero: ['svc-sgombero-lavoro-1-v4-ai', 'svc-sgombero-lavoro-2-ai'],
+  'batteria-auto': ['svc-batteria-auto-lavoro-1-ai', 'svc-batteria-auto-lavoro-2-ai']
 };
 
 /* The nine disinfestation services: photographs of that very job, never a frame of a 3D film (2026-12-19).
@@ -243,7 +248,7 @@ const EXTRA_TILES = [['sanificazione-ozono/', 'ozono-macchina-ai', 'Sanificazion
 const TRADE_ICON = {
   idraulico: 'drop', elettricista: 'lightning', 'fabbro-serramenti': 'key', spurghi: 'toilet',
   disinfestazione: 'bug', derattizzazione: 'topo', 'blatte-scarafaggi': 'blatta', 'formiche-insetti-striscianti': 'formica', 'insetti-volanti': 'zanzara',
-  'vespe-calabroni': 'vespa', 'cimici-dei-letti': 'bed', 'pulci-zecche-acari': 'paw-print', 'tarli-derrate': 'grains', 'muffe-ozono': 'wall', climatizzazione: 'snowflake', 'carpenteria-metallica': 'hammer', sgombero: 'package'
+  'vespe-calabroni': 'vespa', 'cimici-dei-letti': 'bed', 'pulci-zecche-acari': 'paw-print', 'tarli-derrate': 'grains', 'muffe-ozono': 'wall', climatizzazione: 'snowflake', 'carpenteria-metallica': 'hammer', sgombero: 'package', 'batteria-auto': 'car-battery'
 };
 /* The animals Phosphor does not have (its "mouse" is a computer's), drawn in its Duotone style: a 256 grid, 16 px
    round strokes, the body filled at a quarter of the same colour (2026-12-19). */

@@ -100,12 +100,12 @@ ${rows.map(([a, b]) => `        <li><div><strong>${a}</strong> ${b}</div></li>`)
       <p class="booked">Nel dubbio <a href="{WA}">manda una foto su WhatsApp</a>: ti diciamo noi se è urgente.</p>`)}`
       : '',
 
-    coverage: () => `<!-- 6b. Coverage (S2) -->
+    coverage: (lead = 'L’uscita costa uguale ovunque: cambia solo con l’orario.') => `<!-- 6b. Coverage (S2) -->
   <section class="section where" id="zona" aria-labelledby="h-zona">
     <div class="wrap">
       <div>
         <h2 id="h-zona">Veniamo a Milano e in tutti i 133 comuni della provincia.</h2>
-        <p class="lead" style="margin-top: var(--s3)">L’uscita costa uguale ovunque: cambia solo con l’orario.</p>
+        <p class="lead" style="margin-top: var(--s3)">${lead}</p>
       </div>
       ${townSearch()}
     </div>

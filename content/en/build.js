@@ -25,6 +25,7 @@ const EN = {
   'servizi/sanificazione-disinfestazione': 'en/services/pest-control',
   'servizi/sgombero': 'en/services/property-clearance',
   'servizi/apertura-auto': 'en/services/car-unlocking',
+  'servizi/batteria-auto': 'en/services/car-battery',
   'pronto-intervento': 'en/emergency',
   'servizi/sanificazione-disinfestazione/sanificazione-ozono': 'en/ozone-sanitization',
   'videoassistenza': 'en/video-assistance',

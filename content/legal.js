@@ -4,11 +4,13 @@
 
    Careful: the lists of suppliers and cookies describe the LIVE site's hosting and forms
    (Vercel, Supabase, Resend, Turnstile, Google Analytics 4, the admin panel). They must be
-   rewritten for whatever the new site ends up using. They are marked on the page. */
+   rewritten for whatever the new site ends up using. They are marked on the page.
+   The cookie page was rewritten for this site on 19 December 2026 (lib/ads.js, lib/arrival.js); the privacy page was not. */
 
 module.exports = ({ T, facts }) => {
-  const draft = `<p>${T('Bozza, da validare: testo in attesa di approvazione da parte del consulente legale dell’azienda.')}</p>
-      <p class="small">Ultimo aggiornamento: 29 ottobre 2026</p>`;
+  const draftOf = day => `<p>${T('Bozza, da validare: testo in attesa di approvazione da parte del consulente legale dell’azienda.')}</p>
+      <p class="small">Ultimo aggiornamento: ${day}</p>`;
+  const draft = draftOf('29 ottobre 2026');
   const stack = `<p>${T('Elenco ripreso dal sito attuale: va aggiornato con l’hosting e i moduli del nuovo sito.')}</p>`;
   const suppliers = rows => `<ul class="plain">
 ${rows.map(([name, what, where, url]) => `        <li><strong>${name}</strong> ${what}. Dove sono i dati: ${where}. <a href="${url}" rel="noopener">Informativa di ${name.replace(/ \(.*\)$/, '')}</a></li>`).join('\n')}
@@ -97,30 +99,33 @@ ${rows.map(([name, who, what, life]) => `        <li><strong>${name}</strong> Fo
       <h2>Modifiche a questa informativa</h2>
       <p>Se cambiamo il modo in cui trattiamo i dati aggiorniamo questa pagina e la data indicata in alto.</p>`;
 
-  const cookie = `${draft}
+  const cookie = `${draftOf('19 dicembre 2026')}
 
       <h2>Cosa sono i cookie</h2>
       <p>I cookie sono piccoli file che un sito salva nel tuo browser. Strumenti simili, come la memoria locale del browser, funzionano allo stesso modo: in questa pagina li chiamiamo tutti “cookie”.</p>
 
       <h2>Cookie tecnici (sempre attivi)</h2>
-      <p>Servono a far funzionare il sito, a proteggere i moduli dallo spam e a ricordare la tua scelta sui cookie. Per questi cookie non serve il consenso (art. 122 del Codice privacy).</p>
-      ${stack}
+      <p>Servono a far funzionare il sito e a ricordare la tua scelta sui cookie. Per questi cookie non serve il consenso (art. 122 del Codice privacy).</p>
       ${cookies([
-        ['er_consent', 'questo sito', 'Ricorda la tua scelta sui cookie, con data e versione del banner', '6 mesi'],
-        ['Cloudflare Turnstile', 'Cloudflare', 'Distingue le persone dai programmi automatici quando invii un modulo; si attiva solo quando usi un modulo', ''],
-        ['payload-token', 'questo sito', 'Solo per il personale che accede al pannello di gestione (/admin): mantiene l’accesso', 'fino all’uscita, al massimo 2 ore senza attività']
+        ['er_ads_consent', 'questo sito', 'Ricorda la tua scelta sui cookie pubblicitari', '6 mesi'],
+        ['er-arrival', 'questo sito', 'Ricorda la pagina da cui sei entrato e, se arrivi da un annuncio, i codici dell’annuncio che erano nell’indirizzo (gclid, gbraid, wbraid, utm). Li riceviamo solo se ci mandi un modulo', 'fino a quando chiudi la scheda'],
+        ['er-service', 'questo sito', 'Ricorda il servizio che hai scelto, per preparare il modulo', 'fino a quando chiudi la scheda'],
+        ['googtrans', 'questo sito', 'Ricorda che vuoi leggere in inglese una pagina senza versione inglese. Si crea solo se tocchi “EN” su quella pagina, che viene tradotta da Google', '1 anno']
       ])}
 
-      <h2>Cookie statistici (solo se accetti)</h2>
-      <p>Se accetti, usiamo Google Analytics 4 per contare le visite e capire quali pagine sono più utili (per esempio quante persone toccano “Chiama”). Google Analytics si attiva solo dopo il tuo “Accetta”: prima non viene caricato nulla. Abbiamo disattivato i Google signals e la personalizzazione degli annunci, e Google Analytics 4 non registra l’indirizzo IP completo.</p>
-      ${cookies([
-        ['_ga', 'Google', 'Distingue i visitatori in modo anonimo per contare le visite', '2 anni'],
-        ['_ga_&lt;ID&gt;', 'Google', 'Mantiene lo stato della visita in corso', '2 anni']
-      ])}
-      <p>Google può trattare questi dati anche negli Stati Uniti, con le garanzie dell’EU-US Data Privacy Framework. Informativa di Google: <a href="https://policies.google.com/privacy" rel="noopener">policies.google.com/privacy</a>.</p>
+      <h2>Statistiche del sito (senza cookie)</h2>
+      <p>Contiamo le pagine viste e i tocchi su “Chiama” e “WhatsApp” senza cookie e senza salvare nulla sul tuo telefono. Teniamo solo i totali di ogni giorno.</p>
 
-      <h2>Cookie di profilazione e pubblicità</h2>
-      <p>Non usiamo cookie di profilazione né cookie pubblicitari.</p>
+      <h2 id="google-ads">Cookie pubblicitari di Google Ads (solo se accetti)</h2>
+      <p>Facciamo pubblicità su Google. Se accetti, questi cookie servono a sapere se chi tocca un nostro annuncio poi ci chiama, ci scrive su WhatsApp o ci manda un modulo, e quindi quali annunci funzionano. Google può usarli anche per mostrare annunci personalizzati.</p>
+      ${cookies([
+        ['_gcl_ (cookie che iniziano così, per esempio _gcl_au e _gcl_aw)', 'Google, su questo sito', 'Ricordano il tocco su un nostro annuncio e lo collegano a quello che fai sul sito', '90 giorni'],
+        ['IDE', 'Google, su doubleclick.net', 'Misura gli annunci e, se gli annunci personalizzati sono attivi, li personalizza', '13 mesi'],
+        ['NID', 'Google, su google.com', 'Ricorda le tue preferenze e serve a mostrare annunci nei servizi di Google', '6 mesi dall’ultimo uso']
+      ])}
+      <p>Prima della tua scelta, e se rifiuti, Google non salva cookie pubblicitari. Il suo codice si carica lo stesso e manda a Google un segnale senza cookie: la pagina aperta con il suo indirizzo (compreso il codice dell’annuncio, se c’è), il tocco su “Chiama” o “WhatsApp”, il modulo inviato, il tipo di browser e l’indirizzo IP della connessione.</p>
+      <p>“Accetta” dà a Google anche il consenso per i cookie statistici, ma oggi su questo sito non ne usiamo.</p>
+      <p>Google può trattare questi dati anche negli Stati Uniti, con le garanzie dell’EU-US Data Privacy Framework. Informativa di Google: <a href="https://policies.google.com/privacy" rel="noopener">policies.google.com/privacy</a>. I cookie di Google: <a href="https://policies.google.com/technologies/cookies" rel="noopener">policies.google.com/technologies/cookies</a>.</p>
 
       <h2>Servizi di altri</h2>
       <p>Alcune news contengono un video di YouTube (Google) o di TikTok. Al posto del video vedi un’anteprima: finché non premi play il sito non carica nulla da questi servizi. Quando premi play su un video, il lettore di YouTube (dal dominio youtube-nocookie.com) o di TikTok si carica per quel video: da quel momento la piattaforma può salvare i propri cookie nel tuo browser e ricevere dati come il tuo indirizzo IP, secondo la propria informativa (<a href="https://policies.google.com/privacy" rel="noopener">informativa di Google</a>, <a href="https://www.tiktok.com/legal/page/eea/privacy-policy/en" rel="noopener">informativa di TikTok</a>). Premere play vale come tua scelta per quel solo video.</p>
@@ -131,9 +136,16 @@ ${rows.map(([name, who, what, life]) => `        <li><strong>${name}</strong> Fo
       <p>Il sito non incorpora mappe né contenuti dei social. I link a Google Maps, WhatsApp e ai social aprono quei servizi, che usano i propri cookie secondo le loro informative.</p>
 
       <h2 id="preferenze">Come cambiare la tua scelta</h2>
-      <p>La prima volta che apri il sito scegli tu: “Accetta”, “Rifiuta” oppure “Personalizza”. Chiudere il banner con la X vale come “Rifiuta”. Ricordiamo la tua scelta per 6 mesi, poi te la chiediamo di nuovo; prima di allora te la chiediamo solo se cambiano i cookie che usiamo.</p>
-      <p>${T('In questa bozza il banner dei cookie non c’è ancora: il sito non carica nessun cookie statistico.')}</p>
-      <p>Con JavaScript disattivato il sito non carica nessun cookie statistico: non c’è nulla da scegliere.</p>
+      <p>La prima volta che apri il sito scegli tu: “Accetta” o “Rifiuta”. Finché non scegli vale “Rifiuta”. Ricordiamo la tua scelta per 6 mesi, poi te la chiediamo di nuovo. Puoi cambiarla qui quando vuoi.</p>
+      <div class="cookie-choice" data-cookie-choice hidden>
+        <div role="status">
+          <p data-cookie-state="none">Adesso: non hai ancora scelto.</p>
+          <p data-cookie-state="granted" hidden>Adesso: hai accettato i cookie pubblicitari.</p>
+          <p data-cookie-state="denied" hidden>Adesso: hai rifiutato i cookie pubblicitari.</p>
+        </div>
+        <div class="cookie-answers"><button type="button" data-cookie-set="denied">Rifiuta</button><button type="button" data-cookie-set="granted">Accetta</button></div>
+      </div>
+      <p>Con JavaScript disattivato il codice di Google non si carica: non c’è nulla da scegliere.</p>
       <p>Puoi anche cancellare i cookie dalle impostazioni del tuo browser: in quel caso ti chiederemo di nuovo la tua scelta.</p>
 
       <h2>Titolare e diritti</h2>

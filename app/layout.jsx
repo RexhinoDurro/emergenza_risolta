@@ -1,6 +1,7 @@
 import { Atkinson_Hyperlegible_Next, Barlow_Semi_Condensed } from 'next/font/google';
 import '@phosphor-icons/web/duotone';
 import './site.css';
+import CookieBar from '@/components/CookieBar';
 import SiteBehaviour from '@/components/SiteBehaviour';
 import { headers } from 'next/headers';
 import { ORIGIN } from '@/lib/site';
@@ -34,6 +35,7 @@ export default async function RootLayout({ children }) {
         <script nonce={nonce} dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
       </head>
       <body>
+        <CookieBar />
         {children}
         <SiteBehaviour />
       </body>

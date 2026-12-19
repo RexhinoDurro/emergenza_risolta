@@ -9,7 +9,8 @@
     "prebuild": "npm run generate",
     "build": "next build",
     "start": "next start",
-    "preview": "next start -p 4173"
+    "preview": "next start -p 4173",
+    "test:addresses": "node scripts/test-addresses.js"
   },
   "dependencies": {
     "@phosphor-icons/web": "^2.1.1",

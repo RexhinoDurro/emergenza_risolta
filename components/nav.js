@@ -48,6 +48,7 @@ export const MENU = [
     ['/servizi/spurghi', 'WC o scarico intasato', 'toilet'],
     ['/servizi/sgombero', 'Casa o cantina da svuotare', 'package'],
     ['/servizi/apertura-auto', 'Chiavi chiuse in macchina', 'car'],
+    ['/servizi/batteria-auto', 'L’auto non parte', 'car-battery'],
     [G, 'Vespe, topi, insetti', 'bug'],
     ['/pronto-intervento', 'Cosa fare subito, mentre aspetti', 'first-aid']
   ]],
@@ -65,7 +66,7 @@ const byHref = Object.fromEntries(URGENT);
 /* the address of a trade by its slug (the dashboard's): disinfestazione is the hub */
 export const tradeHref = slug => (slug === 'disinfestazione' ? G : `/servizi/${slug}`);
 export const FOOTER = [
-  ['Servizi', [...['idraulico', 'elettricista', 'fabbro-serramenti', 'spurghi', 'climatizzazione', 'carpenteria-metallica', 'disinfestazione', 'sgombero'].map(s => [tradeHref(s), byHref[tradeHref(s)]]), ['/servizi/apertura-auto', 'Apertura auto']], 'wide'],
+  ['Servizi', [...['idraulico', 'elettricista', 'fabbro-serramenti', 'spurghi', 'climatizzazione', 'carpenteria-metallica', 'disinfestazione', 'sgombero'].map(s => [tradeHref(s), byHref[tradeHref(s)]]), ['/servizi/apertura-auto', 'Apertura auto'], ['/servizi/batteria-auto', 'Batteria auto']], 'wide'],
   ['Sanificazione e disinfestazione', GROUP],
   ['Su appuntamento', BOOKED],
   ['Aiuto', [
@@ -114,6 +115,7 @@ export const MENU_EN = [
     ['/en/services/drain-cleaning', 'Toilet or drain blocked', 'toilet'],
     ['/en/services/property-clearance', 'House or cellar to clear', 'package'],
     ['/en/services/car-unlocking', 'Keys locked in the car', 'car'],
+    ['/en/services/car-battery', 'Car won’t start', 'car-battery'],
     ['/en/services/pest-control', 'Wasps, rats, insects', 'bug'],
     ['/en/emergency', 'What to do now, while you wait', 'first-aid']
   ]],
@@ -129,7 +131,7 @@ export const MENU_EN = [
   ]]
 ];
 export const FOOTER_EN = [
-  ['Services', [...URGENT_EN, ['/en/services/car-unlocking', 'Car unlocking']], 'wide'],
+  ['Services', [...URGENT_EN, ['/en/services/car-unlocking', 'Car unlocking'], ['/en/services/car-battery', 'Car battery']], 'wide'],
   ['By appointment', BOOKED_EN],
   ['Help', [
     ['/en/emergency', 'Emergency: what to do now'],
@@ -148,6 +150,7 @@ export const FOOTER_EN = [
     ['/en/privacy', 'Privacy'],
     ['/en/cookies', 'Cookies'],
     ['/en/video-assistance/terms', 'Video assistance terms'],
-    ['/en/accessibility', 'Accessibility']
+    ['/en/accessibility', 'Accessibility'],
+    ['/en/cookies#preferenze', 'Cookie preferences']
   ]]
 ];

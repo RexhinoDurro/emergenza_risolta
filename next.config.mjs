@@ -18,15 +18,20 @@ const require = createRequire(import.meta.url);
 const { GROUP_KEYS } = require('./content/landing.js');
 const GROUP = '/servizi/sanificazione-disinfestazione';
 const MOVED = [
-  { source: '/sanificazione-ozono', destination: `${GROUP}/sanificazione-ozono` },
-  { source: '/servizi/disinfestazione', destination: GROUP },
   { source: '/servizi/disinfestazione/:service', destination: `${GROUP}/:service` },
-  /* tyre change is no longer offered (2026-12-19): its page, its English page and its ad page go to the services */
-  { source: '/servizi/cambio-gomma', destination: '/servizi' },
+  /* tyre change is no longer offered (2026-12-19): its English page and its ad page go to the services; its Italian
+     page too, from proxy.js, because the ad bridge there comes first */
   { source: '/en/services/tyre-change', destination: '/en/services' },
   { source: '/lp/cambio-gomma', destination: '/servizi' },
   ...GROUP_KEYS.map(key => ({ source: `/lp/${key}`, destination: `/lp/sanificazione-disinfestazione?servizio=${key}` }))
 ].map(rule => ({ ...rule, permanent: true }));
+
+/* Two addresses of the site before this one (2026-12-19, launch preparation): Google and the running ads know them, so
+   they answer themselves (200) with the page that has since moved. Its canonical link names the new address. */
+const SAME_PAGE = [
+  { source: '/sanificazione-ozono', destination: `${GROUP}/sanificazione-ozono` },
+  { source: '/servizi/disinfestazione', destination: GROUP }
+];
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -39,6 +44,9 @@ const nextConfig = {
   poweredByHeader: false,
   async redirects() {
     return MOVED;
+  },
+  async rewrites() {
+    return { beforeFiles: SAME_PAGE };
   },
   async headers() {
     if (process.env.NODE_ENV !== 'production') return [];

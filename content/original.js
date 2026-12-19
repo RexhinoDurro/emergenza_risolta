@@ -11,6 +11,10 @@
    Frames never ship: they mark what the business has to supply. */
 
 const WORK = {
+  'batteria-auto': {
+    shots: [['Le pinze dell’avviatore sui poli della batteria.', true], ['Prima la verifica tecnica, poi decidi tu se cambiare la batteria.', true]],
+    scope: ['Avviamento dell’auto con la batteria scarica', 'Verifica tecnica della batteria', 'Sostituzione della batteria, dopo la verifica tecnica']
+  },
   idraulico: {
     film: 'Animazione senza audio, 12 secondi. Di notte, in una cucina: sotto il lavello un raccordo perde, l’acqua forma una pozza nel mobile e scende sul pavimento. Arriva l’idraulico con la cassetta degli attrezzi e la posa a terra. In ginocchio chiude il rubinetto dell’acqua sotto il lavello, poi stringe il raccordo con la chiave. La perdita si ferma e l’acqua sparisce. L’idraulico si alza e guarda il lavoro. Risolto.',
     shots: [['Si interviene sulla cassetta di scarico a incasso.', false], ['Anche scaldabagno e raccordi.', false]],

@@ -1559,3 +1559,32 @@ main:has(.closing) + .footer { margin-top: 0; border-top: 1px solid #2C2C2C; }
 .promises li { display: flex; align-items: center; gap: var(--s3); font-weight: 700; line-height: 1.3; }
 .promises .ic.ic { width: 40px; height: 40px; font-size: 1.375rem; flex: none; }
 @media (min-width: 720px) { .promises ul { grid-template-columns: repeat(3, auto); justify-content: space-between; gap: var(--s5); } }
+
+/* ---------- cookie question (components/CookieBar.jsx, 2026-12-19) ----------
+   One slim row above the sticky contact bar (its height is set by the script). Two equal answers, neither of them red:
+   red is for calling. It steps aside (data-aside) whenever a way to reach us would be under it. */
+.cookie-bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 29;
+  background: var(--surface); color: var(--ink); border-top: 1px solid var(--line-strong);
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.08); transition: opacity 120ms var(--ease);
+}
+.cookie-bar[data-lowest] { padding-bottom: env(safe-area-inset-bottom); }
+.cookie-bar[data-aside] { opacity: 0; visibility: hidden; transition: none; }
+.cookie-bar .wrap { display: flex; align-items: center; gap: var(--s2); padding-block: var(--s2); }
+.cookie-bar p { flex: 1 1 0; font-size: 0.875rem; line-height: 1.25; }
+.cookie-bar p a { color: inherit; font-weight: 700; white-space: nowrap; }
+.cookie-bar button, .cookie-answers button {
+  flex: 0 0 auto; width: 4.75rem; min-height: 48px; padding: var(--s1);
+  border: 2px solid var(--ink); border-radius: var(--radius); background: var(--surface); color: var(--ink);
+  font-family: var(--display); font-weight: 700; font-size: 1.125rem; line-height: 1.1; cursor: pointer;
+}
+.cookie-bar button:hover, .cookie-answers button:hover { background: var(--surface-warm); }
+.cookie-answers button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.cookie-answers { display: flex; gap: var(--s3); margin-top: var(--s3); }
+.cookie-answers button { width: 8rem; }
+.cookie-choice:not([hidden]) { margin-block: var(--s4); padding: var(--s4); border: 1px solid var(--line-strong); border-radius: var(--radius); }
+.cookie-choice p { font-weight: 700; margin: 0; }
+/* the last lines of the page can always be scrolled clear of the bar */
+body:has(> .cookie-bar) .footer::after { content: ''; display: block; height: var(--cookie-h, 0px); }
+@media (min-width: 900px) { .cookie-bar p { font-size: 1rem; } .cookie-bar .wrap { gap: var(--s3); } .cookie-bar button { width: 7rem; } }
+@media print { .cookie-bar { display: none !important; } }

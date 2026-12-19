@@ -215,3 +215,9 @@ Asked for by Rexhino: the `/lp/` pages had "a bad ui"; make them as good as the 
 - **Form: three fields** (town is now part of the free box), on a white card beside the company's name, VAT number and address.
 - **Light:** the header badge is a small WebP here, and phones take the middle-size photo instead of the full one.
 - **No reviews**: the company has none yet. When there are real ones they go under the first screen's buttons.
+
+## Eighteenth round (19 December 2026): ready to replace the old site
+
+- **Car battery is back** (`content/batteria.js`): service page in Italian and English and `/lp/batteria-auto`. Fixed price, written as in the running ad: "Avviamento: 70 € + IVA (85,40 € IVA inclusa)". Like Apertura auto it is outside the count of eight trades. Words and photographs from the old site.
+- **The cookie question is one slim row** (`components/CookieBar.jsx`), directly above the sticky contact bar, at the foot of the screen where there is none. "Rifiuta" and "Accetta" are the same size, white with a black border: red stays for calling. Whenever a phone number, a WhatsApp button, a form's button or the keyboard would meet it, it steps aside and comes back after.
+- **No colour or size of the rest changes.** The same two buttons are on the cookie page, where the current choice is filled in black.

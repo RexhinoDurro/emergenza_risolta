@@ -18,6 +18,7 @@
 
 const PEST = require('./pest-page.js');
 const { WORK } = require('./original.js');
+const BATTERY = require('./batteria.js');
 
 module.exports = function landingPages({ faq, M, P, T, TRADES, SUBS, AUTO, feeTable, warning, privacyCheck, fText, waUrl }) {
   const icon = n => `<i class="ph-duotone ph-${n} ph" aria-hidden="true"></i>`;
@@ -44,7 +45,8 @@ module.exports = function landingPages({ faq, M, P, T, TRADES, SUBS, AUTO, feeTa
     'carpenteria-metallica': [['wrench', 'foto', 'Mandaci una foto e dicci dove si trova.'], ['lightning', 'foto'], ['ruler', 'foto'], ['stairs', 'foto'], ['garage', 'foto'], ['hammer', 'foto']],
     sgombero: [['house-line', 'foto'], ['package', 'foto'], ['couch', 'foto'], ['storefront', 'foto'], ['broom', 'foto']],
     disinfestazione: [['vespa', 'chiama'], ['blatta', 'foto'], ['bed', 'foto'], ['topo', 'chiama'], ['wind', 'foto']],
-    'apertura-auto': [['car', 'chiama'], ['key', 'chiama'], ['suitcase', 'chiama']]
+    'apertura-auto': [['car', 'chiama'], ['key', 'chiama'], ['suitcase', 'chiama']],
+    'batteria-auto': [['car', 'chiama'], ['headlights', 'chiama'], ['battery-warning-vertical', 'foto']]
   };
   const casesOf = (key, rows) => PEST.CASES[key] || (HOW[key] && rows.map(([what, tell], i) => {
     const [ic, how, otherTell, otherWhat] = HOW[key][i];
@@ -101,6 +103,15 @@ module.exports = function landingPages({ faq, M, P, T, TRADES, SUBS, AUTO, feeTa
       pictos: ['porta-no', 'oggetti-valore', 'foto-whatsapp'], nowTitle: 'Mentre aspetti, tre cose.',
       warning: 'Bambino o animale chiuso in auto, soprattutto al caldo? Chiama subito il <a href="tel:112">112</a>.',
       photo: 'svc-apertura-auto-v1-ai', icon: 'car', trade: '', waLabel: 'Manda la posizione su WhatsApp'
+    },
+    /* Batteria auto: the one service with a fixed price, the call-out included (`fixed`). The ad promises that price
+       word for word, so it takes the place of the fee of this hour and of the fee table. */
+    {
+      key: BATTERY.slug, name: BATTERY.name, h1: BATTERY.h1, lead: BATTERY.lead, wa: BATTERY.wa, waLabel: BATTERY.waLabel,
+      cases: casesOf(BATTERY.slug, BATTERY.rows), work: workOf(BATTERY.slug), questions: questionsOf(BATTERY.faq), kind: 'urgent', fixed: BATTERY,
+      points: [['phone-call', 'Risponde una persona, giorno e notte'], ['tag', 'Prezzo fisso, con l’uscita compresa'], ['receipt', 'Sempre la fattura']],
+      steps: BATTERY.steps, pictos: BATTERY.pictos, nowTitle: BATTERY.nowTitle, warning: BATTERY.warning, priceH2: BATTERY.priceH2,
+      photo: M.HERO[BATTERY.slug], icon: M.TRADE_ICON[BATTERY.slug], trade: ''
     }
   ];
 
@@ -128,11 +139,15 @@ module.exports = function landingPages({ faq, M, P, T, TRADES, SUBS, AUTO, feeTa
   ];
 
   /* The point of the photo to keep in view: [wide screens, phones]. The pest photos have theirs in content/media.js. */
-  const LP_FOCUS = { 'svc-apertura-auto-v1-ai': ['50% 50%', '50% 62%'] };
+  const LP_FOCUS = { 'svc-apertura-auto-v1-ai': ['50% 50%', '50% 62%'], 'svc-batteria-auto-ai': ['72% 50%', '50% 42%'] };
 
   const feeLine = () => `<p class="fee-now lp-fee">
           <span class="amount" data-fee-now>Uscita da € 61,00 IVA inclusa</span>
           <span><span data-fee-when>Il costo cambia con l’orario.</span></span>
+        </p>`;
+  const fixedLine = b => `<p class="fee-now lp-fee">
+          <span class="amount">${b.PRICE}</span>
+          <span>${b.included}</span>
         </p>`;
   /* On a phone only the first sentence, so the call button stays high on the first screen. */
   const lead = text => {
@@ -180,7 +195,7 @@ ${rows.map(c => '          ' + caseRow(c)).join('\n')}
       <div class="lp-words">
         <h1 id="h-hero">${l.h1}</h1>
         <p class="lead">${lead(l.lead)}</p>
-        ${fee ? feeLine() : ''}
+        ${l.fixed ? fixedLine(l.fixed) : fee ? feeLine() : ''}
         <div class="actions" data-first-actions>
           ${callBtn(true)}
           ${waBtn(wa, l.waLabel)}
@@ -193,7 +208,7 @@ ${rows.map(c => '          ' + caseRow(c)).join('\n')}
     /* 2. Three promises: a slim strip */
     sections.push(`<section class="promises" aria-label="Cosa ti garantiamo">
     <ul class="wrap">
-${POINTS[l.kind].map(([ic, text]) => `      <li>${M.ic(ic)}<span>${text}</span></li>`).join('\n')}
+${(l.points || POINTS[l.kind]).map(([ic, text]) => `      <li>${M.ic(ic)}<span>${text}</span></li>`).join('\n')}
     </ul>
   </section>`);
 
@@ -212,7 +227,21 @@ ${steps.map(([pic, s]) => `        <li><span class="step-pic">${P.picto(pic)}</s
       <p class="booked">Non trovi il tuo caso? Chiama lo stesso: <a class="fig" href="tel:+390280889678">02 8088 9678</a>.</p>`));
 
     /* 4. What it costs: the one warm band */
-    if (l.priceH2) sections.push(`<section class="band" id="prezzi" aria-labelledby="h-prezzi">
+    if (l.fixed) sections.push(`<section class="band" id="prezzi" aria-labelledby="h-prezzi">
+    <div class="wrap">
+      <h2 id="h-prezzi">${l.priceH2}</h2>
+      <p class="lead lp-price-lead">${l.fixed.PRICE}</p>
+      <div class="price-grid">
+        <div>
+          ${l.fixed.table()}
+        </div>
+        <ol class="job-steps">
+${l.fixed.know.map(([a, b]) => `          <li><strong>${a}</strong> ${b}</li>`).join('\n')}
+        </ol>
+      </div>
+    </div>
+  </section>`);
+    else if (l.priceH2) sections.push(`<section class="band" id="prezzi" aria-labelledby="h-prezzi">
     <div class="wrap">
       <h2 id="h-prezzi">${l.planned ? 'Prima il sopralluogo, poi decidi tu.' : 'Prima il prezzo, poi il lavoro.'}</h2>
       <p class="lead lp-price-lead">${l.planned ? l.priceNote : l.kind === 'booked' && l.priceNote ? l.priceH2 : 'Paghi l’uscita, da € 61 a € 122. Il lavoro solo se dici sì.'}</p>

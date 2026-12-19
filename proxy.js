@@ -17,17 +17,24 @@ const DASHBOARD = (() => {
   }
 })();
 
+/* Google Ads (lib/ads.js): its addresses are allowed only when the tag is on. The list is Google's own
+   (developers.google.com/tag-platform/security/guides/csp, "Google Ads"); pictures from https are already allowed. */
+const ADS = (process.env.NEXT_PUBLIC_GOOGLE_ADS_ID || '').trim() !== '';
+const ADS_SCRIPT = ADS ? ' https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com' : '';
+const ADS_CONNECT = ADS ? ' https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://pagead2.googlesyndication.com https://ad.doubleclick.net https://www.google.com https://www.google.it' : '';
+const ADS_FRAME = ADS ? ' https://www.googletagmanager.com' : '';
+
 function policy(nonce) {
   return [
     "default-src 'self'",
-    `script-src 'self' 'nonce-${nonce}' 'strict-dynamic' https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com https://www.gstatic.com`,
+    `script-src 'self' 'nonce-${nonce}' 'strict-dynamic' https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com https://www.gstatic.com${ADS_SCRIPT}`,
     "style-src 'self' 'unsafe-inline' https://translate.googleapis.com https://www.gstatic.com",
     `img-src 'self' data: blob: https: ${DASHBOARD}`.trim(),
     "font-src 'self' data:",
-    `connect-src 'self' ${DASHBOARD} https://tiles.openfreemap.org https://translate.googleapis.com https://translate-pa.googleapis.com`.replace(/\s+/g, ' '),
+    `connect-src 'self' ${DASHBOARD} https://tiles.openfreemap.org https://translate.googleapis.com https://translate-pa.googleapis.com${ADS_CONNECT}`.replace(/\s+/g, ' '),
     "worker-src 'self' blob:",
     "child-src 'self' blob:",
-    "frame-src 'self' https://www.youtube-nocookie.com https://player.vimeo.com https://www.openstreetmap.org https://translate.google.com",
+    `frame-src 'self' https://www.youtube-nocookie.com https://player.vimeo.com https://www.openstreetmap.org https://translate.google.com${ADS_FRAME}`,
     "media-src 'self'",
     "object-src 'none'",
     "base-uri 'self'",
@@ -37,7 +44,30 @@ function policy(nonce) {
   ].join('; ');
 }
 
+/* The ad bridge (2026-12-19, temporary): the running Google Ads still send people to the old site's service pages. With
+   ADS_LP_FORWARD=on, a visit that carries Google's click code goes to that service's landing page, its whole query
+   string with it; everybody else sees the normal page. Off (or not set): nothing is forwarded.
+   To remove it once the ads have their new addresses: unset the variable, then delete this block.
+   302 and not stored, so switching it off works at once for everybody. */
+const BRIDGE = {
+  ...Object.fromEntries(['idraulico', 'elettricista', 'fabbro-serramenti', 'spurghi', 'climatizzazione', 'carpenteria-metallica',
+    'sgombero', 'apertura-auto', 'batteria-auto', 'cambio-gomma'].map(slug => [`/servizi/${slug}`, `/lp/${slug}`])),
+  '/servizi/disinfestazione': '/lp/sanificazione-disinfestazione'
+};
+function adBridge(url) {
+  if (process.env.ADS_LP_FORWARD !== 'on' || !Object.hasOwn(BRIDGE, url.pathname)) return null;
+  if (!['gclid', 'gbraid', 'wbraid'].some(code => url.searchParams.has(code))) return null;
+  const response = NextResponse.redirect(new URL(BRIDGE[url.pathname] + url.search, url), 302);
+  response.headers.set('Cache-Control', 'no-store');
+  return response;
+}
+
 export function proxy(request) {
+  const url = new URL(request.url);
+  const forward = adBridge(url);
+  if (forward) return forward;
+  /* Tyre change is no longer offered. Here and not in next.config.mjs, whose redirects run before the bridge. */
+  if (url.pathname === '/servizi/cambio-gomma') return NextResponse.redirect(new URL('/servizi' + url.search, url), 308);
   if (process.env.NODE_ENV !== 'production') return NextResponse.next();
   const nonce = btoa(crypto.randomUUID());
   const csp = policy(nonce);
