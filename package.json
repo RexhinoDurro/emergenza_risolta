@@ -13,7 +13,7 @@
     "test:addresses": "node scripts/test-addresses.js"
   },
   "dependencies": {
-    "@phosphor-icons/web": "^2.1.1",
+    "@phosphor-icons/web": "^2.1.2",
     "maplibre-gl": "^6.21.0",
     "next": "^16.5.0",
     "react": "^19.3.1",
