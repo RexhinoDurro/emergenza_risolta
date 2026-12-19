@@ -142,7 +142,7 @@ ${rows.map(([a, b]) => `        <li><div><strong>${a}</strong> ${b}</div></li>`)
 
     /* ---- trade pages ---- */
     tradeWork: t => {
-      const w = WORK[t.slug];
+      const w = t.work || WORK[t.slug];
       return `<!-- 3b. The work (original: "Il lavoro") -->
   ${section('lavoro', 'Il lavoro.', `<div class="shots">
         ${M.photo(M.HERO[t.slug])}
@@ -157,7 +157,7 @@ ${w.groups.map(([title, items]) => `        <div><h3>${title}</h3><ul>${items.ma
     : ul(w.scope, 'plain cols'))}`;
     },
     tradeFaq: t => {
-      const w = WORK[t.slug];
+      const w = t.work || WORK[t.slug];
       if (!w.wait) return t.faq;
       const out = t.faq.slice();
       out.splice(1, 0, ['Cosa faccio mentre aspetto?', w.wait]);

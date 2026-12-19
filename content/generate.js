@@ -10,6 +10,8 @@
 const fs = require('fs');
 const path = require('path');
 const TRADES = require('./trades.js');
+/* The nine disinfestation services (2026-12-17), pages under servizi/disinfestazione/ */
+const SUBS = require('./disinfestazione.js');
 const M = require('./media.js');
 const P = require('./pictos.js');
 const T = TRADES.T;
@@ -162,14 +164,18 @@ const facts = () => `<dl class="facts">
         <div><dt>Email</dt><dd>info@emergenzarisolta.eu</dd></div>
       </dl>`; /* P4 */
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
-const bySlug = Object.fromEntries(TRADES.map(t => [t.slug, t]));
+const bySlug = Object.fromEntries(TRADES.concat(SUBS).map(t => [t.slug, t]));
+/* A trade's address: the nine trades under servizi/, the disinfestation services under servizi/disinfestazione/ */
+const tradePath = t => t.parent ? `servizi/${t.parent}/${t.slug}` : `servizi/${t.slug}`;
 const tradeRowPic = t => `<li><a class="has-thumb" href="servizi/${t.slug}/">${M.img(M.HERO[t.slug], { cls: 'thumb', alt: '' })}<span class="what">${t.name}</span><span class="who">${t.typical}</span>${icon('caret-right')}</a></li>`;
 const tradeRow = t => `<li><a class="has-ic" href="servizi/${t.slug}/">${M.ic(M.TRADE_ICON[t.slug] || 'wrench')}<span class="what">${t.name}</span><span class="who">${t.typical}</span>${icon('caret-right')}</a></li>`;
 const X = require('./extra.js')({ section, band, faq, feeTable, townSearch, callBtn, T, TRADES });
 const O = require('./original.js')({ M, section, band, faq, feeTable, callBtn, waBtn, warning, T, facts, TRADES });
 
 /* ---------- trade pages (Landing) ---------- */
-for (const t of TRADES) {
+for (const t of TRADES.concat(SUBS)) {
+  const tp = tradePath(t);
+  const parent = t.parent ? bySlug[t.parent] : null;
   const steps = t.planned
     ? [['Chiami o scrivi.', 'Ci dici quanti locali sono e a che piano, e mandi qualche foto.'], ['Facciamo il sopralluogo.', 'Vediamo gli ambienti e cosa c’è da portare via.'], ['Ti diamo il preventivo.', 'Prima di iniziare.'], ['Decidi tu.', 'Senza il tuo sì non si inizia.'], ['Lavoro fatto, fattura.', 'Sempre.']]
     : [['Chiami o scrivi.', 'Ci dici dove sei e cosa vedi.'], ['Ti diciamo chi arriva e quando.', `${cap(t.role)} parte già preparat${t.role === 'la squadra' ? 'a' : 'o'} per il tuo problema.`], ['Il tecnico guarda il problema e ti dice il prezzo.', 'Prima di iniziare.'], ['Decidi tu.', 'Senza il tuo sì non si inizia.'], ['Lavoro fatto, fattura.', 'Sempre.']];
@@ -178,13 +184,13 @@ for (const t of TRADES) {
   const tradeLd = [
     {
       '@context': 'https://schema.org', '@type': 'Service', name: `${t.name} a Milano`, serviceType: t.name,
-      url: `${ORIGIN}/servizi/${t.slug}`, description: t.desc,
+      url: `${ORIGIN}/${tp}`, description: t.desc,
       provider: { '@type': 'EmergencyService', name: 'Emergenza Risolta', telephone: '+390280889678', url: ORIGIN },
       areaServed: { '@type': 'AdministrativeArea', name: 'Città metropolitana di Milano' }
     },
     {
       '@context': 'https://schema.org', '@type': 'BreadcrumbList',
-      itemListElement: [['Home', ORIGIN], ['Servizi', `${ORIGIN}/servizi`], [t.name, `${ORIGIN}/servizi/${t.slug}`]]
+      itemListElement: [['Home', ORIGIN], ['Servizi', `${ORIGIN}/servizi`], ...(parent ? [[parent.name, `${ORIGIN}/servizi/${parent.slug}`]] : []), [t.name, `${ORIGIN}/${tp}`]]
         .map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item }))
     },
     {
@@ -193,17 +199,17 @@ for (const t of TRADES) {
     }
   ];
   page({
-    dir: `servizi/${t.slug}`, title: t.title, wa: t.wa, ld: tradeLd,
+    dir: tp, title: t.title, wa: t.wa, ld: tradeLd,
     desc: `${t.desc} Uscita a prezzo fisso da € 61,00 IVA inclusa, prezzo del lavoro detto prima di iniziare, fattura sempre.`,
     main: `
-  ${crumbs([['Home', ''], ['Servizi', 'servizi/'], [t.name]])}
+  ${crumbs([['Home', ''], ['Servizi', 'servizi/'], ...(parent ? [[parent.name, `servizi/${parent.slug}/`]] : []), [t.name]])}
 
   <!-- 1. Hero -->
   ${hero({ h1: t.h1, lead: t.lead, actions: `${callBtn(true)}\n        ${waBtn(t.waLabel || 'Manda una foto su WhatsApp')}`, fee: feeNow('Vale per Milano e tutta la provincia.'), media: M.heroFilm(t.slug) })}
 
   <!-- 2. Safety steps (S4 + S1) -->
   ${section('now', t.nowTitle, `<ol class="step-cards">
-${t.steps.map((s, i) => `        <li><span class="step-pic">${P.picto((P.STEP_PICTOS[t.slug] || [])[i] || 'chiami-scrivi')}</span><span class="step-no" aria-hidden="true">${i + 1}</span><p>${s}</p></li>`).join('\n')}
+${t.steps.map((s, i) => `        <li><span class="step-pic">${P.picto((t.pictos || P.STEP_PICTOS[t.slug] || [])[i] || 'chiami-scrivi')}</span><span class="step-no" aria-hidden="true">${i + 1}</span><p>${s}</p></li>`).join('\n')}
       </ol>
       ${t.warning ? warning(t.warning) : ''}`)}
 
@@ -214,6 +220,11 @@ ${t.steps.map((s, i) => `        <li><span class="step-pic">${P.picto((P.STEP_PI
 ${t.rows.map(([a, b]) => `        <div class="row"><span class="what">${a}</span><span class="tell">${b}</span></div>`).join('\n')}
       </div>
       <p class="booked">Non trovi il tuo problema? Chiama, o <a href="{WA}">scrivici su WhatsApp</a>: ti diciamo noi chi serve.${t.extraLink ? ` Vedi anche: <a href="${t.extraLink[0]}">${t.extraLink[1]}</a>.` : ''}</p>`)}
+
+  ${t.slug === 'disinfestazione' ? `<!-- 3a. The nine disinfestation services (2026-12-17): one card each, with a frame of its film -->
+  ${section('tipi', 'Nove servizi di disinfestazione. Scegli il tuo.', `<ul class="svc-cards" style="margin-top: var(--s5)">
+${SUBS.map(s => '        ' + M.card({ href: `${tradePath(s)}/`, n: M.HERO[s.slug], title: s.name, sub: s.typical, icon: M.TRADE_ICON[s.slug] || 'bug', booked: !!s.bookable, wa: waUrl(`Ciao, vorrei informazioni su: ${s.name}. Zona: …`) })).join('\n')}
+      </ul>`)}` : ''}
 
   <!-- 4. What you pay (P1 + P2): the one band -->
   ${band('prezzi', t.priceH2, `<div class="price-grid">
@@ -257,11 +268,11 @@ ${steps.map(([a, b], i) => `        <li><span class="flow-pic">${P.picto((t.plan
   <section class="section" aria-labelledby="h-related">
     <div class="wrap">
       <h2 id="h-related" class="vh">Altri mestieri</h2>
-      <p class="group-title">Serve un altro mestiere?</p>
+      <p class="group-title">${parent ? 'Altri servizi di disinfestazione' : 'Serve un altro mestiere?'}</p>
       <ul class="svc-cards">
-${t.related.map(s => '        ' + M.card({ href: `servizi/${s}/`, n: M.HERO[s], title: bySlug[s].name, sub: bySlug[s].typical, icon: M.TRADE_ICON[s] || '', booked: !!bySlug[s].bookable, wa: waUrl(`Ciao, vorrei informazioni su: ${bySlug[s].name}. Zona: …`) })).join('\n')}
+${t.related.map(s => '        ' + M.card({ href: `${tradePath(bySlug[s])}/`, n: M.HERO[s], title: bySlug[s].name, sub: bySlug[s].typical, icon: M.TRADE_ICON[s] || '', booked: !!bySlug[s].bookable, wa: waUrl(`Ciao, vorrei informazioni su: ${bySlug[s].name}. Zona: …`) })).join('\n')}
       </ul>
-      <p class="booked"><a href="servizi/">Tutti i servizi</a></p>
+      <p class="booked">${parent ? `<a href="servizi/${parent.slug}/">Tutti i servizi di disinfestazione</a> · ` : ''}<a href="servizi/">Tutti i servizi</a></p>
     </div>
   </section>`
   });

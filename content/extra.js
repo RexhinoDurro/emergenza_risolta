@@ -98,9 +98,9 @@ ${rows.map(([a, b]) => `        <li><div><strong>${a}</strong> ${b}</div></li>`)
 
   return {
     /* ---- trade pages ---- */
-    tradeUrgent: t => URGENT[t.slug]
+    tradeUrgent: t => (t.urgent !== undefined ? t.urgent : URGENT[t.slug])
       ? `<!-- 2b. Urgent or can wait (N4) -->
-  ${section('urgent', 'Chiama subito in questi casi. Per gli altri basta una foto.', `${urgentSplit(URGENT[t.slug])}
+  ${section('urgent', 'Chiama subito in questi casi. Per gli altri basta una foto.', `${urgentSplit(t.urgent || URGENT[t.slug])}
       <p class="booked">Nel dubbio <a href="{WA}">manda una foto su WhatsApp</a>: ti diciamo noi se è urgente.</p>`)}`
       : '',
 
