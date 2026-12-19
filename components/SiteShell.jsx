@@ -4,6 +4,7 @@ import BottomBar from './BottomBar';
 import Footer from './Footer';
 import Header from './Header';
 import HowItWorks from './HowItWorks';
+import LandingShell from './LandingShell';
 
 /* Where a page's HTML asks for the latest posts: <!--BLOG_STRIP--> (any) or <!--BLOG_STRIP:idraulico--> (one trade). */
 const STRIP = /<!--BLOG_STRIP(?::([a-z-]+))?-->/;
@@ -34,6 +35,8 @@ function Content({ html, slug, lang }) {
    Links are plain <a> on purpose: each page loads as a document, so lib/enhance.js always finds a fresh page.
    Every page ends with the black "Come funziona" band before the footer (2026-12-09). */
 export default function SiteShell({ page, children }) {
+  /* The Google Ads landing pages have their own, quieter shell (2026-12-19). */
+  if (page.shell === 'landing') return <LandingShell page={page} />;
   /* English pages (/en/...) carry lang 'en' and the address of their Italian twin (alt); Italian pages, of their English one. */
   const lang = page.lang === 'en' ? 'en' : 'it';
   return (

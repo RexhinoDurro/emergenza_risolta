@@ -795,6 +795,7 @@ ${TRADES.map(t => '        ' + tradeRow(t)).join('\n')}
   </section>`
 });
 
+let AUTO_PAGE;
 /* ---------- Apertura auto (2026-12-09): the original site's tenth service page, at its own address.
    Its facts are the original site's: no forced entry, documents checked before the car is handed back,
    a new key from the dealer, the roadside service on motorways and ring roads. Not one of the nine trades. ---------- */
@@ -818,6 +819,7 @@ ${TRADES.map(t => '        ' + tradeRow(t)).join('\n')}
   };
   const plain = text => String(text === 'PRICE' ? PRICE_A : text === 'ZONE' ? ZONE_A : text).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
   const wa = 'Ciao, ho chiuso le chiavi in macchina. Dove sono: … Auto: …';
+  AUTO_PAGE = { ...AUTO, wa }; /* the car's landing page reads its words (content/landing.js) */
   page({
     dir: 'servizi/apertura-auto', title: 'Apertura auto a Milano, 24 ore su 24', wa,
     desc: `${AUTO.desc} Uscita a prezzo fisso da € 61,00 IVA inclusa, prezzo del lavoro detto prima di iniziare, fattura sempre.`,
@@ -872,6 +874,11 @@ const english = EnglishPages.englishPages(pages, ORIGIN);
 for (const page of pages) { const twin = EnglishPages.enTwin(page.slug); if (twin) page.alt = twin; }
 pages.push(...english.out);
 if (english.missing.length) console.warn(`content/en: ${english.missing.length} Italian texts without English (node content/en/build.js --extract)`);
+
+/* ---------- the Google Ads landing pages (2026-12-19), /lp/<service>: content/landing.js ----------
+   After the English pages: they have no English twin. Hidden from Google and from the menu. */
+pages.push(...require('./landing.js')({ M, P, T, TRADES, SUBS, AUTO: AUTO_PAGE, feeTable, warning, privacyCheck, fText, waUrl })
+  .map(p => ({ ...p, html: relink(p.html) })));
 
 /* ---------- hand the pages to Next (app/ reads this file; the sitemap and robots.txt are app/sitemap.js and app/robots.js) ---------- */
 fs.writeFileSync(path.join(__dirname, 'pages.json'), JSON.stringify({ origin: ORIGIN, pages, notFound }, null, 1) + '\n');
