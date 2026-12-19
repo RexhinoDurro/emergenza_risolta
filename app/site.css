@@ -1312,3 +1312,36 @@ main:has(.closing) + .footer { margin-top: 0; border-top: 1px solid #2C2C2C; }
 .related-empty { display: grid; place-items: center; background: var(--surface-warm); color: var(--red); font-size: 2rem; }
 .related-title { display: block; font-family: var(--display); font-weight: 800; font-size: 1.125rem; line-height: 1.2; }
 .related-meta { display: block; margin-top: 4px; font-size: var(--fs-small); color: var(--muted); }
+
+/* ---------- Google Ads landing pages (/lp/<service>, 2026-12-19) ----------
+   One job: call, WhatsApp or a call back. components/LandingShell.jsx, content/landing.js. */
+.lp-header .logo { pointer-events: none; }
+@media (min-width: 600px) { .lp-header .header-call .num { display: inline; font-weight: 800; font-style: italic; } }
+.lp-callback { margin-top: var(--s4); }
+.lp-callback a {
+  display: inline-flex; align-items: center; gap: var(--s2); min-height: 48px;
+  color: #fff; font-weight: 700; text-underline-offset: 0.2em;
+}
+.lp-callback a:hover { text-decoration-thickness: 2px; }
+.lp-points .points { margin-top: 0; }
+.lp-textarea { min-height: 6rem; }
+.lp-submit { width: 100%; }
+@media (min-width: 600px) { .lp-submit { width: auto; } }
+.lp-last .actions { margin-top: var(--s5); }
+.lp-footer { padding-block: var(--s6) calc(var(--s6) + 72px + env(safe-area-inset-bottom)); }
+.lp-footer .company { border-top: 0; padding-top: 0; }
+.lp-legal { margin-top: var(--s3); font-size: var(--fs-small); color: var(--on-black-muted); }
+.lp-legal a { color: inherit; }
+@media (min-width: 900px) { .lp-footer { padding-bottom: var(--s6); } }
+
+/* Phones: Chiama and WhatsApp, always on screen (hidden only while the keyboard is open, lib/enhance.js). */
+.lp-bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+  display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--s2);
+  padding: var(--s2) var(--gutter) calc(var(--s2) + env(safe-area-inset-bottom));
+  background: var(--surface); border-top: 1px solid var(--line-strong);
+}
+.lp-bar .btn { width: 100%; padding-inline: var(--s3); }
+@media (min-width: 900px) { .lp-bar { display: none; } }
+@media print { .lp-bar { display: none !important; } }
+@media (max-width: 374px) { .lp-bar .btn { padding-inline: var(--s2); gap: var(--s1); font-size: 1.125rem; } }

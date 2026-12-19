@@ -26,6 +26,10 @@ Node 20 or newer.
 | `scripts/` | `brand-graphics.js` redraws the link-preview picture and the icons from the client's logos (needs Edge or Chrome, and ffmpeg). |
 | `DESIGN.md` | The design system: colours, type, spacing, components. |
 
+## Google Ads landing pages
+
+`/lp/<service>` (for example `/lp/idraulico`, `/lp/derattizzazione`, `/lp/apertura-auto`): one short page per service for the ads, with no menu and a four-field call-back form. They are written by `content/landing.js`, shown in `components/LandingShell.jsx`, kept out of Google and out of the menu. A request sent from one reaches the dashboard's Richieste as "Google Ads · <service>". See DESIGN.md, twelfth round.
+
 ## Blog and guides
 
 Posts are written, scheduled and published in the dashboard (repository `emergenza-risolta-app`, its Blog section). This site reads the live ones from the dashboard's public API:
