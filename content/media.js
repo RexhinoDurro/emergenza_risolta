@@ -19,6 +19,14 @@ const DIMS = {
   'svc-cambio-gomma-lavoro-2-ai': [1400, 934], 'svc-cambio-gomma-v5-ai': [1400, 934], 'svc-carpenteria-metallica-lavoro-1-v4-ai': [1400, 934],
   'svc-carpenteria-metallica-lavoro-2-ai': [1400, 934], 'svc-carpenteria-metallica-v4-ai': [1400, 934], 'svc-climatizzazione-lavoro-1-v4-ai': [1400, 934],
   'svc-climatizzazione-lavoro-2-ai': [1400, 934], 'svc-climatizzazione-v4-ai': [1400, 934], 'svc-disinfestazione-lavoro-2-ai': [1400, 934],
+  /* licensed photographs, not generated (Pexels licence, free for business use): carpet pexels.com/photo/14675105,
+     cropped below another company's logo; wood pexels.com/photo/5974367 and /5974333 */
+  'svc-pulci-zecche-acari-4': [1400, 936], 'svc-pulci-zecche-acari-5': [860, 645], 'svc-tarli-derrate-4': [1400, 933], 'svc-tarli-derrate-5': [1000, 666],
+  /* close-ups of the same jobs, for "Il lavoro" */
+  'svc-insetti-volanti-5-ai': [690, 518], 'svc-cimici-dei-letti-5-ai': [668, 501], 'svc-vespe-calabroni-5-ai': [520, 390],
+  'svc-blatte-scarafaggi-5-ai': [460, 345], 'svc-formiche-insetti-striscianti-5-ai': [450, 338], 'svc-derattizzazione-5-ai': [644, 483],
+  'svc-insetti-volanti-4-ai': [1020, 1152], 'svc-cimici-dei-letti-4-ai': [1020, 1152],
+  'svc-vespe-calabroni-4-ai': [1152, 768], 'svc-blatte-scarafaggi-4-ai': [1152, 768], 'svc-formiche-insetti-striscianti-4-ai': [1152, 768],
   'svc-elettricista-lavoro-1-v5-ai': [1400, 934], 'svc-elettricista-lavoro-2-ai': [1400, 934], 'svc-sgombero-lavoro-1-v4-ai': [1400, 934],
   'svc-sgombero-lavoro-2-ai': [1400, 934], 'svc-sgombero-v4-ai': [1400, 934], 'svc-spurghi-lavoro-2-ai': [1400, 934],
   'video-hero-portrait-v5-ai': [1280, 1600], 'video-hero-v4-ai': [1400, 788], 'video-poster': [1280, 720]
@@ -65,6 +73,21 @@ const ALT = {
   'svc-carpenteria-metallica-lavoro-2-ai': 'Un cancello in ferro battuto nero appena installato nell’arco di un cortile milanese',
   'svc-cambio-gomma-lavoro-1-v4-ai': 'Un tecnico allenta un dado della ruota con la chiave a croce, a bordo strada',
   'svc-cambio-gomma-lavoro-2-ai': 'Chiave a croce, cric e cunei appoggiati su un telo sul selciato',
+  'svc-insetti-volanti-5-ai': 'Primo piano della lancia che tratta una siepe contro le zanzare',
+  'svc-cimici-dei-letti-5-ai': 'Primo piano del vapore secco sulla cucitura di un materasso',
+  'svc-vespe-calabroni-5-ai': 'Primo piano della lancia sul nido di vespe sotto la gronda',
+  'svc-blatte-scarafaggi-5-ai': 'Primo piano del gel messo nella cerniera di un mobile da cucina',
+  'svc-formiche-insetti-striscianti-5-ai': 'Primo piano delle mani che mettono il gel in una fessura del pavimento',
+  'svc-derattizzazione-5-ai': 'Primo piano delle postazioni chiuse lungo il muro di una cantina',
+  'svc-pulci-zecche-acari-4': 'Un tecnico in tuta monouso e guanti tratta un tappeto in un salotto vuoto',
+  'svc-pulci-zecche-acari-5': 'Primo piano del trattamento di un tappeto, con guanti e copriscarpe',
+  'svc-tarli-derrate-4': 'Una persona in maglia nera stende un prodotto con il pennello su una trave di legno',
+  'svc-tarli-derrate-5': 'Primo piano delle mani che trattano il legno con un pennello',
+  'svc-insetti-volanti-4-ai': 'Un tecnico con maschera e occhiali tratta una siepe contro le zanzare nel giardino di un condominio',
+  'svc-cimici-dei-letti-4-ai': 'Un tecnico passa il vapore secco sulla cucitura di un materasso sollevato',
+  'svc-vespe-calabroni-4-ai': 'Un tecnico in tuta protettiva bianca, velo e guanti tratta un nido di vespe sotto una gronda',
+  'svc-blatte-scarafaggi-4-ai': 'Un tecnico in ginocchio mette il gel nella cerniera di un mobile da cucina svuotato',
+  'svc-formiche-insetti-striscianti-4-ai': 'Una tecnica in ginocchio mette il gel nella fessura del pavimento, vicino alla porta del balcone',
   'svc-disinfestazione-lavoro-2-ai': 'Una fila di piccole postazioni di controllo nere lungo il muro di una cantina pulita',
   'svc-sgombero-lavoro-1-v4-ai': 'Due tecnici in un solaio smontano un letto e portano via gli scatoloni',
   'svc-sgombero-lavoro-2-ai': 'Una stanza vuota e pulita dopo lo sgombero, con il parquet a spina di pesce'
@@ -89,19 +112,11 @@ const SHOTS = {
   sgombero: ['svc-sgombero-lavoro-1-v4-ai', 'svc-sgombero-lavoro-2-ai']
 };
 
-/* The nine disinfestation services (2026-12-17). Until their photos exist (prompts in the project files,
-   disinfestazione-image-prompts/), the card photo and the two photos of "Il lavoro" are frames of the
-   service's own film (the treatment and the result). Swap in svc-<slug>-1-ai (card) and -4-ai / -5-ai (work) when they arrive. */
+/* The nine disinfestation services: photographs of that very job, never a frame of a 3D film (2026-12-19).
+   First screen: svc-<slug>-4-ai; "Il lavoro": svc-<slug>-5-ai. They show up by themselves once the file is in
+   public/assets/photos and its size and alt text are above. A service without its photo shows none. */
 const DIS_SUBS = ['derattizzazione', 'blatte-scarafaggi', 'formiche-insetti-striscianti', 'insetti-volanti', 'vespe-calabroni',
   'cimici-dei-letti', 'pulci-zecche-acari', 'tarli-derrate', 'muffe-ozono'];
-for (const s of DIS_SUBS) {
-  DIMS[`${s}-hero-poster-it`] = [960, 720];
-  DIMS[`${s}-poster-it`] = [1280, 720];
-  DIMS[`${s}-film-1`] = [1280, 720];
-  DIMS[`${s}-film-2`] = [1280, 720];
-  HERO[s] = `${s}-hero-poster-it`;
-  SHOTS[s] = [`${s}-film-1`, `${s}-film-2`];
-}
 
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 const isAI = n => /-ai$/.test(n);
@@ -116,6 +131,9 @@ Object.assign(ALT, OVR.alt);
 /* A slot that has its own picture in the asset manifest shows it once the file is in the site
    (put there by Media Production/tools/ingest-media.js); until then it keeps the photo it had. */
 const pick = (n, fallback) => DIMS[n] && require('fs').existsSync(require('path').join(__dirname, '..', 'public', 'assets', 'photos', n + '.webp')) ? n : fallback;
+for (const slug of DIS_SUBS) HERO[slug] = pick(`svc-${slug}-4-ai`, pick(`svc-${slug}-4`, null));
+HERO.derattizzazione = HERO.derattizzazione || 'svc-disinfestazione-lavoro-2-ai';
+HERO['muffe-ozono'] = HERO['muffe-ozono'] || 'real-ozono-generatore';
 /* No AI line under pictures any more: the client asked for it to go (2026-12-09). */
 const AI_NOTE = '';
 
@@ -187,6 +205,21 @@ const heroFilm = (slug, film = `${slug}-it`, poster = `${slug}-poster-it`) => `<
           </div>
         </div>`;
 
+/* The photo in the first screen of the Sanificazione e disinfestazione pages, in the place of the film: the job itself,
+   done by a technician (Rexhino, 19 December 2026: the 3D films stay on the home page and on the other trades).
+   SHOT_FOCUS: the point to keep in view, [wide screens, phones]. */
+const SHOT_FOCUS = {
+  'real-ozono-generatore': ['50% 35%', '50% 38%'], 'svc-vespe-calabroni-4-ai': ['50% 30%', '50% 30%'],
+  'svc-pulci-zecche-acari-4': ['62% 50%', '60% 50%'], 'svc-tarli-derrate-4': ['55% 50%', '50% 60%'],
+  'svc-insetti-volanti-4-ai': ['50% 32%', '50% 24%'], 'svc-cimici-dei-letti-4-ai': ['50% 30%', '50% 22%']
+};
+const heroShot = slug => {
+  const n = HERO[slug];
+  if (!n) return '';
+  const [wide, phone] = SHOT_FOCUS[n] || ['50% 50%', '50% 50%'];
+  return `<div class="hero-shot" style="--focus:${wide};--focus-phone:${phone}">${img(n, { eager: true }).replace(/ style="[^"]*"/, '')}</div>`;
+};
+
 /* A link with a photo above its name: the list of trades on the home page, "other trades" on trade pages. */
 const tile = (href, n, title, sub = '') => `<li><a class="tile" href="${href}"><span class="shot">${img(n, { alt: '' })}</span><span class="what">${title}</span>${sub ? `<span class="who">${sub}</span>` : ''}</a></li>`;
 /* A service card (2026-12-09): the photo with the trade's icon on it (and the AI line when the picture is
@@ -212,9 +245,25 @@ const EXTRA_TILES = [['sanificazione-ozono/', 'ozono-macchina-ai', 'Sanificazion
 /* One icon per trade, all in the same colour (website rules: never a different colour per service). */
 const TRADE_ICON = {
   idraulico: 'drop', elettricista: 'lightning', 'fabbro-serramenti': 'key', spurghi: 'toilet', 'cambio-gomma': 'tire',
-  disinfestazione: 'bug', derattizzazione: 'bug', 'blatte-scarafaggi': 'bug', 'formiche-insetti-striscianti': 'bug', 'insetti-volanti': 'bug',
-  'vespe-calabroni': 'bug', 'cimici-dei-letti': 'bug', 'pulci-zecche-acari': 'bug', 'tarli-derrate': 'bug', 'muffe-ozono': 'wind', climatizzazione: 'snowflake', 'carpenteria-metallica': 'hammer', sgombero: 'package'
+  disinfestazione: 'bug', derattizzazione: 'topo', 'blatte-scarafaggi': 'blatta', 'formiche-insetti-striscianti': 'formica', 'insetti-volanti': 'zanzara',
+  'vespe-calabroni': 'vespa', 'cimici-dei-letti': 'bed', 'pulci-zecche-acari': 'paw-print', 'tarli-derrate': 'grains', 'muffe-ozono': 'wall', climatizzazione: 'snowflake', 'carpenteria-metallica': 'hammer', sgombero: 'package'
 };
-const ic = name => `<span class="ic" aria-hidden="true"><i class="ph-duotone ph-${name} ph"></i></span>`;
+/* The animals Phosphor does not have (its "mouse" is a computer's), drawn in its Duotone style: a 256 grid, 16 px
+   round strokes, the body filled at a quarter of the same colour (2026-12-19). */
+const ANIMALS = {
+  topo: [`M76 196c-14-54 24-96 76-96 40 0 68 32 88 68 8 14 2 28-14 28z`,
+    `<path d="M76 196c-14-54 24-96 76-96 40 0 68 32 88 68 8 14 2 28-14 28z"/><path d="M80 196H56a36 36 0 0 1-36-36c0-28 32-32 32-56a24 24 0 0 0-24-24"/><circle cx="160" cy="88" r="28"/><circle cx="196" cy="152" r="10" class="dot"/><path d="M116 196v20M180 196v20"/>`],
+  blatta: [`M128 84c-34 0-48 30-48 68s18 80 48 80 48-42 48-80-14-68-48-68z`,
+    `<path d="M128 84c-34 0-48 30-48 68s18 80 48 80 48-42 48-80-14-68-48-68z"/><path d="M128 84v148M100 84a28 28 0 0 1 56 0M112 60C108 40 92 24 68 24M144 60c4-20 20-36 44-36M84 116L44 92M80 156H32M86 196l-38 28M172 116l40-24M176 156h48M170 196l38 28"/>`],
+  formica: [`M128 148c-24 0-36 20-36 42s14 42 36 42 36-20 36-42-12-42-36-42z`,
+    `<circle cx="128" cy="60" r="24"/><ellipse cx="128" cy="116" rx="16" ry="32"/><path d="M128 148c-24 0-36 20-36 42s14 42 36 42 36-20 36-42-12-42-36-42z"/><path d="M114 38L92 16M142 38l22-22M112 108L68 92 48 60M112 120H60l-32 20M114 134l-42 22-20 44M144 108l44-16 20-32M144 120h52l32 20M142 134l42 22 20 44"/>`],
+  zanzara: [`M116 104C76 96 36 132 28 176c40 8 76-20 88-64zM140 104c40-8 80 28 88 72-40 8-76-20-88-64z`,
+    `<circle cx="128" cy="72" r="14"/><path d="M128 58V16M128 92v140"/><path d="M116 104C76 96 36 132 28 176c40 8 76-20 88-64zM140 104c40-8 80 28 88 72-40 8-76-20-88-64z"/><path d="M114 84L72 68 52 24M142 84l42-16 20-44"/>`],
+  vespa: [`M100 128h56c10 40-6 76-28 108-22-32-38-68-28-108z`,
+    `<circle cx="128" cy="52" r="20"/><path d="M108 100a20 20 0 0 1 40 0v28h-40z"/><path d="M100 128h56c10 40-6 76-28 108-22-32-38-68-28-108zM97 160h62M106 192h44"/><path d="M106 100C68 60 24 72 20 100c-4 30 48 36 84 18M150 100c38-40 82-28 86 0 4 30-48 36-84 18M116 34l-16-18M140 34l16-18"/>`]
+};
+const ic = name => ANIMALS[name]
+  ? `<span class="ic ic-pest" aria-hidden="true"><svg class="ph" viewBox="0 0 256 256" focusable="false"><path class="tint" d="${ANIMALS[name][0]}"/>${ANIMALS[name][1]}</svg></span>`
+  : `<span class="ic" aria-hidden="true"><i class="ph-duotone ph-${name} ph"></i></span>`;
 
-module.exports = { DIMS, ALT, HERO, SHOTS, EXTRA_TILES, TRADE_ICON, ic, img, photo, film, heroFilm, tile, card, isAI, pick, srcset };
+module.exports = { DIMS, ALT, HERO, SHOTS, EXTRA_TILES, TRADE_ICON, ic, img, photo, film, heroFilm, heroShot, tile, card, isAI, pick, srcset };

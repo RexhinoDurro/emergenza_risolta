@@ -174,3 +174,12 @@ The owner asked for the ozone page and the nine pest-control pages to be one gro
 - **Menu.** The burger has the group as one folding line, "Sanificazione e disinfestazione", which opens in place to "Tutti i servizi", the nine pests and ozone; "Vespe, topi, insetti" leads to the hub. The footer has a column for the group.
 - **Ads.** One landing page for the campaign, `/lp/sanificazione-disinfestazione?servizio=<ad group>`: the server picks the ad group's headline, list, safety steps and WhatsApp text, and the form sends the ad group's name; the dashboard shows "Google Ads · Vespe e calabroni". The other trades keep their own `/lp/<service>`.
 
+## Fourteenth round (19 December 2026): the Sanificazione e disinfestazione pages, short structure and photographs
+
+Asked for by Rexhino: the pages had no clear structure and scrolled for 15 phone screens; the 3D pictures had to go **on these pages only**. The home page and the other eight trades keep their films and their layout.
+
+- **One question per section, each answered once** (`content/pest-page.js`): first screen · three promises (slim strip) · "Cosa vedi? Scegli il tuo caso." · the price band · what we do, with a photo · while you wait · questions · other pests. Before, the same cases were listed three times (urgent, dicci cosa vedi, di cosa ci occupiamo) and the price was told three times. On the wasp page "while you wait" comes straight after the first screen: there somebody can get hurt.
+- **The case row is the action**: red "Chiama" for what is urgent, "Foto" (WhatsApp, the case already written) for what can wait. On wide screens two columns, "Urgente: chiama" and "Può aspettare: basta una foto"; on phones one list.
+- **Hub**: the ten services as rows with icons instead of 3D thumbnails (mouse, cockroach, ant, mosquito and wasp drawn in the Phosphor Duotone manner, `ANIMALS` in `content/media.js`), and three photographed jobs.
+- **Photographs match the page's own pest.** First screen `svc-<slug>-4-ai`, work section `svc-<slug>-5-ai` (a close-up of the same job). Without `-ai`: licensed stock (Pexels), a stand-in until the client has its own: fleas and woodworm. Never another company's logo in frame, never a 3D frame, never ozone beside insects or rodents.
+- **Out**: the town search (the area is in the questions), general blog posts (only posts about that very service show), "Dalla chiamata alla fattura" (the "Come funziona" band says it), the second price text.

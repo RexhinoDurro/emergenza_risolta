@@ -100,8 +100,8 @@ ${trail.map(([label, href], i) => `      <li${i === trail.length - 2 ? ' class="
   </nav>`;
 /* The tag above the heading on every page whose first button is the call: the phone is answered day and night. */
 /* The last section of the pages that sell the service: the night photo behind the words, call and WhatsApp. */
-/* `media`: ready-made markup for the right column instead of a photo (a trade's film). */
-const hero =({ h1, lead, actions, fee, photo, media }) => `<section class="page-hero dark on-black${media ? ' with-film' : ''}" aria-labelledby="h-hero">
+/* `media`: ready-made markup for the right column instead of a photo (a trade's film). `shot`: the same place, with a photo of the job. */
+const hero =({ h1, lead, actions, fee, photo, media, shot }) => `<section class="page-hero dark on-black${shot ? ' with-shot' : media ? ' with-film' : ''}" aria-labelledby="h-hero">
     <div class="wrap${photo || media ? ' hero-grid' : ''}">
       ${photo || media ? '<div>' : ''}
       <h1 id="h-hero">${h1}</h1>
@@ -176,17 +176,21 @@ const bySlug = Object.fromEntries(TRADES.concat(SUBS).map(t => [t.slug, t]));
 /* A trade's address: the nine trades under servizi/; the pest-control services under the hub (see GROUP) */
 const tradePath = t => moved(t.parent ? `servizi/${t.parent}/${t.slug}` : `servizi/${t.slug}`);
 const tradeRowPic = t => `<li><a class="has-thumb" href="${tradePath(t)}/">${M.img(M.HERO[t.slug], { cls: 'thumb', alt: '' })}<span class="what">${t.name}</span><span class="who">${t.typical}</span>${icon('caret-right')}</a></li>`;
+const tradeRowIc = t => `<li><a class="has-ic" href="${tradePath(t)}/">${M.ic(M.TRADE_ICON[t.slug])}<span class="what">${t.name}</span><span class="who">${t.typical}</span>${icon('caret-right')}</a></li>`;
 const tradeRow = t => `<li><a class="has-ic" href="servizi/${t.slug}/">${M.ic(M.TRADE_ICON[t.slug] || 'wrench')}<span class="what">${t.name}</span><span class="who">${t.typical}</span>${icon('caret-right')}</a></li>`;
 /* The hub's ten services, in this order: the nine pest-control pages, then the ozone page (on appointment). */
-const GROUP_ROWS = SUBS.map(tradeRowPic).concat(`<li><a class="has-thumb" href="${OZONE}/">${M.img('ozono-macchina-ai', { cls: 'thumb', alt: '' })}<span class="what">Sanificazione a ozono</span><span class="who">Odori, muffe, ambienti e veicoli</span>${icon('caret-right')}</a></li>`);
+const GROUP_ROWS = SUBS.map(tradeRowIc).concat(`<li><a class="has-ic" href="${OZONE}/">${M.ic('wind')}<span class="what">Sanificazione a ozono</span><span class="who">Odori, muffe, ambienti e veicoli</span>${icon('caret-right')}</a></li>`);
 const X = require('./extra.js')({ section, band, faq, feeTable, townSearch, callBtn, T, TRADES });
 const O = require('./original.js')({ M, section, band, faq, feeTable, callBtn, waBtn, warning, T, facts, TRADES });
+
+/* The hub and the nine pest pages have their own, shorter structure (2026-12-19): content/pest-page.js */
+const PEST = require('./pest-page.js')({ M, P, hero, section, band, warning, faq, feeTable, callBtn, waBtn, feeNow, icon, waUrl, tradePath, bySlug, groupRows: GROUP_ROWS });
 
 /* ---------- trade pages (Landing) ---------- */
 for (const t of TRADES.concat(SUBS)) {
   const tp = tradePath(t);
   const parent = t.parent ? bySlug[t.parent] : null;
-  const isHub = t.slug === 'disinfestazione';
+  const isPest = t.slug === 'disinfestazione' || !!t.parent;
   const steps = t.planned
     ? [['Chiami o scrivi.', 'Ci dici quanti locali sono e a che piano, e mandi qualche foto.'], ['Facciamo il sopralluogo.', 'Vediamo gli ambienti e cosa c’è da portare via.'], ['Ti diamo il preventivo.', 'Prima di iniziare.'], ['Decidi tu.', 'Senza il tuo sì non si inizia.'], ['Lavoro fatto, fattura.', 'Sempre.']]
     : [['Chiami o scrivi.', 'Ci dici dove sei e cosa vedi.'], ['Ti diciamo chi arriva e quando.', `${cap(t.role)} parte già preparat${t.role === 'la squadra' ? 'a' : 'o'} per il tuo problema.`], ['Il tecnico guarda il problema e ti dice il prezzo.', 'Prima di iniziare.'], ['Decidi tu.', 'Senza il tuo sì non si inizia.'], ['Lavoro fatto, fattura.', 'Sempre.']];
@@ -206,23 +210,20 @@ for (const t of TRADES.concat(SUBS)) {
     },
     {
       '@context': 'https://schema.org', '@type': 'FAQPage',
-      mainEntity: O.tradeFaq(t).map(([q, a]) => ({ '@type': 'Question', name: plain(q), acceptedAnswer: { '@type': 'Answer', text: plain(a) } }))
+      mainEntity: (isPest ? PEST.questions(t) : O.tradeFaq(t)).map(([q, a]) => ({ '@type': 'Question', name: plain(q), acceptedAnswer: { '@type': 'Answer', text: plain(a) } }))
     }
   ];
   page({
     dir: tp, title: t.title, wa: t.wa, ld: tradeLd,
     desc: `${t.desc} Uscita a prezzo fisso da € 61,00 IVA inclusa, prezzo del lavoro detto prima di iniziare, fattura sempre.`,
-    main: `
+    main: isPest ? `
   ${crumbs([['Home', ''], ['Servizi', 'servizi/'], ...(parent ? [[parent.name, `servizi/${parent.slug}/`]] : []), [t.name]])}
+
+  ${PEST.main(t)}` : `
+  ${crumbs([['Home', ''], ['Servizi', 'servizi/'], [t.name]])}
 
   <!-- 1. Hero -->
   ${hero({ h1: t.h1, lead: t.lead, actions: `${callBtn(true)}\n        ${waBtn(t.waLabel || 'Manda una foto su WhatsApp')}`, fee: feeNow('Vale per Milano e tutta la provincia.'), media: M.heroFilm(t.slug) })}
-
-  ${isHub ? `<!-- 1a. The hub (2026-12-19): the ten services first, one short row each, so nobody scrolls to find theirs -->
-  ${section('tipi', 'Cosa ti serve? Scegli il tuo caso.', `<ul class="rows two" style="margin-top: var(--s5)">
-${GROUP_ROWS.map(r => '        ' + r).join('\n')}
-      </ul>
-      <p class="booked">Non sai quale scegliere? Chiama, o <a href="{WA}">manda una foto su WhatsApp</a>: ti diciamo noi cosa serve.</p>`)}` : ''}
 
   <!-- 2. Safety steps (S4 + S1) -->
   ${section('now', t.nowTitle, `<ol class="step-cards">
@@ -232,11 +233,11 @@ ${t.steps.map((s, i) => `        <li><span class="step-pic">${P.picto((t.pictos 
 
   ${X.tradeUrgent(t)}
 
-  ${isHub ? '' : `<!-- 3. Problems we fix (N2): on the hub the list of services above does this -->
+  <!-- 3. Problems we fix (N2) -->
   ${section('fix', 'Dicci cosa vedi: arriviamo con quello che serve.', `<div class="rows two" style="margin-top: var(--s5)">
 ${t.rows.map(([a, b]) => `        <div class="row"><span class="what">${a}</span><span class="tell">${b}</span></div>`).join('\n')}
       </div>
-      <p class="booked">Non trovi il tuo problema? Chiama, o <a href="{WA}">scrivici su WhatsApp</a>: ti diciamo noi chi serve.${t.extraLink ? ` Vedi anche: <a href="${t.extraLink[0]}">${t.extraLink[1]}</a>.` : ''}</p>`)}`}
+      <p class="booked">Non trovi il tuo problema? Chiama, o <a href="{WA}">scrivici su WhatsApp</a>: ti diciamo noi chi serve.${t.extraLink ? ` Vedi anche: <a href="${t.extraLink[0]}">${t.extraLink[1]}</a>.` : ''}</p>`)}
 
   <!-- 4. What you pay (P1 + P2): the one band -->
   ${band('prezzi', t.priceH2, `<div class="price-grid">
@@ -266,7 +267,7 @@ ${steps.map(([a, b], i) => `        <li><span class="flow-pic">${P.picto((t.plan
       </div>`)}
 
   <!-- 6b. The work in photos and what we do: after price, steps and who comes (the order of the rules) -->
-  ${O.tradeWork(t, { scope: !isHub })}
+  ${O.tradeWork(t)}
 
   ${X.coverage()}
 
@@ -280,11 +281,11 @@ ${steps.map(([a, b], i) => `        <li><span class="flow-pic">${P.picto((t.plan
   <section class="section" aria-labelledby="h-related">
     <div class="wrap">
       <h2 id="h-related" class="vh">Altri mestieri</h2>
-      <p class="group-title">${parent ? 'Altri servizi di disinfestazione' : 'Serve un altro mestiere?'}</p>
+      <p class="group-title">Serve un altro mestiere?</p>
       <ul class="svc-cards">
 ${t.related.map(s => '        ' + M.card({ href: `${tradePath(bySlug[s])}/`, n: M.HERO[s], title: bySlug[s].name, sub: bySlug[s].typical, icon: M.TRADE_ICON[s] || '', booked: !!bySlug[s].bookable, wa: waUrl(`Ciao, vorrei informazioni su: ${bySlug[s].name}. Zona: …`) })).join('\n')}
       </ul>
-      <p class="booked">${parent ? `<a href="servizi/${parent.slug}/">Tutti i servizi di sanificazione e disinfestazione</a> · ` : ''}<a href="servizi/">Tutti i servizi</a></p>
+      <p class="booked"><a href="servizi/">Tutti i servizi</a></p>
     </div>
   </section>`
   });
@@ -657,7 +658,7 @@ page({
   <!-- 8. Insects or rodents: the pest-control pages of the same hub -->
   ${section('disinfestazione', 'Insetti o topi? Serve la disinfestazione.', `<p class="measure" style="margin-top: var(--s3)">Per ogni tipo di infestazione usiamo il trattamento professionale adatto.</p>
       <ul class="rows two" style="margin-top: var(--s5)">
-${SUBS.map(s => '        ' + tradeRowPic(s)).join('\n')}
+${SUBS.map(s => '        ' + tradeRowIc(s)).join('\n')}
       </ul>
       <p class="booked"><a href="${GROUP}/">Tutti i servizi di sanificazione e disinfestazione</a> · <a href="servizi/">Tutti i servizi</a></p>`)}`
 });

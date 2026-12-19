@@ -141,7 +141,7 @@ ${rows.map(([a, b]) => `        <li><div><strong>${a}</strong> ${b}</div></li>`)
     HOME_FILM, filmFrame,
 
     /* ---- trade pages ---- */
-    tradeWork: (t, { scope = true } = {}) => {
+    tradeWork: t => {
       const w = t.work || WORK[t.slug];
       return `<!-- 3b. The work (original: "Il lavoro") -->
   ${section('lavoro', 'Il lavoro.', `<div class="shots">
@@ -149,12 +149,12 @@ ${rows.map(([a, b]) => `        <li><div><strong>${a}</strong> ${b}</div></li>`)
         ${w.shots.map(([cap], i) => M.photo(M.SHOTS[t.slug][i], cap)).join('\n        ')}
       </div>`)}
 
-  ${scope ? `<!-- 3c. What we do (original: "Di cosa ci occupiamo") -->
+  <!-- 3c. What we do (original: "Di cosa ci occupiamo") -->
   ${section('scope', 'Di cosa ci occupiamo.', w.groups
     ? `<div class="covers">
 ${w.groups.map(([title, items]) => `        <div><h3>${title}</h3><ul>${items.map(s => `<li>${s}</li>`).join('')}</ul></div>`).join('\n')}
       </div>`
-    : ul(w.scope, 'plain cols'))}` : ''}`;
+    : ul(w.scope, 'plain cols'))}`;
     },
     tradeFaq: t => {
       const w = t.work || WORK[t.slug];

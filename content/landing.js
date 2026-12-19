@@ -106,7 +106,7 @@ module.exports = function landingPages({ M, P, T, TRADES, SUBS, AUTO, feeTable, 
         <p class="lp-callback"><a href="#richiamami">${icon('phone-incoming')}Non puoi parlare? Ti richiamiamo noi</a></p>
         ${l.kind === 'urgent' || l.kind === 'booked' ? feeLine() : ''}
       </div>
-      ${M.photo(l.photo, '', 'hero-photo', true)}
+      ${l.photo ? M.photo(l.photo, '', 'hero-photo', true) : ''}
     </div>
   </section>`);
 
