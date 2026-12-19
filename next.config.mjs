@@ -21,6 +21,10 @@ const MOVED = [
   { source: '/sanificazione-ozono', destination: `${GROUP}/sanificazione-ozono` },
   { source: '/servizi/disinfestazione', destination: GROUP },
   { source: '/servizi/disinfestazione/:service', destination: `${GROUP}/:service` },
+  /* tyre change is no longer offered (2026-12-19): its page, its English page and its ad page go to the services */
+  { source: '/servizi/cambio-gomma', destination: '/servizi' },
+  { source: '/en/services/tyre-change', destination: '/en/services' },
+  { source: '/lp/cambio-gomma', destination: '/servizi' },
   ...GROUP_KEYS.map(key => ({ source: `/lp/${key}`, destination: `/lp/sanificazione-disinfestazione?servizio=${key}` }))
 ].map(rule => ({ ...rule, permanent: true }));
 

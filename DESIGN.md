@@ -192,3 +192,13 @@ Asked for by Rexhino; the address comes from the client, with the company regist
 - **Order**: first screen · nove mestieri · ozone · where we come, with the address · come lavoriamo · the rest as before.
 - **New registered office: Via Gaetano Negri 8, 20123 Milano**, in the footer, contacts, company data, privacy page, blog, the data for Google and the contact card.
 - **The map is a picture first** (`public/assets/maps/sede-wide.webp`, `sede-phone.webp`: MapLibre, OpenFreeMap "Liberty", no 3D buildings or shops, centred on 45.46524, 9.1842). The address is plain text. The movable map loads only on "Muovi la mappa". On a throttled phone the map was there after about 5 s and 2.4 MB; now under 0.6 s and under 80 KB. A new address needs new pictures.
+
+## Sixteenth round (19 December 2026): tyre change is gone
+
+Asked for by Rexhino: the company no longer offers tyre change; Sgombero takes its place in the grid.
+
+- **Eight trades**, so every "nove mestieri" is "otto mestieri" ("eight trades" in English). Apertura auto stays what it was, a service outside the count.
+- **Gone**: the service page, its English twin, its ad page, its places in the menus, footer, forms, job list, emergency guide, its photos and films. The old addresses redirect for good (`next.config.mjs`): `/servizi/cambio-gomma` and `/lp/cambio-gomma` to `/servizi`, `/en/services/tyre-change` to `/en/services`.
+- **Home grid**: Sgombero is the fifth card, where tyre change was. Four columns from 900 px, two below, so no slot is empty. The phone menu's "Gomma forata" is now "Casa o cantina da svuotare".
+- **Films cut, not remade.** `home-hero-it.mp4` goes from the sink straight to the air conditioner (11.8 s, was 13.8). `emergenza-risolta-16x9-it.mp4` and `come-funziona-2d-it.mp4` lose the "Nove mestieri." seconds with the tyre tile and keep "Un numero." (31.1 s, was 34). The sources in Media Production still hold the old cut: do the same there before the next export.
+- **Apertura auto** had the tyre photo; it now has `svc-apertura-auto-v1-ai`, a crop of it with the technician and the car and no wheel: a stand-in until there is a photo of a car being opened.

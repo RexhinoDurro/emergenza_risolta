@@ -49,7 +49,7 @@ module.exports = function landingPages({ M, P, T, TRADES, SUBS, AUTO, feeTable, 
     nowTitle: t.nowTitle, warning: t.warning, priceH2: t.priceH2, planned: !!t.planned,
     kind: t.planned ? 'planned' : t.bookable ? 'booked' : 'urgent',
     photo: M.HERO[t.slug], icon: M.TRADE_ICON[t.slug] || 'wrench',
-    /* the dashboard's trade: the nine trades are its own, the pest pages are "Disinfestazione" */
+    /* the dashboard's trade: the trades are its own, the pest pages are "Disinfestazione" */
     trade: t.parent || t.slug,
     waLabel: t.waLabel || 'Manda una foto su WhatsApp'
   });
@@ -62,7 +62,7 @@ module.exports = function landingPages({ M, P, T, TRADES, SUBS, AUTO, feeTable, 
       steps: ['Non rompere il vetro e non forzare la portiera: il danno costa più dell’apertura.', 'Tieni pronto un documento d’identità: prima di riconsegnarti l’auto controlliamo i documenti.', 'Mandaci su WhatsApp la posizione e il modello dell’auto.'],
       pictos: ['chiami-scrivi', 'chi-mandiamo', 'risolto'], nowTitle: 'Mentre aspetti, tre cose.',
       warning: 'Bambino o animale chiuso in auto, soprattutto al caldo? Chiama subito il <a href="tel:112">112</a>.',
-      photo: M.HERO['cambio-gomma'], icon: 'car', trade: '', waLabel: 'Manda la posizione su WhatsApp'
+      photo: 'svc-apertura-auto-v1-ai', icon: 'car', trade: '', waLabel: 'Manda la posizione su WhatsApp'
     }
   ];
 

@@ -4,7 +4,7 @@
    the label stays visible under each of them. Names starting with "real-" are photographs. */
 
 const DIMS = {
-  'cambio-gomma-poster-it': [1080, 1080], 'careers-hero-portrait-v4-ai': [1280, 1600], 'careers-hero-v4-ai': [1400, 788],
+  'careers-hero-portrait-v4-ai': [1280, 1600], 'careers-hero-v4-ai': [1400, 788],
   'carpenteria-metallica-poster-it': [1080, 1080], 'climatizzazione-poster-it': [1080, 1080], 'contatti-hero-v4-ai': [1400, 934],
   'disinfestazione-poster-it': [1080, 1080], 'elettricista-poster-it': [1080, 1080], 'fabbro-serramenti-poster-it': [1080, 1080],
   'home-area-v2-ai': [1400, 934], 'home-night-portrait-v4-ai': [1080, 1350], 'home-night-v4-ai': [1400, 600],
@@ -14,9 +14,9 @@ const DIMS = {
   'real-idraulico-borsa': [1200, 1600], 'real-idraulico-cassetta': [1199, 1600], 'real-idraulico-radiatore': [1199, 1600],
   'real-idraulico-scaldabagno': [1200, 1600], 'real-idraulico-sifone': [1200, 1600], 'real-ozono-finestra': [1199, 1600],
   'real-ozono-generatore': [1200, 1600], 'real-spurghi-cucina': [1199, 1600], 'real-spurghi-videoispezione': [1199, 1600],
-  'reviews-hero-portrait-v4-ai': [1280, 1600], 'reviews-hero-v4-ai': [1400, 788], 'servizi-hero-ai': [1400, 934],
-  'sgombero-poster-it': [1080, 1080], 'spurghi-poster-it': [1080, 1080], 'svc-cambio-gomma-lavoro-1-v4-ai': [1400, 934],
-  'svc-cambio-gomma-lavoro-2-ai': [1400, 934], 'svc-cambio-gomma-v5-ai': [1400, 934], 'svc-carpenteria-metallica-lavoro-1-v4-ai': [1400, 934],
+  'reviews-hero-portrait-v4-ai': [1280, 1600], 'reviews-hero-v4-ai': [1400, 788], 'servizi-hero-ai': [1400, 934], 'svc-apertura-auto-v1-ai': [435, 544],
+  'sgombero-poster-it': [1080, 1080], 'spurghi-poster-it': [1080, 1080],
+  'svc-carpenteria-metallica-lavoro-1-v4-ai': [1400, 934],
   'svc-carpenteria-metallica-lavoro-2-ai': [1400, 934], 'svc-carpenteria-metallica-v4-ai': [1400, 934], 'svc-climatizzazione-lavoro-1-v4-ai': [1400, 934],
   'svc-climatizzazione-lavoro-2-ai': [1400, 934], 'svc-climatizzazione-v4-ai': [1400, 934], 'svc-disinfestazione-lavoro-2-ai': [1400, 934],
   /* licensed photographs, not generated (Pexels licence, free for business use): carpet pexels.com/photo/14675105,
@@ -40,14 +40,14 @@ const ALT = {
   'real-spurghi-cucina': 'Un tecnico, chinato sotto il lavello della cucina, lavora allo scarico con la sua attrezzatura accanto',
   'svc-climatizzazione-v4-ai': 'Un tecnico pulisce il filtro di un condizionatore',
   'svc-carpenteria-metallica-v4-ai': 'Un fabbro salda una sbarra nuova su una ringhiera',
-  'svc-cambio-gomma-v5-ai': 'Un tecnico monta la ruota di scorta su un’auto a bordo strada',
   'real-ozono-generatore': 'Un tecnico in tuta protettiva, mascherina e guanti accende il generatore di ozono sul tappeto del soggiorno',
   'svc-sgombero-v4-ai': 'Due tecnici portano giù per le scale un armadio imballato',
   'real-idraulico-borsa': 'Un tecnico di Emergenza Risolta apre la borsa degli attrezzi davanti a un lavabo',
   'home-area-v2-ai': 'Il cortile di una casa di ringhiera a Milano',
   'home-night-portrait-v4-ai': 'Di notte, un tecnico lavora alla serratura di una porta sul pianerottolo',
   'home-night-v4-ai': 'Di notte, un tecnico lavora alla serratura di una porta sul pianerottolo',
-  'servizi-hero-ai': 'Gli attrezzi dei nove mestieri in ordine su un telo grigio: chiave per tubi, tester, cilindri delle serrature, sonda per scarichi, manometri, maschera da saldatore, chiave a croce, nebulizzatore e coperta da trasloco',
+  'svc-apertura-auto-v1-ai': 'Un tecnico di Emergenza Risolta accanto a un’auto ferma in strada',
+  'servizi-hero-ai': 'Gli attrezzi dei mestieri in ordine su un telo grigio: chiave per tubi, tester, cilindri delle serrature, sonda per scarichi, manometri, maschera da saldatore, chiave a bussola, nebulizzatore e coperta da trasloco',
   'ozono-macchina-ai': 'Il generatore di ozono Ozocid 400 visto di tre quarti: cassa in acciaio blu, maniglia in acciaio, pannello timer, spie e marchio CE',
   'real-idraulico-cassetta': 'Un idraulico di Emergenza Risolta, con il logo sulla felpa, lavora con il cacciavite sulla cassetta di scarico a incasso, dietro la placca del WC',
   'real-ozono-finestra': 'Un tecnico in tuta protettiva bianca, mascherina e guanti tratta una stanza con il generatore di ozono',
@@ -71,8 +71,6 @@ const ALT = {
   'svc-climatizzazione-lavoro-2-ai': 'Un manometro collegato alle valvole dell’unità esterna di un condizionatore',
   'svc-carpenteria-metallica-lavoro-1-v4-ai': 'Un fabbro leviga una saldatura su un telaio di ferro con la smerigliatrice',
   'svc-carpenteria-metallica-lavoro-2-ai': 'Un cancello in ferro battuto nero appena installato nell’arco di un cortile milanese',
-  'svc-cambio-gomma-lavoro-1-v4-ai': 'Un tecnico allenta un dado della ruota con la chiave a croce, a bordo strada',
-  'svc-cambio-gomma-lavoro-2-ai': 'Chiave a croce, cric e cunei appoggiati su un telo sul selciato',
   'svc-insetti-volanti-5-ai': 'Primo piano della lancia che tratta una siepe contro le zanzare',
   'svc-cimici-dei-letti-5-ai': 'Primo piano del vapore secco sulla cucitura di un materasso',
   'svc-vespe-calabroni-5-ai': 'Primo piano della lancia sul nido di vespe sotto la gronda',
@@ -97,7 +95,7 @@ const ALT = {
 const HERO = {
   idraulico: 'real-idraulico-sifone', elettricista: 'real-elettricista-quadro', 'fabbro-serramenti': 'real-fabbro-cilindro',
   spurghi: 'real-spurghi-cucina', climatizzazione: 'svc-climatizzazione-v4-ai', 'carpenteria-metallica': 'svc-carpenteria-metallica-v4-ai',
-  'cambio-gomma': 'svc-cambio-gomma-v5-ai', disinfestazione: 'real-ozono-generatore', sgombero: 'svc-sgombero-v4-ai'
+  disinfestazione: 'real-ozono-generatore', sgombero: 'svc-sgombero-v4-ai'
 };
 /* The two photos of "Il lavoro", in the order of the captions in original.js. */
 const SHOTS = {
@@ -107,7 +105,6 @@ const SHOTS = {
   spurghi: ['real-spurghi-videoispezione', 'svc-spurghi-lavoro-2-ai'],
   climatizzazione: ['svc-climatizzazione-lavoro-1-v4-ai', 'svc-climatizzazione-lavoro-2-ai'],
   'carpenteria-metallica': ['svc-carpenteria-metallica-lavoro-1-v4-ai', 'svc-carpenteria-metallica-lavoro-2-ai'],
-  'cambio-gomma': ['svc-cambio-gomma-lavoro-1-v4-ai', 'svc-cambio-gomma-lavoro-2-ai'],
   disinfestazione: ['real-ozono-finestra', 'svc-disinfestazione-lavoro-2-ai'],
   sgombero: ['svc-sgombero-lavoro-1-v4-ai', 'svc-sgombero-lavoro-2-ai']
 };
@@ -244,7 +241,7 @@ const EXTRA_TILES = [['sanificazione-ozono/', 'ozono-macchina-ai', 'Sanificazion
 
 /* One icon per trade, all in the same colour (website rules: never a different colour per service). */
 const TRADE_ICON = {
-  idraulico: 'drop', elettricista: 'lightning', 'fabbro-serramenti': 'key', spurghi: 'toilet', 'cambio-gomma': 'tire',
+  idraulico: 'drop', elettricista: 'lightning', 'fabbro-serramenti': 'key', spurghi: 'toilet',
   disinfestazione: 'bug', derattizzazione: 'topo', 'blatte-scarafaggi': 'blatta', 'formiche-insetti-striscianti': 'formica', 'insetti-volanti': 'zanzara',
   'vespe-calabroni': 'vespa', 'cimici-dei-letti': 'bed', 'pulci-zecche-acari': 'paw-print', 'tarli-derrate': 'grains', 'muffe-ozono': 'wall', climatizzazione: 'snowflake', 'carpenteria-metallica': 'hammer', sgombero: 'package'
 };

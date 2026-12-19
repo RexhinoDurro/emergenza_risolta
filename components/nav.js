@@ -7,7 +7,6 @@ export const URGENT = [
   ['/servizi/elettricista', 'Elettricista'],
   ['/servizi/fabbro-serramenti', 'Fabbro e serramenti'],
   ['/servizi/spurghi', 'Spurghi'],
-  ['/servizi/cambio-gomma', 'Cambio gomma'],
   ['/servizi/sanificazione-disinfestazione', 'Sanificazione e disinfestazione'],
   ['/servizi/climatizzazione', 'Climatizzazione'],
   ['/servizi/carpenteria-metallica', 'Carpenteria metallica'],
@@ -47,7 +46,7 @@ export const MENU = [
     ['/servizi/fabbro-serramenti', 'Chiuso fuori casa', 'key'],
     ['/servizi/elettricista', 'Salta la corrente', 'lightning'],
     ['/servizi/spurghi', 'WC o scarico intasato', 'toilet'],
-    ['/servizi/cambio-gomma', 'Gomma forata', 'tire'],
+    ['/servizi/sgombero', 'Casa o cantina da svuotare', 'package'],
     ['/servizi/apertura-auto', 'Chiavi chiuse in macchina', 'car'],
     [G, 'Vespe, topi, insetti', 'bug'],
     ['/pronto-intervento', 'Cosa fare subito, mentre aspetti', 'first-aid']
@@ -55,7 +54,7 @@ export const MENU = [
   /* folded: one line in the menu until it is opened, so the ten pages do not push everything else down */
   ['Sanificazione e disinfestazione', [[G, 'Tutti i servizi'], ...GROUP], 'fold'],
   ['Servizi', [
-    ['/servizi', 'Tutti e nove i mestieri'],
+    ['/servizi', 'Tutti gli otto mestieri'],
     ['/videoassistenza', 'Videoassistenza']
   ]],
   ['Emergenza Risolta', MAIN.slice(1)]
@@ -66,7 +65,7 @@ const byHref = Object.fromEntries(URGENT);
 /* the address of a trade by its slug (the dashboard's): disinfestazione is the hub */
 export const tradeHref = slug => (slug === 'disinfestazione' ? G : `/servizi/${slug}`);
 export const FOOTER = [
-  ['Servizi', [...['idraulico', 'elettricista', 'fabbro-serramenti', 'spurghi', 'climatizzazione', 'carpenteria-metallica', 'cambio-gomma', 'disinfestazione', 'sgombero'].map(s => [tradeHref(s), byHref[tradeHref(s)]]), ['/servizi/apertura-auto', 'Apertura auto']], 'wide'],
+  ['Servizi', [...['idraulico', 'elettricista', 'fabbro-serramenti', 'spurghi', 'climatizzazione', 'carpenteria-metallica', 'disinfestazione', 'sgombero'].map(s => [tradeHref(s), byHref[tradeHref(s)]]), ['/servizi/apertura-auto', 'Apertura auto']], 'wide'],
   ['Sanificazione e disinfestazione', GROUP],
   ['Su appuntamento', BOOKED],
   ['Aiuto', [
@@ -98,7 +97,6 @@ export const URGENT_EN = [
   ['/en/services/electrician', 'Electrician'],
   ['/en/services/locksmith-windows-doors', 'Locksmith, windows and doors'],
   ['/en/services/drain-cleaning', 'Drain cleaning'],
-  ['/en/services/tyre-change', 'Tyre change'],
   ['/en/services/pest-control', 'Pest control'],
   ['/en/services/air-conditioning', 'Air conditioning'],
   ['/en/services/metalwork-welding', 'Metalwork'],
@@ -114,13 +112,13 @@ export const MENU_EN = [
     ['/en/services/locksmith-windows-doors', 'Locked out', 'key'],
     ['/en/services/electrician', 'Power keeps tripping', 'lightning'],
     ['/en/services/drain-cleaning', 'Toilet or drain blocked', 'toilet'],
-    ['/en/services/tyre-change', 'Flat tyre', 'tire'],
+    ['/en/services/property-clearance', 'House or cellar to clear', 'package'],
     ['/en/services/car-unlocking', 'Keys locked in the car', 'car'],
     ['/en/services/pest-control', 'Wasps, rats, insects', 'bug'],
     ['/en/emergency', 'What to do now, while you wait', 'first-aid']
   ]],
   ['Services', [
-    ['/en/services', 'All nine trades'],
+    ['/en/services', 'All eight trades'],
     ...BOOKED_EN
   ]],
   ['Emergenza Risolta', [

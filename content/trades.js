@@ -123,33 +123,6 @@ module.exports = [
     related: ['idraulico', 'disinfestazione', 'elettricista']
   },
   {
-    slug: 'cambio-gomma', name: 'Cambio gomma', typical: 'Gomma forata: montiamo il tuo ruotino',
-    title: 'Cambio gomma a Milano con il tuo ruotino, 24 ore su 24',
-    desc: 'Hai forato a Milano o in provincia? Ti raggiungiamo e montiamo il tuo ruotino di scorta, giorno e notte.',
-    h1: 'Gomma forata a Milano? Montiamo il tuo ruotino, giorno e notte.',
-    lead: 'Ti raggiungiamo dove sei e cambiamo la ruota con il ruotino che hai nel bagagliaio. Non vendiamo e non forniamo ruote.',
-    wa: 'Ciao, ho forato una gomma e ho il ruotino di scorta. Dove sono: … Auto: …',
-    waLabel: 'Manda la posizione su WhatsApp',
-    nowTitle: 'Mentre aspetti, mettiti al sicuro.',
-    steps: ['Fermati in un punto sicuro e accendi le quattro frecce.', 'Indossa il giubbotto catarifrangente prima di scendere.'],
-    rows: [
-      ['Ho forato una gomma', 'Dicci dove sei e se hai il ruotino di scorta.'],
-      ['Ho il ruotino ma non so montarlo', 'Dicci che auto hai e dove si trova il ruotino.'],
-      ['Sono in un parcheggio o in un garage', 'Dicci il piano o il punto in cui si trova l’auto.']
-    ],
-    priceH2: 'Per il cambio gomma paghi l’uscita, da € 61 a € 122. Il lavoro lo approvi prima.',
-    role: 'il tecnico',
-    scope: 'Sostituzione della ruota usando solo il ruotino di proprietà del cliente.',
-    faqTitle: 'Domande sul cambio gomma',
-    faq: [
-      ['Quanto costa il cambio gomma?', 'PRICE', true],
-      ['Che ruota montate?', 'Solo il ruotino di tua proprietà. Non forniamo ruote.'],
-      ['Venite anche di notte?', 'Sì, 24 ore su 24, tutti i giorni. Di notte risponde una persona, non una segreteria.'],
-      ['In quali zone lavorate?', 'ZONE']
-    ],
-    related: ['fabbro-serramenti', 'idraulico', 'elettricista']
-  },
-  {
     /* Since 2026-12-19 the hub of "Sanificazione e disinfestazione": its address is servizi/sanificazione-disinfestazione/
        (content/generate.js, GROUP), with the ozone page and the nine pest-control pages under it. The slug stays
        "disinfestazione": it is the trade the dashboard knows. */

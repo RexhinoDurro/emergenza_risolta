@@ -28,10 +28,6 @@ const URGENT = {
     now: ['L’acqua risale dagli scarichi.', 'La fossa è piena.', 'Non puoi usare nessun bagno.'],
     wait: ['Scarichi lenti, ma che scendono ancora.', 'Cattivo odore dai pozzetti.', 'Una fossa da svuotare o sanificare senza urgenza.']
   },
-  'cambio-gomma': {
-    now: ['Sei fermo in strada con una gomma a terra.', 'Devi ripartire e non riesci a montare il ruotino.'],
-    wait: ['L’auto è in garage o in un parcheggio e non ti serve subito.', 'Non sai se hai il ruotino: mandaci una foto del bagagliaio.']
-  },
   disinfestazione: {
     now: ['Un nido di vespe o calabroni vicino a porte, finestre o dove giocano i bambini.', 'Topi o ratti in casa o in un locale aperto al pubblico.'],
     wait: ['Blatte o formiche che vedi da qualche giorno.', 'Cimici dei letti, pulci o zecche.', 'Un ambiente da sanificare.']
@@ -142,7 +138,7 @@ ${rows.map(([a, b]) => `        <li><div><strong>${a}</strong> ${b}</div></li>`)
     /* ---- company ---- */
     chiSiamoExtra: () => `<section class="section" id="what" aria-labelledby="h-what">
     <div class="wrap">
-      <h2 id="h-what">Di cosa ci occupiamo: nove mestieri e due servizi su appuntamento.</h2>
+      <h2 id="h-what">Di cosa ci occupiamo: otto mestieri e due servizi su appuntamento.</h2>
       <p class="related" style="margin-top: var(--s4)">
 ${h.TRADES.map(t => `        <a href="servizi/${t.slug}/">${t.name}</a>`).join('\n')}
         <a href="sanificazione-ozono/">Sanificazione a ozono</a>
@@ -178,9 +174,9 @@ ${h.TRADES.map(t => `        <a href="servizi/${t.slug}/">${t.name}</a>`).join('
     videoExtra: () => onward('Ti può servire anche', [['Tutti i servizi', 'servizi/'], ['Quanto costa l’uscita', 'prezzi/'], ['Contatti', 'contatti/']]),
 
     /* ---- careers ---- */
-    lavoraWho: () => section('who', 'Chi cerchiamo: tecnici per nove mestieri.', `<p class="measure" style="margin-top: var(--s4)">Idraulici, elettricisti, fabbri, tecnici spurghi, tecnici di climatizzazione, saldatori e carpentieri metallici, operatori cambio gomma, disinfestatori e operatori sgomberi.</p>`),
+    lavoraWho: () => section('who', 'Chi cerchiamo: tecnici per otto mestieri.', `<p class="measure" style="margin-top: var(--s4)">Idraulici, elettricisti, fabbri, tecnici spurghi, tecnici di climatizzazione, saldatori e carpentieri metallici, disinfestatori e operatori sgomberi.</p>`),
     lavoraHow: () => section('how', 'Come candidarsi, in tre passi.', steps([
-      ['Scegli il tuo mestiere.', 'Uno o più, tra i nove che seguiamo.'],
+      ['Scegli il tuo mestiere.', 'Uno o più, tra gli otto che seguiamo.'],
       ['Invia la candidatura.', 'Bastano nome e telefono. Se lo hai, allega il curriculum.'],
       ['Ti contattiamo.', 'Leggiamo la candidatura e, se il profilo fa per noi, ti chiamiamo per conoscerci.']
     ]))

@@ -33,9 +33,6 @@ const PICTOS = {
   'wc-no': `<path d="M26 22h22v34H26z" ${ink()}/><path d="M18 56h52c0 16-10 26-26 26h-8l-2 18h26" ${ink()}/><path d="M48 82l4 18" ${ink()}/>${drop(62, 40, 0.7)}${NO}`,
   'tombino-no': `<ellipse cx="52" cy="62" rx="40" ry="18" ${ink()}/><path d="M24 56l56 12M20 64l56 12M32 50l52 10" ${ink(2.5)}/><path d="M40 40c0-10 8-16 16-16" ${ink()}/><path d="M50 22l6 2-2 6" ${ink()}/>${NO}`,
   'lontano': `<path d="M60 22l32 56H28z" fill="${AMBER_T}" ${inkF()}/><path d="M60 42v18" ${ink(4)}/><circle cx="60" cy="69" r="2.8" fill="currentColor"/><circle cx="14" cy="66" r="6" ${ink()}/><path d="M14 72v16M7 79h14M14 88l-5 12M14 88l5 12" ${ink()}/><ellipse cx="104" cy="92" rx="8" ry="7" fill="currentColor"/><circle cx="94" cy="80" r="3.5" fill="currentColor"/><circle cx="101" cy="75" r="3.5" fill="currentColor"/><circle cx="109" cy="75" r="3.5" fill="currentColor"/><circle cx="115" cy="81" r="3.5" fill="currentColor"/><path d="M30 104h-10M20 104l5-5M20 104l5 5M88 106h10M98 106l-5-5M98 106l-5 5" ${ink()}/>`,
-  /* ---- tyres ---- */
-  'quattro-frecce': `<path d="M18 58l8-22h68l8 22v26H18z" ${ink()}/><path d="M18 84v12h14V84M88 84v12h14V84" ${ink()}/><path d="M28 58h64" ${ink()}/><path d="M60 34l9 15H51z" fill="${RED}"/><path d="M60 38l5 8h-10z" fill="#fff"/><path d="M22 66h12v8H22zM86 66h12v8H86z" fill="${AMBER}"/><path d="M14 66l-6-4M14 74l-6 4M106 66l6-4M106 74l6 4" fill="none" stroke="${AMBER}" stroke-width="3" stroke-linecap="round"/>`,
-  'giubbotto': `<path d="M40 16l20 14 20-14 18 12-6 30v46H28V58l-6-30z" fill="${AMBER_T}" ${inkF()}/><path d="M60 30v74" ${ink()}/><path d="M28 70h64M28 86h64" fill="none" stroke="#B0B6BD" stroke-width="7"/><path d="M28 70h64M28 86h64" ${ink(1.5)}/>`,
   /* ---- pests ---- */
   'nido-no': `<path d="M52 14v12" ${ink()}/><path d="M52 26c-20 0-30 16-30 34s12 34 30 34 30-16 30-34-10-34-30-34z" fill="${AMBER_T}" ${inkF()}/><path d="M26 46h52M23 62h58M28 78h48" ${ink(2.5)}/><ellipse cx="52" cy="70" rx="6" ry="7" fill="currentColor"/><g fill="${AMBER}"><ellipse cx="14" cy="30" rx="5" ry="3"/><ellipse cx="94" cy="30" rx="5" ry="3"/><ellipse cx="102" cy="54" rx="5" ry="3"/></g>${NO}`,
   /* ---- cooling ---- */
@@ -64,7 +61,6 @@ const STEP_PICTOS = {
   elettricista: ['quadro-bagnato', 'presa-no'],
   'fabbro-serramenti': ['porta-no', 'foto-whatsapp'],
   spurghi: ['wc-no', 'tombino-no', 'lontano'],
-  'cambio-gomma': ['quattro-frecce', 'giubbotto'],
   disinfestazione: ['lontano', 'nido-no'],
   climatizzazione: ['telecomando', 'secchio', 'interruttore-giu'],
   'carpenteria-metallica': ['struttura-instabile', 'saldatura-no', 'foto-whatsapp'],

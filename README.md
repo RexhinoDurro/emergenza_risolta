@@ -20,7 +20,7 @@ Node 20 or newer.
 |---|---|
 | `app/` | The routes. `layout.jsx` loads the fonts, the icons and the stylesheet. `page.jsx` is the home page, `[...slug]/page.jsx` is every other page, `not-found.jsx` the 404. `sitemap.js` and `robots.js` write those two files. `site.css` is the whole stylesheet. |
 | `components/` | The header, the footer and the bottom call bar as React components; their links are in `nav.js`. `SiteBehaviour.jsx` starts the scripts of `lib/enhance.js`. |
-| `content/` | The words of the site. `home.html` is the home page, written by hand. `generate.js` builds every other page from `trades.js` (the nine trades), `extra.js`, `original.js`, `legal.js` and the photo map in `media.js`. |
+| `content/` | The words of the site. `home.html` is the home page, written by hand. `generate.js` builds every other page from `trades.js` (the eight trades), `extra.js`, `original.js`, `legal.js` and the photo map in `media.js`. |
 | `lib/` | `site.js` reads the pages and builds each page's title, description and link preview. `enhance.js` adds the fee for the current hour, the town search, the form checks and the motion. |
 | `public/` | Photos, films, logos, the ozone documents, the contact card. |
 | `scripts/` | `brand-graphics.js` redraws the link-preview picture and the icons from the client's logos (needs Edge or Chrome, and ffmpeg). |

@@ -20,10 +20,6 @@
       1280,
       720
     ],
-    "cambio-gomma-poster-it": [
-      1280,
-      720
-    ],
     "disinfestazione-poster-it": [
       1280,
       720
@@ -141,7 +137,7 @@
     "home-night-v4-ai": "Di notte, sul pianerottolo, un tecnico in ginocchio lavora alla serratura di una porta alla luce della torcia frontale",
     "home-night-portrait-v4-ai": "Un tecnico con la torcia frontale, in ginocchio davanti a una porta, lavora alla serratura di notte",
     "home-area-v2-ai": "Il cortile di una casa di ringhiera a Milano all’alba, con una sola finestra accesa",
-    "servizi-hero-ai": "Gli attrezzi dei nove mestieri in ordine su un telo grigio: chiave per tubi, tester, cilindro, sonda, chiave a croce, spruzzatore, manometro, maschera da saldatore, cinghia",
+    "servizi-hero-ai": "Gli attrezzi dei mestieri in ordine su un telo grigio: chiave per tubi, tester, cilindro, sonda, chiave a bussola, spruzzatore, manometro, maschera da saldatore, cinghia",
     "svc-spurghi-lavoro-2-ai": "Un chiusino aperto in un cortile milanese: nel pozzetto l’acqua scorre di nuovo libera",
     "svc-disinfestazione-lavoro-2-ai": "Una fila di piccole postazioni di controllo nere lungo il muro di una cantina pulita; sullo sfondo un tecnico posa l’ultima",
     "svc-climatizzazione-v4-ai": "Un tecnico sfila il filtro da un condizionatore a parete; accanto a lui, lo sgabello e la borsa degli attrezzi",
@@ -167,7 +163,7 @@
     "home-night-v4-ai": "Ore 2:40, un pianerottolo a Milano: la chiave non girava più.",
     "home-night-portrait-v4-ai": "Ore 2:40: prima il prezzo, poi il lavoro.",
     "home-area-v2-ai": "Ore 5:50: un cortile di ringhiera, una finestra già accesa.",
-    "servizi-hero-ai": "Ore 7:30: gli attrezzi di nove mestieri, controllati prima di partire.",
+    "servizi-hero-ai": "Ore 7:30: gli attrezzi dei mestieri, controllati prima di partire.",
     "svc-spurghi-lavoro-2-ai": "Ore 8:20: il pozzetto è libero e l’acqua scorre.",
     "svc-disinfestazione-lavoro-2-ai": "Ore 11:00: le postazioni di controllo lungo il muro della cantina.",
     "svc-climatizzazione-v4-ai": "Ore 13:15: il filtro era pieno di polvere.",
@@ -195,8 +191,8 @@
       "h": 720,
       "sound": false,
       "captions": false,
-      "label": "Emergenza Risolta in 34 secondi",
-      "desc": "Animazione senza audio, 34 secondi. Su fondo nero, una serratura con le chiavi appese: la chiave rossa prova a girare e si blocca, e accanto un orologio segna le 2:40. La scritta dice «La chiave non gira.» Il fondo diventa bianco: un telefono rosso mostra la chiamata al numero 02 8088 9678, squilla e la chiamata viene presa; la scritta dice «Risponde una persona.» Poi, su fondo nero, la scritta «Uscita a prezzo fisso.» e tre righe con il prezzo dell’uscita, IVA inclusa: giorno, dalle 8 alle 19, 61,00 euro; sera, dalle 19 alle 24, 97,60 euro; notte, dalle 0 alle 8, 122,00 euro; la riga della notte è segnata «Adesso · 2:40». Su fondo bianco, una scheda con il prezzo dell’uscita di notte e la scritta «Prima il prezzo.»; poi la scheda esce e compare, in bianco e nero su un cerchio rosso, il fabbro al lavoro sul cilindro di una porta, con la scritta «Poi il lavoro.» Su fondo nero, nove riquadri con gli oggetti dei nove mestieri in movimento e la scritta «Nove mestieri.»; i riquadri si chiudono in un riquadro rosso con il numero e la scritta «Un numero.» Su fondo bianco, un orologio da parete segna le 2:40 e poi le lancette fanno il giro di un giorno intero; scritte: «Milano e provincia.» e «Giorno e notte.» Alla fine, sulla serratura aperta, il nome Emergenza Risolta e il numero 02 8088 9678. Serratura, telefono, orologio e oggetti sono modelli 3D; il fabbro è una fotografia reale."
+      "label": "Emergenza Risolta in 31 secondi",
+      "desc": "Animazione senza audio, 31 secondi. Su fondo nero, una serratura con le chiavi appese: la chiave rossa prova a girare e si blocca, e accanto un orologio segna le 2:40. La scritta dice «La chiave non gira.» Il fondo diventa bianco: un telefono rosso mostra la chiamata al numero 02 8088 9678, squilla e la chiamata viene presa; la scritta dice «Risponde una persona.» Poi, su fondo nero, la scritta «Uscita a prezzo fisso.» e tre righe con il prezzo dell’uscita, IVA inclusa: giorno, dalle 8 alle 19, 61,00 euro; sera, dalle 19 alle 24, 97,60 euro; notte, dalle 0 alle 8, 122,00 euro; la riga della notte è segnata «Adesso · 2:40». Su fondo bianco, una scheda con il prezzo dell’uscita di notte e la scritta «Prima il prezzo.»; poi la scheda esce e compare, in bianco e nero su un cerchio rosso, il fabbro al lavoro sul cilindro di una porta, con la scritta «Poi il lavoro.» Su fondo nero, un riquadro rosso con il numero e la scritta «Un numero.» Su fondo bianco, un orologio da parete segna le 2:40 e poi le lancette fanno il giro di un giorno intero; scritte: «Milano e provincia.» e «Giorno e notte.» Alla fine, sulla serratura aperta, il nome Emergenza Risolta e il numero 02 8088 9678. Serratura, telefono, orologio e oggetti sono modelli 3D; il fabbro è una fotografia reale."
     },
     "idraulico-it": {
       "w": 1280,
@@ -229,14 +225,6 @@
       "captions": false,
       "label": "Filmato: Spurghi",
       "desc": "Animazione senza audio, 17 secondi. Su fondo nero, un lavabo di ceramica bianca con il rubinetto a muro dalla leva rossa: il rubinetto è aperto, l’acqua torbida sale con la schiuma che gira in superficie e intorno allo scarico c’è una luce color ambra. La scritta dice «L’acqua non scende.» Il fondo diventa bianco: la leva rossa si chiude e il getto si ferma. Compare, in bianco e nero su un cerchio rosso, il tecnico di spalle che guarda lo schermo della telecamera per la videoispezione. Scritte: «Non versare altra acqua.», «Chiama.», «Il prezzo lo senti prima.» Poi, di nuovo su fondo nero, la luce ambra si spegne, l’acqua scende girando e il lavabo resta vuoto e pulito. Scritte: «Spurghi a Milano.» e «Giorno e notte.» Alla fine il nome Emergenza Risolta e il numero 02 8088 9678. Lavabo e rubinetto sono modelli 3D; il tecnico è una fotografia reale."
-    },
-    "cambio-gomma-it": {
-      "w": 1280,
-      "h": 720,
-      "sound": false,
-      "captions": false,
-      "label": "Filmato: Cambio gomma",
-      "desc": "Animazione senza audio, 17 secondi. Su fondo nero, la ruota anteriore di un’auto grigia, con la pinza del freno rossa dietro i raggi: la gomma si sgonfia e l’auto si abbassa sul cerchio. Le frecce color ambra cominciano a lampeggiare. Scritte: «Gomma a terra.», poi «Quattro frecce. Giubbotto.» Il fondo diventa bianco: l’auto è sul cric, la ruota con la gomma a terra viene sfilata, per un momento si vedono il disco e la pinza rossa, poi viene montato il ruotino e i cinque dadi si avvitano. Scritte: «Ti raggiungiamo dove sei.», poi «Montiamo il tuo ruotino.» Poi, di nuovo su fondo nero, la chiave a croce stringe i dadi a stella, il cric scende, l’auto si appoggia sul ruotino e le frecce si spengono. Scritte: «Cambio gomma a Milano.» e «Giorno e notte.» Alla fine il nome Emergenza Risolta e il numero 02 8088 9678. Tutto è modellato in 3D."
     },
     "disinfestazione-it": {
       "w": 1280,

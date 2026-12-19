@@ -48,26 +48,25 @@ const LD = {
 };
 const COMUNI = require('./comuni.json');
 
-/* {SERVICE_CARDS}: the nine trades of the home page, as cards (photo, icon and name, line, Chiama, Vedi il servizio).
-   Ozone and video assistance have their own sections (2026-12-09). Nine cards: 3 × 3 on wide screens. */
+/* {SERVICE_CARDS}: the eight trades of the home page, as cards (photo, icon and name, line, Chiama, Vedi il servizio).
+   Ozone and video assistance have their own sections (2026-12-09). Eight cards: 4 × 2 on wide screens, 2 × 4 on phones. */
 const HOME_CARDS = [
   { href: 'servizi/idraulico/', n: 'real-idraulico-sifone', title: 'Idraulico', sub: 'Perdite, tubi rotti, scarichi intasati', icon: 'drop' },
   { href: 'servizi/elettricista/', n: 'real-elettricista-quadro', title: 'Elettricista', sub: 'Manca la corrente, salta il salvavita, cortocircuiti', icon: 'lightning' },
   { href: 'servizi/fabbro-serramenti/', n: 'real-fabbro-cilindro', title: 'Fabbro e serramenti', sub: 'Chiuso fuori, serrature e serrande bloccate', icon: 'key' },
   { href: 'servizi/spurghi/', n: 'real-spurghi-cucina', title: 'Spurghi', sub: 'Fosse piene, scarichi lenti, cattivo odore dai pozzetti', icon: 'toilet' },
-  { href: 'servizi/cambio-gomma/', n: 'svc-cambio-gomma-v5-ai', title: 'Cambio gomma', sub: 'Gomma forata: montiamo il tuo ruotino', icon: 'tire' },
+  { href: 'servizi/sgombero/', n: 'svc-sgombero-v4-ai', title: 'Sgombero', sub: 'Case, cantine, uffici: sopralluogo e preventivo', icon: 'package', pos: '50% 50%' },
   { href: 'servizi/disinfestazione/', n: 'real-ozono-generatore', title: 'Disinfestazione', sub: 'Vespe, topi, blatte, cimici dei letti', icon: 'bug' },
   { href: 'servizi/climatizzazione/', n: 'svc-climatizzazione-v4-ai', title: 'Climatizzazione', sub: 'Non raffredda, perde acqua, ricarica gas, installazione', icon: 'snowflake', pos: '100% 50%' },
   { href: 'servizi/carpenteria-metallica/', n: 'svc-carpenteria-metallica-v4-ai', title: 'Carpenteria metallica', sub: 'Cancelli, inferriate, ringhiere, saldature', icon: 'hammer' },
-  { href: 'servizi/sgombero/', n: 'svc-sgombero-v4-ai', title: 'Sgombero', sub: 'Case, cantine, uffici: sopralluogo e preventivo', icon: 'package', pos: '50% 50%' },
 ];
 
 const pages = [];
 let notFound = null;
 pages.push({
   slug: '',
-  title: "Pronto intervento a Milano, 24 ore su 24: nove mestieri, un numero | Emergenza Risolta",
-  desc: "Idraulico, elettricista, fabbro, spurghi e altri cinque mestieri a Milano e provincia, giorno e notte. Uscita a prezzo fisso da € 61,00 IVA inclusa, prezzo del lavoro detto prima di iniziare, fattura sempre.",
+  title: "Pronto intervento a Milano, 24 ore su 24: otto mestieri, un numero | Emergenza Risolta",
+  desc: "Idraulico, elettricista, fabbro, spurghi e altri quattro mestieri a Milano e provincia, giorno e notte. Uscita a prezzo fisso da € 61,00 IVA inclusa, prezzo del lavoro detto prima di iniziare, fattura sempre.",
   wa: WA_HOME, noindex: false, ld: LD,
   /* {HERO_FILM}: the brand film in the first screen of content/home.html */
   html: relink(fs.readFileSync(path.join(__dirname, 'home.html'), 'utf8').replace(
@@ -296,12 +295,12 @@ const urgent = TRADES.filter(t => !t.bookable), bookable = TRADES.filter(t => t.
 /* The original site has two pages here and both are kept at their addresses:
    /servizi (the list of trades) and /pronto-intervento (what to do right now). */
 page({
-  dir: 'servizi', title: 'Servizi di pronto intervento a Milano: nove mestieri, un numero',
-  desc: 'Idraulico, elettricista, fabbro, spurghi, cambio gomma, disinfestazione, climatizzazione, carpenteria metallica e sgombero a Milano e provincia. Un numero solo, 24 ore su 24.',
+  dir: 'servizi', title: 'Servizi di pronto intervento a Milano: otto mestieri, un numero',
+  desc: 'Idraulico, elettricista, fabbro, spurghi, disinfestazione, climatizzazione, carpenteria metallica e sgombero a Milano e provincia. Un numero solo, 24 ore su 24.',
   main: `
   ${crumbs([['Home', ''], ['Servizi']])}
 
-  ${hero({ photo: 'servizi-hero-ai', h1: 'Servizi di pronto intervento a Milano: nove mestieri, un numero.', lead: 'Scegli il mestiere, oppure chiama e dicci cosa è successo: il tecnico giusto lo troviamo noi.', actions: `${callBtn(true)}\n        ${waBtn()}`, fee: feeNow('Il prezzo del lavoro lo senti sul posto, prima di iniziare.') })}
+  ${hero({ photo: 'servizi-hero-ai', h1: 'Servizi di pronto intervento a Milano: otto mestieri, un numero.', lead: 'Scegli il mestiere, oppure chiama e dicci cosa è successo: il tecnico giusto lo troviamo noi.', actions: `${callBtn(true)}\n        ${waBtn()}`, fee: feeNow('Il prezzo del lavoro lo senti sul posto, prima di iniziare.') })}
 
   <section class="section" id="mestieri" aria-labelledby="h-urgent">
     <div class="wrap">
@@ -328,7 +327,7 @@ ${bookable.map(t => '        ' + tradeRowPic(t)).join('\n')}
   ${O.ozonePromo()}
 
   ${section('emergenza', 'È un’emergenza? Chiama adesso.', `<div class="prose" style="margin-top: var(--s4)">
-        <p>Risponde una persona, anche di notte. Mentre aspetti il tecnico, guarda <a href="pronto-intervento/">cosa fare subito</a> per acqua, corrente, porte, scarichi, gomme e vespe.</p>
+        <p>Risponde una persona, anche di notte. Mentre aspetti il tecnico, guarda <a href="pronto-intervento/">cosa fare subito</a> per acqua, corrente, porte, scarichi e vespe.</p>
       </div>
       <div class="actions" style="margin-top: var(--s5)">${callBtn()}</div>`)}
 
@@ -341,11 +340,11 @@ ${bookable.map(t => '        ' + tradeRowPic(t)).join('\n')}
 
 page({
   dir: 'pronto-intervento', title: 'Un’emergenza a Milano? Ecco cosa fare subito',
-  desc: 'Perdita d’acqua, blackout, porta bloccata, scarico intasato, gomma forata, vespe: cosa fare mentre aspetti il tecnico. Pronto intervento a Milano e provincia, 24 ore su 24.',
+  desc: 'Perdita d’acqua, blackout, porta bloccata, scarico intasato, vespe: cosa fare mentre aspetti il tecnico. Pronto intervento a Milano e provincia, 24 ore su 24.',
   main: `
   ${crumbs([['Home', ''], ['Pronto intervento']])}
 
-  ${hero({ photo: 'home-night-portrait-v4-ai', h1: 'Un’emergenza? Ecco cosa fare subito.', lead: 'Acqua, corrente, porte, scarichi, gomme, vespe: trova il tuo problema e guarda cosa fare mentre aspetti.', actions: `${callBtn(true)}\n        ${waBtn()}`, fee: feeNow('Il prezzo del lavoro lo senti sul posto, prima di iniziare.') })}
+  ${hero({ photo: 'home-night-portrait-v4-ai', h1: 'Un’emergenza? Ecco cosa fare subito.', lead: 'Acqua, corrente, porte, scarichi, vespe: trova il tuo problema e guarda cosa fare mentre aspetti.', actions: `${callBtn(true)}\n        ${waBtn()}`, fee: feeNow('Il prezzo del lavoro lo senti sul posto, prima di iniziare.') })}
 
   ${O.emergencyGuide()}
 
@@ -450,12 +449,12 @@ ${comuniList}
 
 /* ---------- company (Document) ---------- */
 page({
-  dir: 'chi-siamo', title: 'Chi siamo: un’impresa sola per nove mestieri, a Milano e provincia',
-  desc: 'Emergenza Risolta: un’unica impresa per nove mestieri del pronto intervento a Milano e provincia. Ragione sociale, partita IVA, sede.',
+  dir: 'chi-siamo', title: 'Chi siamo: un’impresa sola per otto mestieri, a Milano e provincia',
+  desc: 'Emergenza Risolta: un’unica impresa per otto mestieri del pronto intervento a Milano e provincia. Ragione sociale, partita IVA, sede.',
   main: `
   ${crumbs([['Home', ''], ['Chi siamo']])}
 
-  ${hero({ photo: 'real-idraulico-radiatore', h1: 'Un’impresa sola per nove mestieri, a Milano e provincia.', lead: 'Un’unica impresa per nove mestieri del pronto intervento: un numero da chiamare, a Milano e provincia.' })}
+  ${hero({ photo: 'real-idraulico-radiatore', h1: 'Un’impresa sola per otto mestieri, a Milano e provincia.', lead: 'Un’unica impresa per otto mestieri del pronto intervento: un numero da chiamare, a Milano e provincia.' })}
 
   ${O.chiSiamoWhy()}
 
@@ -510,7 +509,7 @@ const fText = (id, label, { hint, required, error, type = 'text', auto, opt } = 
           <input class="input" id="${id}" name="${id}" type="${type}"${auto ? ` autocomplete="${auto}"` : ''}${hint ? ` aria-describedby="${id}-hint"` : ''}${required ? ` required data-error="${error}"` : ''}>
           ${required ? `<span class="field-error">${error}</span>` : ''}
         </div>`;
-const serviceOptions = ['Idraulico', 'Elettricista', 'Fabbro e serramenti', 'Spurghi', 'Climatizzazione', 'Carpenteria metallica', 'Cambio gomma', 'Disinfestazione', 'Sgombero', 'Sanificazione a ozono', 'Videoassistenza', 'Non so / altro'];
+const serviceOptions = ['Idraulico', 'Elettricista', 'Fabbro e serramenti', 'Spurghi', 'Climatizzazione', 'Carpenteria metallica', 'Disinfestazione', 'Sgombero', 'Sanificazione a ozono', 'Videoassistenza', 'Non so / altro'];
 O.useForms({ fText, formShell, privacyCheck });
 
 /* ---------- contact (Document + F1) ---------- */
@@ -712,7 +711,7 @@ page({
 });
 
 /* ---------- careers (Request) ---------- */
-const roles = ['Idraulico', 'Elettricista', 'Fabbro', 'Tecnico spurghi', 'Tecnico climatizzazione', 'Saldatore o carpentiere metallico', 'Operatore cambio gomma', 'Disinfestatore', 'Operatore sgomberi', 'Altre figure tecniche'];
+const roles = ['Idraulico', 'Elettricista', 'Fabbro', 'Tecnico spurghi', 'Tecnico climatizzazione', 'Saldatore o carpentiere metallico', 'Disinfestatore', 'Operatore sgomberi', 'Altre figure tecniche'];
 page({
   dir: 'lavora-con-noi', title: 'Lavora con noi: cerchiamo tecnici a Milano',
   desc: 'Cerchiamo idraulici, elettricisti, fabbri e altri tecnici per il pronto intervento a Milano e provincia. Candidati in pochi minuti.',
@@ -802,7 +801,7 @@ page({
 
   <section class="section" aria-labelledby="h-all">
     <div class="wrap">
-      <h2 id="h-all" class="group-title">I nove mestieri</h2>
+      <h2 id="h-all" class="group-title">Gli otto mestieri</h2>
       <ul class="rows two">
 ${TRADES.map(t => '        ' + tradeRow(t)).join('\n')}
       </ul>
@@ -814,7 +813,7 @@ ${TRADES.map(t => '        ' + tradeRow(t)).join('\n')}
 let AUTO_PAGE;
 /* ---------- Apertura auto (2026-12-09): the original site's tenth service page, at its own address.
    Its facts are the original site's: no forced entry, documents checked before the car is handed back,
-   a new key from the dealer, the roadside service on motorways and ring roads. Not one of the nine trades. ---------- */
+   a new key from the dealer, the roadside service on motorways and ring roads. Not one of the eight trades. ---------- */
 {
   const AUTO = {
     name: 'Apertura auto',
@@ -851,7 +850,7 @@ let AUTO_PAGE;
     main: `
   ${crumbs([['Home', ''], ['Servizi', 'servizi/'], [AUTO.name]])}
 
-  ${hero({ h1: 'Apertura auto a Milano, giorno e notte.', lead: 'Chiavi chiuse in macchina, perse o nel bagagliaio? Ti raggiungiamo dove si trova l’auto, in strada, nei parcheggi e nei garage, e la apriamo senza forzarla. Il prezzo del lavoro lo senti sul posto, prima di iniziare.', actions: `${callBtn(true)}\n        ${waBtn('Manda la posizione su WhatsApp')}`, fee: feeNow('Vale per Milano e tutta la provincia.'), media: `<figure class="hero-photo">${M.img(M.HERO['cambio-gomma'], { eager: true, alt: 'Un tecnico di Emergenza Risolta al lavoro su un’auto ferma a bordo strada' })}</figure>` })}
+  ${hero({ h1: 'Apertura auto a Milano, giorno e notte.', lead: 'Chiavi chiuse in macchina, perse o nel bagagliaio? Ti raggiungiamo dove si trova l’auto, in strada, nei parcheggi e nei garage, e la apriamo senza forzarla. Il prezzo del lavoro lo senti sul posto, prima di iniziare.', actions: `${callBtn(true)}\n        ${waBtn('Manda la posizione su WhatsApp')}`, fee: feeNow('Vale per Milano e tutta la provincia.'), media: `<figure class="hero-photo">${M.img('svc-apertura-auto-v1-ai', { eager: true })}</figure>` })}
 
   ${section('now', 'Mentre aspetti, tre cose.', `<ol class="step-cards">
         <li><span class="step-pic">${P.picto('chiami-scrivi')}</span><span class="step-no" aria-hidden="true">1</span><p>Non rompere il vetro e non forzare la portiera: il danno costa più dell’apertura.</p></li>

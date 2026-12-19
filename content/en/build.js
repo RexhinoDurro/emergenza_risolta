@@ -22,7 +22,6 @@ const EN = {
   'servizi/spurghi': 'en/services/drain-cleaning',
   'servizi/climatizzazione': 'en/services/air-conditioning',
   'servizi/carpenteria-metallica': 'en/services/metalwork-welding',
-  'servizi/cambio-gomma': 'en/services/tyre-change',
   'servizi/sanificazione-disinfestazione': 'en/services/pest-control',
   'servizi/sgombero': 'en/services/property-clearance',
   'servizi/apertura-auto': 'en/services/car-unlocking',

@@ -966,7 +966,7 @@ main:has(> .closing:last-child) + .footer { margin-top: 0; border-top: 1px solid
 
 /* (the icon chips are styled at the end of this file: "Icons, third pass") */
 
-/* ---------- the first screen's headline (2026-12-09): "Nove mestieri, un numero." and, on its own line,
+/* ---------- the first screen's headline (2026-12-09): "Otto mestieri, un numero." and, on its own line,
    "Sempre disponibili." in the red of the logo, upright and heavier, with a short red rule under it ---------- */
 .h1-strong { display: block; margin-top: 0.12em; color: var(--red-on-black); font-weight: 800; font-style: normal; }
 .h1-strong::after { content: ""; display: block; width: 72px; height: 6px; margin-top: var(--s3); background: var(--red-on-black); transform: skewX(-12deg); }
@@ -1066,7 +1066,7 @@ main:has(.closing) + .footer { margin-top: 0; border-top: 1px solid #2C2C2C; }
 .ic:has(> .ph-lightning), .ic:has(> .ph-user) { --c: #C26401; --cb: #FDD663; }
 .ic:has(> .ph-key), .ic:has(> .ph-garage), .ic:has(> .ph-question), .ic:has(> .ph-newspaper), .ic:has(> .ph-image) { --c: #5F6368; --cb: #DADCE0; }
 .ic:has(> .ph-toilet), .ic:has(> .ph-truck), .ic:has(> .ph-tag), .ic:has(> .ph-shield-check), .ic:has(> .ph-seal-check) { --c: #188038; --cb: #81C995; }
-.ic:has(> .ph-tire), .ic:has(> .ph-phone-call), .ic:has(> .ph-hand-heart) { --c: #8430CE; --cb: #C58AF9; }
+.ic:has(> .ph-phone-call), .ic:has(> .ph-hand-heart) { --c: #8430CE; --cb: #C58AF9; }
 .ic:has(> .ph-bug) { --c: #C5530A; --cb: #FCAD70; }
 .ic:has(> .ph-snowflake), .ic:has(> .ph-clock) { --c: #0B7D8C; --cb: #78D9EC; }
 .ic:has(> .ph-hammer) { --c: #546E7A; --cb: #B0BEC5; }
@@ -1075,9 +1075,8 @@ main:has(.closing) + .footer { margin-top: 0; border-top: 1px solid #2C2C2C; }
 .ic:has(> .ph-video-camera) { --c: #C2185B; --cb: #FF8BCB; }
 .ic:has(> .ph-first-aid), .ic:has(> .ph-map-pin) { --c: #C5221F; --cb: #F28B82; }
 
-/* ---------- the nine trades (third pass): borderless cards, the photo with round corners, the icon next to the
-   name, one line, then Chiama and "Vedi il servizio". 3 × 3 from 600 px; on phones two columns and the ninth
-   card across both, so no slot is empty. ---------- */
+/* ---------- the eight trades (third pass; eight since 19 December 2026): borderless cards, the photo with round corners, the icon next to the
+   name, one line, then Chiama and "Vedi il servizio". Two columns, four from 900 px, so no slot is empty. ---------- */
 .svc-cards { gap: var(--s6) var(--s4); }
 .svc-card, .svc-card-ask { background: none; border: 0; border-radius: 0; overflow: visible; }
 .svc-main { padding-bottom: 0; gap: var(--s2); }
@@ -1092,12 +1091,10 @@ main:has(.closing) + .footer { margin-top: 0; border-top: 1px solid #2C2C2C; }
 .svc-foot .more { margin: 0; padding: 0; min-height: 44px; display: inline-flex; align-items: center; gap: 2px; font-size: var(--fs-small); font-weight: 700; color: var(--ink); text-decoration: underline; text-underline-offset: 0.2em; }
 .svc-card:hover, .svc-card:focus-within { border-color: transparent; }
 @media (max-width: 599.98px) {
-  .svc-cards > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
-  .svc-cards > li:last-child:nth-child(odd) .shot { aspect-ratio: 16 / 9; }
   .svc-foot .svc-act { flex: 1 1 100%; }
 }
-@media (min-width: 600px) { .svc-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s7) var(--s5); } }
-@media (min-width: 900px) { .svc-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 600px) { .svc-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s7) var(--s5); } }
+@media (min-width: 900px) { .svc-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
 /* ---------- Videoassistenza (2026-12-09): a full-width split, the picture to the edge on the left, the words with
    room on the right; stacked on phones ---------- */

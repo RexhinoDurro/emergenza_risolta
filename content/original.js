@@ -51,12 +51,6 @@ const WORK = {
     ],
     wait: 'Tieni lontane persone e bambini da una struttura instabile e non provare a saldarla o forzarla. Mandaci una foto su WhatsApp.'
   },
-  'cambio-gomma': {
-    film: 'Animazione senza audio, 12 secondi. Di notte, un’auto ferma a lato della strada con una gomma a terra e le quattro frecce accese. Arriva il tecnico con la cassetta degli attrezzi. Apre il bagagliaio e prende il ruotino di scorta dell’auto, alza la macchina con il cric, toglie la ruota a terra, monta il ruotino e stringe i bulloni. L’auto torna giù, le frecce si spengono e la ruota bucata va nel bagagliaio. Il tecnico si alza e fa un passo indietro. Risolto.',
-    shots: [['Si allentano i dadi della ruota.', true], ['Gli attrezzi per il cambio ruota.', true]],
-    scope: ['Sostituzione della ruota, usando solo il ruotino di proprietà del cliente', 'Non vendiamo e non forniamo ruote'],
-    wait: 'Fermati in un punto sicuro, accendi le quattro frecce e indossa il giubbotto catarifrangente prima di scendere.'
-  },
   disinfestazione: {
     film: 'Animazione senza audio, 12 secondi. In una cucina, di giorno, una fila di formiche entra da una fessura vicino alla finestra e attraversa le piastrelle fino al cesto della frutta. Arriva il tecnico con la cassetta degli attrezzi, indossa la mascherina e con uno spruzzino tratta il punto da cui entrano e tutta la fila, con una nebbia leggera. Le formiche non ci sono più. Il tecnico toglie la mascherina e fa un passo indietro. Risolto.',
     shots: [['Sanificazione all’ozono: tuta, mascherina e guanti.', false], ['Postazioni di controllo lungo la parete.', true]],
@@ -78,7 +72,6 @@ const EMERGENCIES = [
   ['corrente', 'Blackout, salvavita e cortocircuiti', ['Non toccare il quadro se è bagnato.', 'Non toccare prese, fili o apparecchi danneggiati.', 'Se senti odore di bruciato o vedi fumo, esci di casa e chiama il <a href="tel:112">112</a>.'], 'elettricista', 'Vai all’elettricista'],
   ['porte', 'Chiuso fuori o serratura bloccata', ['Non forzare la porta né la serratura.', 'Se in casa c’è una persona in difficoltà o hai lasciato qualcosa sul fuoco, chiama subito il <a href="tel:112">112</a>.'], 'fabbro-serramenti', 'Vai al fabbro'],
   ['scarichi', 'Scarichi intasati e fosse piene', ['Non usare i servizi e non aprire tu il pozzetto.', 'Tieni lontani bambini e animali dal pozzetto.'], 'spurghi', 'Vai agli spurghi'],
-  ['gomma', 'Gomma forata', ['Fermati in un punto sicuro e accendi le quattro frecce.', 'Indossa il giubbotto catarifrangente prima di scendere.'], 'cambio-gomma', 'Vai al cambio gomma'],
   ['insetti', 'Vespe, calabroni e insetti', ['Tieni lontani bambini e animali.', 'Se è un nido di vespe o calabroni, non avvicinarti.'], 'disinfestazione', 'Vai alla disinfestazione']
 ];
 
@@ -210,7 +203,7 @@ ${EMERGENCIES.map(([id, title, tips, slug, link]) => `        <div id="${id}"><h
 
   ${section('rules', 'Come lavoriamo.', `${titled([
     ['Un solo numero', 'Qualunque sia il problema, chiami lo stesso numero. Se non sai quale mestiere ti serve, ce lo racconti e ci pensiamo noi.', 'phone-call'],
-    ['24 ore su 24', 'Il pronto intervento è attivo giorno e notte, 7 giorni su 7, per tutti e nove i mestieri.', 'clock'],
+    ['24 ore su 24', 'Il pronto intervento è attivo giorno e notte, 7 giorni su 7, per tutti gli otto mestieri.', 'clock'],
     ['Prezzi detti prima', 'L’uscita del tecnico ha un costo fisso in base alla fascia oraria, pubblicato sul sito. Il prezzo del lavoro te lo diamo sul posto, dopo aver visto cosa c’è da fare e prima di iniziare: decidi tu. <a href="prezzi/">Vedi il diritto di chiamata</a>.', 'tag'],
     ['Milano e provincia', 'Lavoriamo a Milano e in tutta la provincia: chiamaci e ti diciamo subito se arriviamo da te.', 'map-pin']
   ])}
@@ -331,9 +324,9 @@ ${EMERGENCIES.map(([id, title, tips, slug, link]) => `        <div id="${id}"><h
   ${section('dopo', 'Cosa succede dopo.', ul(['Ti richiamiamo per fissare giorno e ora della videochiamata.', 'Prima della videochiamata ti diciamo se ha un costo e quanto.', 'All’ora fissata il tecnico ti chiama in video.']))}`,
 
     /* ---- careers ---- */
-    lavoraRoles: () => section('who', 'Chi cerchiamo: nove mestieri, una sola squadra.', `${titled([
+    lavoraRoles: () => section('who', 'Chi cerchiamo: otto mestieri, una sola squadra.', `${titled([
       ['Idraulica', 'Idraulico', 'drop'], ['Elettricista', 'Elettricista', 'lightning'], ['Fabbro e serramenti', 'Fabbro', 'key'], ['Spurghi', 'Tecnico spurghi', 'toilet'], ['Climatizzazione', 'Tecnico climatizzazione', 'snowflake'],
-      ['Carpenteria metallica', 'Saldatore · Carpentiere metallico · Artigiano lavorazioni su misura', 'hammer'], ['Cambio gomma', 'Operatore cambio gomma', 'tire'], ['Disinfestazione e sanificazione', 'Disinfestatore', 'bug'], ['Sgombero completo', 'Operatore sgomberi', 'package']
+      ['Carpenteria metallica', 'Saldatore · Carpentiere metallico · Artigiano lavorazioni su misura', 'hammer'], ['Disinfestazione e sanificazione', 'Disinfestatore', 'bug'], ['Sgombero completo', 'Operatore sgomberi', 'package']
     ])}
       <p class="measure" style="margin-top: var(--s4)"><a href="#candidatura">Candidati</a>: puoi scegliere più di un mestiere.</p>`),
     lavoraAfter: () => `${section('faq', 'Domande sulla candidatura', faq([
