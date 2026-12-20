@@ -22,6 +22,10 @@ const FILES = ['/emergenza-risolta.vcf', '/emergenza-risolta.vcf?lang=en',
   ...['attestato-corso-ozono-iwm-2026-04-03', 'validazioni-scientifiche-ozono'].flatMap(n => [`/documenti/ozono/${n}.pdf`, `/documenti/ozono/${n}.jpg`]),
   '/robots.txt', '/sitemap.xml'];
 
+/* Old addresses that still answer 200 but are kept out of Google until they have their content (SEO audit,
+   2026-12-20; NOINDEX in content/generate.js): their forms send nothing yet. Take one out of both lists to index it again. */
+const HELD = ['/news', '/en/news', '/recensioni', '/en/reviews'];
+
 /* Deliberate redirects: [from, to]. None of the 46 is here: they all answer 200 themselves. */
 const REDIRECTS = [
   ['/servizi/cambio-gomma', '/servizi'],
@@ -49,7 +53,8 @@ async function run(base, bridge) {
       const html = await r.text();
       const canonical = (/<link rel="canonical" href="([^"]+)"/.exec(html) || [])[1] || '';
       check(canonical.startsWith(ORIGIN), `${p}: canonical is "${canonical}"`);
-      check(!/<meta name="robots"[^>]*noindex/.test(html), `${p}: the page itself says noindex`);
+      const held = HELD.includes(p);
+      check(/<meta name="robots"[^>]*noindex/.test(html) === held, held ? `${p}: must say noindex (HELD)` : `${p}: the page itself says noindex`);
       check(!html.includes('direktmarketing.dev'), `${p}: names the preview address`);
     } else if (p === '/sitemap.xml') {
       const xml = await r.text();
@@ -57,7 +62,10 @@ async function run(base, bridge) {
       check(listed.length > 40 && listed.every(u => u.startsWith(ORIGIN)), 'sitemap: every address is on ' + ORIGIN);
       check(!listed.some(u => u.includes('/lp/')), 'sitemap: no landing page');
       const moved = { '/sanificazione-ozono': '/servizi/sanificazione-disinfestazione/sanificazione-ozono', '/servizi/disinfestazione': '/servizi/sanificazione-disinfestazione' };
-      for (const o of OLD) check(listed.some(u => new URL(u).pathname === (moved[o] || o)), `sitemap: ${o} is missing`);
+      for (const o of OLD) {
+        const there = listed.some(u => new URL(u).pathname === (moved[o] || o));
+        check(there !== HELD.includes(o), there ? `sitemap: ${o} is listed but held out of Google` : `sitemap: ${o} is missing`);
+      }
     } else if (p === '/robots.txt') {
       const text = await r.text();
       check(text.includes(`${ORIGIN}/sitemap.xml`) && !/Disallow: \S/.test(text), 'robots.txt: open, with the sitemap');

@@ -13,7 +13,7 @@ export default function Header({ lang = 'it', alt }) {
       <div className="wrap">
         {/* The two logos together: the client's round badge and the long logo, upright (2026-12-09). */}
         <a className="logo" href={en ? '/en' : '/'} aria-label="Emergenza Risolta, home" translate="no">
-          <img className="badge" src="/assets/brand/logo-badge.png" alt="" width="320" height="320" />
+          <img className="badge" src="/assets/brand/logo-badge-204.webp" alt="" width="204" height="204" />
           <img className="long" src="/assets/brand/logo-long-upright-on-dark.svg" alt="" width="312" height="126" />
         </a>
 

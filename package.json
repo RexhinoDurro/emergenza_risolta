@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "generate": "node scripts/copy-vendor.js && node scripts/photo-sizes.js && node content/generate.js",
+    "generate": "node scripts/copy-vendor.js && node scripts/photo-sizes.js && node content/generate.js && node scripts/icons.js",
     "predev": "npm run generate",
     "dev": "next dev",
     "prebuild": "npm run generate",
@@ -13,7 +13,7 @@
     "test:addresses": "node scripts/test-addresses.js"
   },
   "dependencies": {
-    "@phosphor-icons/web": "^2.1.1",
+    "@phosphor-icons/core": "^2.1.1",
     "maplibre-gl": "^6.21.0",
     "next": "^16.5.0",
     "react": "^19.3.1",

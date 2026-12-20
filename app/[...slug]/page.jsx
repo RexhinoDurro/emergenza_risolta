@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation';
+import { ldScript } from '@/lib/blog';
 import SiteShell from '@/components/SiteShell';
 import { getPage, pageMetadata, pages } from '@/lib/site';
 
@@ -23,7 +24,7 @@ export default async function ContentPage({ params }) {
   return (
     <>
       {[].concat(page.ld ?? []).map((item, index) => (
-        <script key={index} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(item).replace(/</g, '\\u003c') }} />
+        <script key={index} type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldScript(item) }} />
       ))}
       <SiteShell page={page} />
     </>
