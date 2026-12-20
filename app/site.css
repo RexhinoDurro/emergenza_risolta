@@ -648,8 +648,8 @@ figcaption { font-size: var(--fs-small); color: var(--muted); margin-top: var(--
 .hero-photo img { aspect-ratio: 3 / 2; object-fit: cover; }
 .pair { display: grid; gap: var(--s5); margin-top: var(--s5); }
 img.doc { width: 100%; max-width: 20rem; height: auto; border: 1px solid var(--line); margin-top: var(--s2); }
-.rows a.has-thumb { grid-template-columns: 64px minmax(0, 1fr) auto; column-gap: var(--s4); }
-.rows .thumb { grid-column: 1; grid-row: 1 / span 2; width: 64px; height: 64px; object-fit: cover; border-radius: var(--radius); }
+.rows a.has-thumb { grid-template-columns: 88px minmax(0, 1fr) auto; column-gap: var(--s4); }
+.rows .thumb { grid-column: 1; grid-row: 1 / span 2; width: 88px; height: 66px; object-fit: cover; border-radius: var(--radius); }
 .rows .has-thumb .what, .rows .has-thumb .who { grid-column: 2; }
 .rows .has-thumb .ph { grid-column: 3; }
 @media (min-width: 600px) {
@@ -1353,7 +1353,6 @@ main:has(.closing) + .footer { margin-top: 0; border-top: 1px solid #2C2C2C; }
 }
 
 /* 3. Cases: quiet icons, so the red of "Chiama" is the only colour; two columns on wide screens */
-.lp-hero ~ .section .rows a.case .ic.ic { --c: #3C4043; }
 .lp-hero ~ .section .case-one { margin-top: var(--s5); }
 @media (min-width: 900px) {
   .lp-hero ~ .section .case-one { max-width: none; }
@@ -1472,14 +1471,16 @@ main:has(.closing) + .footer { margin-top: 0; border-top: 1px solid #2C2C2C; }
 
 /* "Cosa vedi? Tocca il tuo caso.": the row is the action. Red calls, WhatsApp takes a photo. */
 .cases { margin-top: var(--s5); }
-.rows a.case { grid-template-columns: 48px minmax(0, 1fr) auto; padding-right: 0; }
-.rows a.case .ic.ic { --c: #C5530A; grid-column: 1; grid-row: 1 / span 2; }
-.rows a.case .what { grid-column: 2; align-self: end; }
-.rows a.case .tell { grid-column: 2; align-self: start; font-size: var(--fs-small); }
-.case .act { grid-column: 3; grid-row: 1 / span 2; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 104px; min-height: 48px; padding-inline: var(--s3); border: 2px solid var(--ink); border-radius: var(--radius); font-family: var(--display); font-weight: 700; font-size: 1.125rem; }
+/* No icon in a case row (20 December 2026): the words, then a button that says what it does. */
+.rows a.case { grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s4); padding-right: 0; }
+.rows a.case .what { grid-column: 1; align-self: end; }
+.rows a.case .tell { grid-column: 1; align-self: start; font-size: var(--fs-small); }
+.rows a.case.has-thumb { grid-template-columns: 88px minmax(0, 1fr) auto; }
+.rows a.case.has-thumb .what, .rows a.case.has-thumb .tell { grid-column: 2; }
+.rows a.case.has-thumb .act { grid-column: 3; }
+.case .act { grid-column: 2; grid-row: 1 / span 2; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 104px; white-space: nowrap; min-height: 48px; padding-inline: var(--s3); border: 2px solid var(--ink); border-radius: var(--radius); font-family: var(--display); font-weight: 700; font-size: 1.125rem; }
 .case .act-call { background: var(--red); border-color: var(--red); color: #fff; }
 .case:hover .act-call { background: var(--red-pressed); border-color: var(--red-pressed); }
-.rows .case .act .ph, .rows .case:hover .act .ph { grid-column: auto; grid-row: auto; font-size: 1.25rem; color: inherit; transform: none; }
 .case-groups h3 { font-size: var(--fs-lead); }
 .case-one .cases, .case-groups > div + div .cases { margin-top: 0; }
 @media (max-width: 899px) {

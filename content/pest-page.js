@@ -124,26 +124,31 @@ module.exports = ({ M, P, hero, section, band, warning, faq, feeTable, callBtn, 
   /* The questions the page still has to answer: the price has its own section. */
   const questions = t => t.faq.filter(([, a]) => a !== 'PRICE');
 
-  const caseRow = ([ic, what, tell, how]) => {
+  /* No icons in the case rows (the client, 20 December 2026): the words, and a button that says what it does.
+     The first item of each case (an icon name) is no longer drawn. A case with its own photo
+     (public/assets/photos/caso-<slug>-<n>.webp, n counted from 1 in CASES) shows it at the start of the row. */
+  const caseRow = (c, slug) => {
+    const [, what, tell, how] = c;
     const call = how === 'chiama';
     const href = call ? 'tel:+390280889678' : waUrl(`Ciao, ho questo problema: ${what}. Zona: …`);
-    return `<li><a class="case" href="${href}">${M.ic(ic)}<span class="what">${what}</span><span class="tell">${tell}</span><span class="act ${call ? 'act-call' : 'act-photo'}">${icon(call ? 'phone' : 'whatsapp-logo')}${call ? 'Chiama' : 'Foto'}</span></a></li>`;
+    const pic = slug && M.pick(`caso-${slug}-${CASES[slug].indexOf(c) + 1}`, '');
+    return `<li><a class="case${pic ? ' has-thumb' : ''}" href="${href}">${pic ? M.img(pic, { cls: 'thumb', alt: '' }) : ''}<span class="what">${what}</span><span class="tell">${tell}</span><span class="act ${call ? 'act-call' : 'act-photo'}">${call ? 'Chiama' : 'Manda la foto'}</span></a></li>`;
   };
-  const list = rows => `<ul class="rows cases">
-${rows.map(c => '          ' + caseRow(c)).join('\n')}
+  const list = (rows, slug) => `<ul class="rows cases">
+${rows.map(c => '          ' + caseRow(c, slug)).join('\n')}
         </ul>`;
   /* Side by side on wide screens: what to call for, what a photo is enough for. On phones one list: the buttons say it. */
-  const caseLists = all => {
+  const caseLists = (all, slug) => {
     const call = all.filter(c => c[3] === 'chiama'), foto = all.filter(c => c[3] === 'foto');
-    if (!call.length) return `<div class="case-one">${list(all)}</div>`;
+    if (!call.length) return `<div class="case-one">${list(all, slug)}</div>`;
     return `<div class="case-groups">
         <div><h3>Urgente: chiama</h3>
-        ${list(call)}</div>
+        ${list(call, slug)}</div>
         <div><h3>Può aspettare: basta una foto</h3>
-        ${list(foto)}</div>
+        ${list(foto, slug)}</div>
       </div>`;
   };
-  const cases = t => section('casi', CASES[t.slug].some(c => c[3] === 'chiama') ? 'Cosa vedi? Scegli il tuo caso.' : 'Cosa ti serve? Scegli il tuo caso.', `${caseLists(CASES[t.slug])}
+  const cases = t => section('casi', CASES[t.slug].some(c => c[3] === 'chiama') ? 'Cosa vedi? Scegli il tuo caso.' : 'Cosa ti serve? Scegli il tuo caso.', `${caseLists(CASES[t.slug], t.slug)}
       <p class="booked">Non trovi il tuo caso? Chiama, o <a href="{WA}">scrivici su WhatsApp</a>.${t.extraLink ? ` Vedi anche: <a href="${t.extraLink[0]}">${t.extraLink[1]}</a>.` : ''}</p>`);
 
   const price = t => band('prezzi', t.bookable ? t.priceH2 : 'Paghi l’uscita, da € 61 a € 122. Il lavoro solo se dici sì.', `<div class="price-grid">
@@ -197,7 +202,8 @@ ${t.steps.map((s, i) => `        <li><span class="step-pic">${P.picto((t.pictos 
       ${t.warning ? warning(t.warning) : ''}`);
   };
 
-  const row = s => `<li><a class="has-ic" href="${tradePath(bySlug[s])}/">${M.ic(M.TRADE_ICON[s] || 'wrench')}<span class="what">${bySlug[s].short || bySlug[s].name}</span><span class="who">${bySlug[s].typical}</span>${icon('caret-right')}</a></li>`;
+  /* Each service with its own photo, not an icon (20 December 2026). */
+  const row = s => `<li><a${M.HERO[s] ? ' class="has-thumb"' : ''} href="${tradePath(bySlug[s])}/">${M.HERO[s] ? M.img(M.HERO[s], { cls: 'thumb', alt: '' }) : ''}<span class="what">${bySlug[s].short || bySlug[s].name}</span><span class="who">${bySlug[s].typical}</span>${icon('caret-right')}</a></li>`;
   const others = t => section('altri', t.parent ? 'Hai visto altro?' : 'Serve un altro mestiere?', `<ul class="rows three">
 ${t.related.map(s => '        ' + row(s)).join('\n')}
       </ul>

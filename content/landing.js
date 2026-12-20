@@ -162,10 +162,10 @@ module.exports = function landingPages({ faq, M, P, T, TRADES, SUBS, AUTO, feeTa
   </section>`;
 
   /* A case is a link: it calls, or opens WhatsApp with the case already written. */
-  const caseRow = ([ic, what, tell, how]) => {
+  const caseRow = ([, what, tell, how]) => {
     const call = how === 'chiama';
     const href = call ? 'tel:+390280889678' : waUrl(`Ciao, ho bisogno di un intervento: ${what}. Zona: …`);
-    return `<li><a class="case" href="${href}">${M.ic(ic)}<span class="what">${what}</span><span class="tell">${tell}</span><span class="act ${call ? 'act-call' : 'act-photo'}">${icon(call ? 'phone' : 'whatsapp-logo')}${call ? 'Chiama' : 'Scrivi'}</span></a></li>`;
+    return `<li><a class="case" href="${href}"><span class="what">${what}</span><span class="tell">${tell}</span><span class="act ${call ? 'act-call' : 'act-photo'}">${call ? 'Chiama' : 'Scrivi'}</span></a></li>`;
   };
   const list = rows => `<ul class="rows cases">
 ${rows.map(c => '          ' + caseRow(c)).join('\n')}

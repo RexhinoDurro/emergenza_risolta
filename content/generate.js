@@ -194,10 +194,9 @@ const bySlug = Object.fromEntries(TRADES.concat(SUBS).map(t => [t.slug, t]));
 /* A trade's address: the nine trades under servizi/; the pest-control services under the hub (see GROUP) */
 const tradePath = t => moved(t.parent ? `servizi/${t.parent}/${t.slug}` : `servizi/${t.slug}`);
 const tradeRowPic = t => `<li><a class="has-thumb" href="${tradePath(t)}/">${M.img(M.HERO[t.slug], { cls: 'thumb', alt: '' })}<span class="what">${t.short || t.name}</span><span class="who">${t.typical}</span>${icon('caret-right')}</a></li>`;
-const tradeRowIc = t => `<li><a class="has-ic" href="${tradePath(t)}/">${M.ic(M.TRADE_ICON[t.slug])}<span class="what">${t.short || t.name}</span><span class="who">${t.typical}</span>${icon('caret-right')}</a></li>`;
-const tradeRow = t => `<li><a class="has-ic" href="servizi/${t.slug}/">${M.ic(M.TRADE_ICON[t.slug] || 'wrench')}<span class="what">${t.short || t.name}</span><span class="who">${t.typical}</span>${icon('caret-right')}</a></li>`;
 /* The hub's ten services, in this order: the nine pest-control pages, then the ozone page (on appointment). */
-const GROUP_ROWS = SUBS.map(tradeRowIc).concat(`<li><a class="has-ic" href="${OZONE}/">${M.ic('wind')}<span class="what">Sanificazione a ozono</span><span class="who">Case, uffici e veicoli, su appuntamento</span>${icon('caret-right')}</a></li>`);
+/* The services of the hub with their own photos, not icons (20 December 2026). */
+const GROUP_ROWS = SUBS.map(tradeRowPic).concat(`<li><a class="has-thumb" href="${OZONE}/">${M.img(M.pick('ozono-avvio-ai', 'real-ozono-generatore'), { cls: 'thumb', alt: '' })}<span class="what">Sanificazione a ozono</span><span class="who">Case, uffici e veicoli, su appuntamento</span>${icon('caret-right')}</a></li>`);
 const X = require('./extra.js')({ section, band, faq, feeTable, townSearch, callBtn, T, TRADES });
 const O = require('./original.js')({ M, section, band, faq, feeTable, callBtn, waBtn, warning, T, facts, TRADES });
 
@@ -695,7 +694,7 @@ page({
   <!-- 8. Insects or rodents: the pest-control pages of the same hub -->
   ${section('disinfestazione', 'Insetti o topi? Serve la disinfestazione.', `<p class="measure" style="margin-top: var(--s3)">Per ogni tipo di infestazione usiamo il trattamento professionale adatto.</p>
       <ul class="rows two" style="margin-top: var(--s5)">
-${SUBS.map(s => '        ' + tradeRowIc(s)).join('\n')}
+${SUBS.map(s => '        ' + tradeRowPic(s)).join('\n')}
       </ul>
       <p class="booked"><a href="${GROUP}/">Tutti i servizi di sanificazione e disinfestazione</a> · <a href="servizi/">Tutti i servizi</a></p>`)}`
 });
@@ -841,7 +840,7 @@ page({
     <div class="wrap">
       <h2 id="h-all" class="group-title">Gli otto mestieri</h2>
       <ul class="rows two">
-${TRADES.map(t => '        ' + tradeRow(t)).join('\n')}
+${TRADES.map(t => '        ' + tradeRowPic(t)).join('\n')}
       </ul>
       <p class="booked"><a href="">Torna alla home</a></p>
     </div>
