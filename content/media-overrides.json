@@ -113,8 +113,8 @@
       766
     ],
     "prezzi-hero-ai": [
-      1150,
-      766
+      1400,
+      939
     ],
     "news-hero-ai": [
       1150,
@@ -153,7 +153,7 @@
     "careers-hero-v4-ai": "Tre tecnici di spalle, con il logo Emergenza Risolta sulla schiena, camminano in una via di Milano con le borse degli attrezzi",
     "careers-hero-portrait-v4-ai": "Tre tecnici in nero, di spalle sotto un arco, entrano in un cortile di ringhiera con le borse degli attrezzi",
     "video-hero-v4-ai": "Una tecnica con le cuffie, seduta a una scrivania, indica sullo smartphone quello che vede in videochiamata e prende appunti",
-    "prezzi-hero-ai": "Una tecnica accovacciata nell’ingresso di casa scrive su un foglio appoggiato al ginocchio; la borsa degli attrezzi accanto è ancora chiusa",
+    "prezzi-hero-ai": "Il tecnico di Emergenza Risolta al tavolo di cucina con il cliente: tiene in mano il telefono, sul tavolo un foglio bianco",
     "news-hero-ai": "Due sifoni su un telo grigio: a sinistra quello vecchio, incrostato di calcare; a destra quello nuovo",
     "recensioni-hero-ai": "Di notte, la porta di casa è di nuovo chiusa e il tecnico, di spalle, scende le scale con la borsa degli attrezzi",
     "chiami-ai": "Una tecnica accovacciata davanti al mobile del lavello illumina i tubi con una torcia; la borsa degli attrezzi è ancora chiusa",
@@ -179,7 +179,7 @@
     "careers-hero-v4-ai": "Ore 7:45: inizia il turno di giorno.",
     "careers-hero-portrait-v4-ai": "Ore 7:45: tre mestieri, lo stesso portone.",
     "video-hero-v4-ai": "Ore 10:15: prima guarda il guasto con te, in videochiamata.",
-    "prezzi-hero-ai": "Ore 9:10: il prezzo arriva prima del lavoro. La borsa è ancora chiusa.",
+    "prezzi-hero-ai": "Il prezzo del lavoro lo senti prima, e lo approvi tu.",
     "news-hero-ai": "Prima e dopo: il sifone tolto e quello nuovo.",
     "recensioni-hero-ai": "Ore 3:05: la porta chiude. Com’è andata lo racconti tu.",
     "chiami-ai": "Ore 9:05: prima guarda, poi ti dice il prezzo.",
@@ -277,7 +277,7 @@
     "contatti-hero-v4-ai": "50% 50%",
     "careers-hero-portrait-v4-ai": "50% 50%",
     "video-hero-v4-ai": "50% 50%",
-    "prezzi-hero-ai": "80% 50%",
+    "prezzi-hero-ai": "35% 50%",
     "news-hero-ai": "50% 50%",
     "recensioni-hero-ai": "50% 50%",
     "chiami-ai": "50% 50%",

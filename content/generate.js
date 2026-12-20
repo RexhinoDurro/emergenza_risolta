@@ -348,7 +348,7 @@ page({
   main: `
   ${crumbs([['Home', ''], ['Pronto intervento']])}
 
-  ${hero({ photo: 'home-night-portrait-v4-ai', h1: 'Un’emergenza? Ecco cosa fare subito.', lead: 'Acqua, corrente, porte, scarichi, vespe: trova il tuo problema e guarda cosa fare mentre aspetti.', actions: `${callBtn(true)}\n        ${waBtn()}`, fee: feeNow('Il prezzo del lavoro lo senti sul posto, prima di iniziare.') })}
+  ${hero({ photo: M.pick('team-porta-notte-ai', 'home-night-portrait-v4-ai'), h1: 'Un’emergenza? Ecco cosa fare subito.', lead: 'Acqua, corrente, porte, scarichi, vespe: trova il tuo problema e guarda cosa fare mentre aspetti.', actions: `${callBtn(true)}\n        ${waBtn()}`, fee: feeNow('Il prezzo del lavoro lo senti sul posto, prima di iniziare.') })}
 
   ${O.emergencyGuide()}
 
@@ -463,7 +463,7 @@ page({
   ${O.chiSiamoWhy()}
 
   ${section('people', 'Chi risponde e chi arriva.', `<div class="who-grid">
-        ${M.photo('careers-hero-v4-ai', 'I tecnici si presentano in divisa nera, con il logo Emergenza Risolta.', 'crop')}
+        ${M.photo(M.pick('team-squadra-ai', 'careers-hero-v4-ai'), 'I tecnici si presentano in divisa nera, con il logo Emergenza Risolta.', 'crop')}
         <div class="stack">
           <p class="lead">${T('Siamo nuovi: l’azienda è nata nel … . Non abbiamo ancora recensioni da mostrarti, e non ne inventiamo.')}</p>
           <p>${T('Due righe del titolare, con nome e cognome: perché ha aperto l’azienda.')}</p>
@@ -624,9 +624,13 @@ page({
       </ol>
       ${warning('Durante il trattamento nessuno resta dentro: né persone, né animali, né piante.')}
       <div class="pair pair-phone">
-        ${M.photo('ozono-pannello-ai', 'Il timer del generatore: il ciclo è impostato dal tecnico.', 'crop')}
-        ${M.photo('ozono-sicurezza-ai', 'Durante il trattamento la stanza resta chiusa e vuota.', 'crop')}
-      </div>`)}
+        ${M.photo(M.pick('ozono-sopralluogo-ai', 'ozono-pannello-ai'), 'Prima vediamo gli ambienti: prezzo e durata li sai prima.', 'crop')}
+        ${M.photo(M.pick('ozono-prepara-ai', 'ozono-sicurezza-ai'), 'Prima di iniziare: fuori persone, animali e piante.', 'crop')}
+      </div>
+      ${M.pick('ozono-avvio-ai', '') && M.pick('ozono-attesa-ai', '') ? `<div class="pair pair-phone">
+        ${M.photo('ozono-avvio-ai', 'Il tecnico imposta il timer e chiude l’ambiente.', 'crop')}
+        ${M.photo('ozono-attesa-ai', 'Durante il trattamento la stanza resta chiusa e vuota.', 'crop')}
+      </div>` : ''}`)}
 
   <!-- 4. Price and booking: the one band -->
   ${band('prezzo', 'Prezzo e appuntamento.', `<div class="agreement">
@@ -644,6 +648,10 @@ page({
         <div><h3>Veicoli</h3><ul><li>Auto, taxi e NCC</li><li>Furgoni, camion, camper</li><li>Ambulanze e auto mediche</li><li>Autobus e minibus</li></ul></div>
         <div><h3>Tessuti e oggetti</h3><ul><li>Divani, materassi, tappeti e tende</li><li>Vestiti, scarpe, caschi</li><li>Frigoriferi, forni e cappe</li><li>Climatizzatori e canalizzazioni</li></ul></div>
       </div>
+      ${M.pick('ozono-ufficio-ai', '') && M.pick('ozono-auto-ai', '') ? `<div class="pair pair-phone">
+        ${M.photo('ozono-ufficio-ai', 'Uffici e negozi.', 'crop')}
+        ${M.photo('ozono-auto-ai', 'Auto, taxi e NCC.', 'crop')}
+      </div>` : ''}
     </div>
   </section>
 
@@ -723,7 +731,7 @@ page({
   main: `
   ${crumbs([['Home', ''], ['Chi siamo', 'chi-siamo/'], ['Lavora con noi']])}
 
-  ${hero({ photo: 'careers-hero-portrait-v4-ai', h1: 'Cerchiamo tecnici per il pronto intervento a Milano.', lead: 'Idraulici, elettricisti, fabbri e altri sei mestieri. Bastano nome e telefono: se il profilo fa per noi, ti chiamiamo per conoscerci.', actions: `<a class="btn btn-ink" href="#candidatura">Candidati</a>` })}
+  ${hero({ photo: M.pick('team-squadra-ai', 'careers-hero-portrait-v4-ai'), h1: 'Cerchiamo tecnici per il pronto intervento a Milano.', lead: 'Idraulici, elettricisti, fabbri e altri sei mestieri. Bastano nome e telefono: se il profilo fa per noi, ti chiamiamo per conoscerci.', actions: `<a class="btn btn-ink" href="#candidatura">Candidati</a>` })}
 
   ${O.lavoraRoles()}
 

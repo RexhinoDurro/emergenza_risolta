@@ -73,7 +73,7 @@ module.exports = function landingPages({ faq, M, P, T, TRADES, SUBS, AUTO, feeTa
   const OZONE_WORK = {
     h2: 'Come si svolge, in quattro passi.',
     steps: [['Ambienti liberi.', 'Durante la generazione di ozono non restano dentro persone, animali o piante.'], ['Generatore in funzione.', 'Il tecnico posiziona il generatore, imposta il timer e chiude l’ambiente.'], ['Controllo dell’ozono.', 'A fine trattamento controlliamo la concentrazione di ozono nell’ambiente.'], ['Rientro.', 'Si arieggia, e quando il tecnico ha verificato la sicurezza torni a usare gli ambienti.']],
-    photos: [['ozono-sicurezza-ai', 'Durante il trattamento la stanza resta chiusa e vuota.']]
+    photos: [[require('./media').pick('ozono-attesa-ai', 'ozono-sicurezza-ai'), 'Durante il trattamento la stanza resta chiusa e vuota.']]
   };
 
   /* The questions the page has not answered yet: the price has its own section. No link but a phone number. */

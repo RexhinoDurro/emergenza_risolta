@@ -24,10 +24,17 @@ const DIMS = {
      cropped below another company's logo; wood pexels.com/photo/5974367 and /5974333 */
   'svc-pulci-zecche-acari-4': [1400, 936], 'svc-pulci-zecche-acari-5': [860, 645], 'svc-tarli-derrate-4': [1400, 933], 'svc-tarli-derrate-5': [1000, 666],
   /* close-ups of the same jobs, for "Il lavoro" */
-  'svc-insetti-volanti-5-ai': [690, 518], 'svc-cimici-dei-letti-5-ai': [668, 501], 'svc-vespe-calabroni-5-ai': [520, 390],
-  'svc-blatte-scarafaggi-5-ai': [460, 345], 'svc-formiche-insetti-striscianti-5-ai': [450, 338], 'svc-derattizzazione-5-ai': [644, 483],
-  'svc-insetti-volanti-4-ai': [1020, 1152], 'svc-cimici-dei-letti-4-ai': [1020, 1152],
-  'svc-vespe-calabroni-4-ai': [1152, 768], 'svc-blatte-scarafaggi-4-ai': [1152, 768], 'svc-formiche-insetti-striscianti-4-ai': [1152, 768],
+  'svc-cimici-dei-letti-5-ai': [668, 501], 'svc-vespe-calabroni-5-ai': [520, 390], 'svc-blatte-scarafaggi-5-ai': [460, 345],
+  /* remade on 20 December 2026 with the two technicians of the brief (Media Production, "Media Plan 2026-12-20"):
+     -4-ai the first screen, -5-ai "Il lavoro", -6-ai the safety photo in "Mentre aspetti" */
+  'svc-derattizzazione-4-ai': [1400, 939], 'svc-derattizzazione-5-ai': [1400, 939], 'svc-derattizzazione-6-ai': [1400, 939],
+  'svc-blatte-scarafaggi-4-ai': [1400, 939], 'svc-formiche-insetti-striscianti-4-ai': [1400, 939], 'svc-formiche-insetti-striscianti-5-ai': [1400, 939],
+  'svc-insetti-volanti-4-ai': [1400, 939], 'svc-insetti-volanti-5-ai': [1400, 939], 'svc-vespe-calabroni-4-ai': [1400, 939],
+  'svc-vespe-calabroni-6-ai': [1400, 939], 'svc-cimici-dei-letti-4-ai': [1400, 939], 'svc-pulci-zecche-acari-4-ai': [1400, 939],
+  'svc-tarli-derrate-4-ai': [1400, 788], 'svc-tarli-derrate-5-ai': [1400, 939], 'svc-muffe-ozono-4-ai': [1400, 939],
+  'ozono-sopralluogo-ai': [1400, 939], 'ozono-prepara-ai': [1400, 939], 'ozono-avvio-ai': [1400, 939], 'ozono-attesa-ai': [1400, 939],
+  'ozono-ufficio-ai': [1400, 939], 'ozono-auto-ai': [1400, 939], 'prezzi-hero-ai': [1400, 939], 'team-porta-notte-ai': [1400, 939],
+  'team-squadra-ai': [1400, 939],
   'svc-elettricista-lavoro-1-v5-ai': [1400, 934], 'svc-elettricista-lavoro-2-ai': [1400, 934], 'svc-sgombero-lavoro-1-v4-ai': [1400, 934],
   'svc-sgombero-lavoro-2-ai': [1400, 934], 'svc-sgombero-v4-ai': [1400, 934], 'svc-spurghi-lavoro-2-ai': [1400, 934],
   'video-hero-portrait-v5-ai': [1280, 1600], 'video-hero-v4-ai': [1400, 788], 'video-poster': [1280, 720]
@@ -75,21 +82,38 @@ const ALT = {
   'svc-climatizzazione-lavoro-2-ai': 'Un manometro collegato alle valvole dell’unità esterna di un condizionatore',
   'svc-carpenteria-metallica-lavoro-1-v4-ai': 'Un fabbro leviga una saldatura su un telaio di ferro con la smerigliatrice',
   'svc-carpenteria-metallica-lavoro-2-ai': 'Un cancello in ferro battuto nero appena installato nell’arco di un cortile milanese',
-  'svc-insetti-volanti-5-ai': 'Primo piano della lancia che tratta una siepe contro le zanzare',
   'svc-cimici-dei-letti-5-ai': 'Primo piano del vapore secco sulla cucitura di un materasso',
   'svc-vespe-calabroni-5-ai': 'Primo piano della lancia sul nido di vespe sotto la gronda',
   'svc-blatte-scarafaggi-5-ai': 'Primo piano del gel messo nella cerniera di un mobile da cucina',
-  'svc-formiche-insetti-striscianti-5-ai': 'Primo piano delle mani che mettono il gel in una fessura del pavimento',
-  'svc-derattizzazione-5-ai': 'Primo piano delle postazioni chiuse lungo il muro di una cantina',
   'svc-pulci-zecche-acari-4': 'Un tecnico in tuta monouso e guanti tratta un tappeto in un salotto vuoto',
   'svc-pulci-zecche-acari-5': 'Primo piano del trattamento di un tappeto, con guanti e copriscarpe',
   'svc-tarli-derrate-4': 'Una persona in maglia nera stende un prodotto con il pennello su una trave di legno',
   'svc-tarli-derrate-5': 'Primo piano delle mani che trattano il legno con un pennello',
-  'svc-insetti-volanti-4-ai': 'Un tecnico con maschera e occhiali tratta una siepe contro le zanzare nel giardino di un condominio',
-  'svc-cimici-dei-letti-4-ai': 'Un tecnico passa il vapore secco sulla cucitura di un materasso sollevato',
-  'svc-vespe-calabroni-4-ai': 'Un tecnico in tuta protettiva bianca, velo e guanti tratta un nido di vespe sotto una gronda',
-  'svc-blatte-scarafaggi-4-ai': 'Un tecnico in ginocchio mette il gel nella cerniera di un mobile da cucina svuotato',
-  'svc-formiche-insetti-striscianti-4-ai': 'Una tecnica in ginocchio mette il gel nella fessura del pavimento, vicino alla porta del balcone',
+  /* the pictures remade on 20 December 2026 */
+  'svc-derattizzazione-4-ai': 'Un tecnico di Emergenza Risolta, in ginocchio nel corridoio di una cantina, apre con la chiave una postazione per topi',
+  'svc-derattizzazione-5-ai': 'Mani in guanti blu chiudono a chiave una postazione nera contro il muro',
+  'svc-derattizzazione-6-ai': 'Una postazione chiusa a chiave contro il muro di un cortile, accanto a un pallone',
+  'svc-blatte-scarafaggi-4-ai': 'Un tecnico di Emergenza Risolta, in ginocchio in cucina, mette una postazione sotto il lavello',
+  'svc-formiche-insetti-striscianti-4-ai': 'Un tecnico di Emergenza Risolta controlla con la torcia la fessura della porta del balcone',
+  'svc-formiche-insetti-striscianti-5-ai': 'Una mano in guanto blu mette un’esca chiusa nell’angolo della porta',
+  'svc-insetti-volanti-4-ai': 'Un tecnico di Emergenza Risolta con la maschera tratta una siepe nel cortile di un condominio',
+  'svc-insetti-volanti-5-ai': 'Una mano in guanto blu svuota l’acqua ferma da un sottovaso sul balcone',
+  'svc-vespe-calabroni-4-ai': 'Un tecnico in tuta protettiva bianca con il logo Emergenza Risolta raggiunge con un’asta un nido di vespe sotto un balcone',
+  'svc-vespe-calabroni-6-ai': 'Una nonna e un bambino guardano da dentro casa il tecnico in tuta protettiva che lavora nel cortile',
+  'svc-cimici-dei-letti-4-ai': 'Un tecnico di Emergenza Risolta controlla con la torcia la cucitura di un materasso',
+  'svc-pulci-zecche-acari-4-ai': 'Un tecnico di Emergenza Risolta tratta il prato del giardino; il cane aspetta dietro la porta a vetri',
+  'svc-tarli-derrate-4-ai': 'Un tecnico di Emergenza Risolta controlla con la torcia una trave del sottotetto',
+  'svc-tarli-derrate-5-ai': 'Una mano in guanto blu inietta il trattamento nei fori di una trave',
+  'svc-muffe-ozono-4-ai': 'Un tecnico misura l’umidità sulla muffa del soffitto di un bagno e la mostra al proprietario',
+  'ozono-sopralluogo-ai': 'Il tecnico, sulla porta del soggiorno, indica alla cliente la stanza da trattare',
+  'ozono-prepara-ai': 'Il tecnico di Emergenza Risolta, di spalle, prepara la stanza alla finestra',
+  'ozono-avvio-ai': 'Il tecnico imposta il pannello del generatore di ozono in una stanza vuota',
+  'ozono-attesa-ai': 'Il tecnico e la cliente aspettano sul pianerottolo, con la porta chiusa',
+  'ozono-ufficio-ai': 'Il tecnico di Emergenza Risolta accende il generatore di ozono in un ufficio vuoto',
+  'ozono-auto-ai': 'Il tecnico di Emergenza Risolta mette il generatore di ozono in un’auto, a Milano',
+  'prezzi-hero-ai': 'Al tavolo della cucina, il tecnico parla del prezzo con il cliente prima di iniziare',
+  'team-porta-notte-ai': 'Di notte, un tecnico di Emergenza Risolta con la borsa degli attrezzi davanti a una porta sul pianerottolo',
+  'team-squadra-ai': 'Due tecnici di Emergenza Risolta in un cortile di Milano preparano la borsa degli attrezzi',
   'svc-disinfestazione-lavoro-2-ai': 'Una fila di piccole postazioni di controllo nere lungo il muro di una cantina pulita',
   'svc-sgombero-lavoro-1-v4-ai': 'Due tecnici in un solaio smontano un letto e portano via gli scatoloni',
   'svc-sgombero-lavoro-2-ai': 'Una stanza vuota e pulita dopo lo sgombero, con il parquet a spina di pesce'
@@ -128,6 +152,8 @@ const isAI = n => /-ai$/.test(n);
 const OVR = { dims: {}, alt: {}, caption: {}, films: {}, focus: {}, wide: {} };
 try { Object.assign(OVR, require('./media-overrides.json')); } catch (e) { if (e.code !== 'MODULE_NOT_FOUND') throw e; }
 for (const k of ['dims', 'alt', 'caption', 'films', 'focus', 'wide']) OVR[k] = OVR[k] || {};
+/* The first-screen photos remade on 20 December 2026 are landscape scenes: they stay 3:2 on wide screens. */
+for (const n of ['prezzi-hero-ai', 'team-porta-notte-ai', 'team-squadra-ai']) OVR.wide[n] = OVR.wide[n] ?? true;
 Object.assign(DIMS, OVR.dims);
 Object.assign(ALT, OVR.alt);
 /* A slot that has its own picture in the asset manifest shows it once the file is in the site
@@ -213,13 +239,26 @@ const heroFilm = (slug, film = `${slug}-it`, poster = `${slug}-poster-it`) => `<
 const SHOT_FOCUS = {
   'real-ozono-generatore': ['50% 35%', '50% 38%'], 'svc-vespe-calabroni-4-ai': ['50% 30%', '50% 30%'],
   'svc-pulci-zecche-acari-4': ['62% 50%', '60% 50%'], 'svc-tarli-derrate-4': ['55% 50%', '50% 60%'],
-  'svc-insetti-volanti-4-ai': ['50% 32%', '50% 24%'], 'svc-cimici-dei-letti-4-ai': ['50% 30%', '50% 22%']
+  /* the pictures of 20 December 2026: the technician's back with the logo stays in view */
+  'svc-derattizzazione-4-ai': ['45% 50%', '45% 45%'], 'svc-blatte-scarafaggi-4-ai': ['60% 50%', '60% 55%'],
+  'svc-formiche-insetti-striscianti-4-ai': ['65% 40%', '60% 35%'], 'svc-insetti-volanti-4-ai': ['40% 40%', '40% 40%'],
+  'svc-cimici-dei-letti-4-ai': ['35% 45%', '35% 40%'], 'svc-pulci-zecche-acari-4-ai': ['45% 50%', '40% 45%'],
+  'svc-tarli-derrate-4-ai': ['60% 50%', '60% 50%'], 'svc-muffe-ozono-4-ai': ['50% 35%', '45% 35%']
 };
+/* A service whose first-screen photo also has its film (public/assets/video/<slug>-shot-loop.mp4, Media Production,
+   20 December 2026): the same scene, a few seconds of the technician at work, played forward then back so it loops
+   without a jump. Silent, no controls, hidden from screen readers like the trade films; it starts by itself once
+   the page has loaded and stays on the photo for a visitor who asked for less motion or to save data (lib/enhance.js).
+   The photo is its poster and stays under it, so nothing moves before the film is ready. */
+const LOOPS = require('path').join(__dirname, '..', 'public', 'assets', 'video');
 const heroShot = slug => {
   const n = HERO[slug];
   if (!n) return '';
   const [wide, phone] = SHOT_FOCUS[n] || ['50% 50%', '50% 50%'];
-  return `<div class="hero-shot" style="--focus:${wide};--focus-phone:${phone}">${img(n, { eager: true }).replace(/ style="[^"]*"/, '')}</div>`;
+  const loop = require('fs').existsSync(require('path').join(LOOPS, `${slug}-shot-loop.mp4`))
+    ? `\n          <video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" width="1280" height="720" poster="/assets/photos/${n}.webp" data-autoplay><source src="/assets/video/${slug}-shot-loop.mp4" type="video/mp4"></video>`
+    : '';
+  return `<div class="hero-shot" style="--focus:${wide};--focus-phone:${phone}">${img(n, { eager: true }).replace(/ style="[^"]*"/, '')}${loop}</div>`;
 };
 
 /* A link with a photo above its name: the list of trades on the home page, "other trades" on trade pages. */

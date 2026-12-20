@@ -1210,6 +1210,10 @@ main:has(.closing) + .footer { margin-top: 0; border-top: 1px solid #2C2C2C; }
   .step-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .step-cards .step-pic { height: 150px; aspect-ratio: auto; padding: 14px; }
 }
+/* Beside the safety photo ("Mentre aspetti", 20 December 2026) the steps stay one under the other, picture left. */
+.job-grid .step-cards { grid-template-columns: 1fr; margin-top: 0; }
+.job-grid .step-cards li { grid-template-columns: 96px minmax(0, 1fr); align-items: center; padding: var(--s3); }
+.job-grid .step-cards .step-pic { width: 96px; height: 96px; aspect-ratio: auto; padding: 8px; }
 
 /* ---------- Blog, eleventh round (9 December 2026): laid out as Tolatiles' blog ----------
    List: the dark header with the call, a bar of topics, cards with the picture 16:9, tags, date and minutes.
@@ -1534,6 +1538,11 @@ main:has(.closing) + .footer { margin-top: 0; border-top: 1px solid #2C2C2C; }
    on a phone between the lead and the buttons, from edge to edge. */
 .page-hero.with-shot { position: relative; overflow: hidden; }
 .hero-shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--focus-phone); }
+/* the film over the photo (content/media.js, heroShot): invisible until it really plays, then it fades in over its
+   own first frame, so the swap does not show; the photo stays for reduced motion, saved data and a failed load */
+.hero-shot video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--focus-phone); opacity: 0; transition: opacity 400ms var(--ease); }
+.hero-shot video.is-playing { opacity: 1; }
+@media (min-width: 720px) { .hero-shot video { object-position: var(--focus); } }
 @media (max-width: 719.98px) {
   .page-hero.with-shot .hero-grid { display: flex; flex-direction: column; gap: 0; }
   .page-hero.with-shot .hero-grid > div:first-child { display: contents; }

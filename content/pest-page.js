@@ -83,7 +83,7 @@ const CASES = {
    public/assets/photos, with the caption written for it in disinfestazione.js (-4-ai is the first screen's). */
 const WORK = {
   derattizzazione: {
-    h2: 'Troviamo da dove entrano e chiudiamo i passaggi.',
+    h2: 'Troviamo da dove entrano e chiudiamo i passaggi.', caption: 'Le postazioni si chiudono a chiave.',
     steps: [['Cerchiamo i segni.', 'Vie di accesso, tane, escrementi.'], ['Mettiamo le postazioni.', 'Chiuse a chiave e fissate, lontano da bambini e animali.'], ['Chiudiamo i varchi.', 'Intorno a tubi e porte.'], ['Torniamo a controllare.', 'Ti diciamo noi quando.']]
   },
   'blatte-scarafaggi': {
@@ -91,11 +91,11 @@ const WORK = {
     steps: [['Cerchiamo i rifugi.', 'Cucine, bagni, cantine e vani tecnici.'], ['Mettiamo il gel.', 'Nei punti di rifugio, non solo dove le vedi.'], ['Lasciamo le trappole.', 'Servono a controllare se ce ne sono ancora.'], ['Torniamo a controllare.', 'Spesso serve: le uova si schiudono dopo.']]
   },
   'formiche-insetti-striscianti': {
-    h2: 'Trattiamo il punto da cui entrano.',
+    h2: 'Trattiamo il punto da cui entrano.', caption: 'L’esca nel punto da cui entrano.',
     steps: [['Seguiamo la fila.', 'Finestra, battiscopa, balcone.'], ['Mettiamo esche e gel.', 'Nei punti di ingresso.'], ['Trattiamo anche fuori.', 'Se arrivano dal balcone o dal giardino.']]
   },
   'insetti-volanti': {
-    h2: 'Prima i focolai, poi il trattamento.',
+    h2: 'Prima i focolai, poi il trattamento.', caption: 'Prima i focolai: l’acqua ferma dei sottovasi.',
     steps: [['Cerchiamo dove nascono.', 'Tombini, sottovasi, grondaie.'], ['Trattiamo lo spazio.', 'Giardini, cortili, balconi e locali.'], ['Ti diciamo quando tornare.', 'Durante il trattamento nella zona non resta nessuno.']]
   },
   'vespe-calabroni': {
@@ -111,7 +111,7 @@ const WORK = {
     steps: [['Guardiamo gli ambienti.', 'Tappeti, divani, cucce e giardino.'], ['Trattiamo le stanze o il giardino.', 'Persone e animali restano fuori.'], ['Ti diciamo quando rientrare.', 'E come lavare e aspirare.']]
   },
   'tarli-derrate': {
-    h2: 'Prima capiamo che insetto è, poi trattiamo.', caption: 'Il trattamento steso sul legno.',
+    h2: 'Prima capiamo che insetto è, poi trattiamo.',
     steps: [['Valutiamo il danno.', 'La specie, il materiale, quanto è esteso.'], ['Ti diciamo cosa si può salvare.', 'Mobili, travi e parquet.'], ['Puliamo e controlliamo.', 'Dispense e magazzini, anche nel tempo.']]
   },
   'muffe-ozono': {
@@ -173,16 +173,29 @@ ${w.steps.map(([a, b]) => `          <li><strong>${a}</strong> ${b}</li>`).join(
   };
 
   /* The hub shows the work itself: three jobs, each photo opens its page. */
-  const SHOWN = [['vespe-calabroni', 'svc-vespe-calabroni-4-ai'], ['derattizzazione', 'svc-disinfestazione-lavoro-2-ai'], ['blatte-scarafaggi', 'svc-blatte-scarafaggi-4-ai']];
+  const SHOWN = [['vespe-calabroni', 'svc-vespe-calabroni-4-ai'], ['derattizzazione', 'svc-derattizzazione-4-ai'], ['blatte-scarafaggi', 'svc-blatte-scarafaggi-4-ai']];
   const shown = () => section('al-lavoro', 'Così lavoriamo, caso per caso.', `<ul class="job-cards">
 ${SHOWN.map(([s, p]) => `        <li><a href="${tradePath(bySlug[s])}/">${M.img(p)}<span class="name">${bySlug[s].short || bySlug[s].name}${icon('caret-right')}</span><span class="did">${WORK[s].steps[1].join(' ')}</span></a></li>`).join('\n')}
       </ul>`);
 
-  /* The safety steps: only what the visitor can do while waiting. "Who comes" is told by "Come funziona" (2026-12-20). */
-  const now = t => section('now', t.nowTitle, `<ul class="step-cards">
+  /* The safety steps: only what the visitor can do while waiting. "Who comes" is told by "Come funziona" (2026-12-20).
+     Where the service has its safety photo (svc-<slug>-6-ai, 20 December 2026) it stands beside the steps, with the
+     sentence it shows. */
+  const SAFE = {
+    derattizzazione: 'Le postazioni restano chiuse a chiave, lontano da bambini e animali.',
+    'vespe-calabroni': 'Tieni lontani bambini e animali: lascia lavorare il tecnico.'
+  };
+  const now = t => {
+    const safe = SAFE[t.slug] && M.pick(`svc-${t.slug}-6-ai`, '');
+    const steps = `<ul class="step-cards">
 ${t.steps.map((s, i) => `        <li><span class="step-pic">${P.picto((t.pictos || P.STEP_PICTOS[t.slug] || [])[i] || 'chiami-scrivi')}</span><p>${s}</p></li>`).join('\n')}
-      </ul>
+      </ul>`;
+    return section('now', t.nowTitle, `${safe ? `<div class="job-grid">
+        ${M.photo(safe, SAFE[t.slug], 'crop')}
+        ${steps}
+      </div>` : steps}
       ${t.warning ? warning(t.warning) : ''}`);
+  };
 
   const row = s => `<li><a class="has-ic" href="${tradePath(bySlug[s])}/">${M.ic(M.TRADE_ICON[s] || 'wrench')}<span class="what">${bySlug[s].short || bySlug[s].name}</span><span class="who">${bySlug[s].typical}</span>${icon('caret-right')}</a></li>`;
   const others = t => section('altri', t.parent ? 'Hai visto altro?' : 'Serve un altro mestiere?', `<ul class="rows three">
