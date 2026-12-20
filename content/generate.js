@@ -196,7 +196,7 @@ const tradePath = t => moved(t.parent ? `servizi/${t.parent}/${t.slug}` : `servi
 const tradeRowPic = t => `<li><a class="has-thumb" href="${tradePath(t)}/">${M.img(M.HERO[t.slug], { cls: 'thumb', alt: '' })}<span class="what">${t.short || t.name}</span><span class="who">${t.typical}</span>${icon('caret-right')}</a></li>`;
 /* The hub's ten services, in this order: the nine pest-control pages, then the ozone page (on appointment). */
 /* The services of the hub with their own photos, not icons (20 December 2026). */
-const GROUP_ROWS = SUBS.map(tradeRowPic).concat(`<li><a class="has-thumb" href="${OZONE}/">${M.img(M.pick('ozono-avvio-ai', 'real-ozono-generatore'), { cls: 'thumb', alt: '' })}<span class="what">Sanificazione a ozono</span><span class="who">Case, uffici e veicoli, su appuntamento</span>${icon('caret-right')}</a></li>`);
+const GROUP_ROWS = SUBS.filter(s => !s.merged).map(tradeRowPic).concat(`<li><a class="has-thumb" href="${OZONE}/">${M.img(M.pick('ozono-avvio-ai', 'real-ozono-generatore'), { cls: 'thumb', alt: '' })}<span class="what">Sanificazione a ozono</span><span class="who">Muffa e cattivi odori. Case, uffici e veicoli</span>${icon('caret-right')}</a></li>`);
 const X = require('./extra.js')({ section, band, faq, feeTable, townSearch, callBtn, T, TRADES });
 const O = require('./original.js')({ M, section, band, faq, feeTable, callBtn, waBtn, warning, T, facts, TRADES });
 
@@ -204,7 +204,7 @@ const O = require('./original.js')({ M, section, band, faq, feeTable, callBtn, w
 const PEST = require('./pest-page.js')({ M, P, hero, section, band, warning, faq, feeTable, callBtn, waBtn, feeNow, icon, waUrl, tradePath, bySlug, groupRows: GROUP_ROWS });
 
 /* ---------- trade pages (Landing) ---------- */
-for (const t of TRADES.concat(SUBS)) {
+for (const t of TRADES.concat(SUBS.filter(s => !s.merged))) {
   const tp = tradePath(t);
   const parent = t.parent ? bySlug[t.parent] : null;
   const isPest = t.slug === 'disinfestazione' || !!t.parent;
@@ -620,8 +620,8 @@ fs.writeFileSync(path.join(PUBLIC, 'emergenza-risolta.vcf'), ['BEGIN:VCARD', 'VE
    The client's brief of 17 December holds here too: ozone is not offered against rodents, insects or mites,
    no "99%", no "senza residui", no re-entry times (content/disinfestazione.js). */
 page({
-  dir: OZONE, title: 'Sanificazione a ozono a Milano, su appuntamento',
-  desc: 'Sanificazione a ozono e trattamento odori a Milano e provincia per case, uffici, locali e veicoli. Generatore Ozocid 400 e tecnico formato IWM.',
+  dir: OZONE, title: 'Sanificazione a ozono, muffe e odori a Milano',
+  desc: 'Sanificazione a ozono contro muffe e cattivi odori a Milano e provincia, per case, uffici, locali e veicoli. Prima la causa, poi l’ozono. Generatore Ozocid 400 e tecnico formato IWM.',
   /* the service and the path to it, as the other service pages have (SEO audit, 2026-12-20); booked, so no fixed price */
   ld: [
     { '@context': 'https://schema.org', '@type': 'Service', name: 'Sanificazione a ozono a Milano', serviceType: 'Sanificazione a ozono', url: `${ORIGIN}/${OZONE}`,
@@ -637,8 +637,13 @@ page({
 
   ${hero({ photo: 'real-ozono-finestra', h1: 'Sanificazione a ozono a Milano, su appuntamento.', lead: 'Contro cattivi odori, muffe e contaminazione microbica, in case, uffici, locali e veicoli. Senza l’applicazione abituale di pesticidi chimici convenzionali.', actions: `${reqBtn('Richiedi la sanificazione', 'Sanificazione a ozono')}\n        ${waBtn()}` })}
 
-  <!-- 2. Is it for me, and when is it not -->
+  <!-- 2. What do you need: the cases of the former "Muffe e cattivi odori" page (merged here on 20 December 2026) -->
+  ${PEST.ozone.cases()}
+
+  <!-- 3. Is it for me, and when is it not; and mould, cause first -->
   ${O.ozonoForYou()}
+
+  ${PEST.ozone.mould()}
 
   <!-- 3. How it goes: nobody stays inside -->
   ${section('how', 'Come si svolge, in quattro passi.', `<ol class="steps-long">
@@ -688,13 +693,15 @@ page({
     ['Devo uscire durante il trattamento?', 'Sì. Durante la generazione di ozono nelle aree trattate non devono esserci persone, animali domestici né piante.', true],
     ['Dopo quanto tempo posso rientrare?', 'Quando il tecnico ha controllato la concentrazione di ozono e verificato la sicurezza.'],
     ['Cosa fare contro l’odore di fumo in casa?', 'Il trattamento con ozono interviene sugli odori persistenti negli ambienti interni, come quelli di fumo, cucina e animali domestici.'],
+    ['L’ozono elimina la muffa per sempre?', 'Non necessariamente. La muffa visibile va rimossa con metodi adeguati, e bisogna risolvere la causa dell’umidità per ridurre il rischio che torni.'],
+    ['Quanto dura il trattamento?', 'Dipende da dimensioni, ventilazione, problema e tipo di intervento. Il rientro viene deciso dopo le verifiche di sicurezza.'],
     ['E per insetti e roditori?', 'Per cimici dei letti, blatte, vespe, topi, pulci, zecche, acari e tarme serve la disinfestazione, con il trattamento adatto a ciascuna infestazione. Trovi il tuo caso qui sotto.']
   ]))}
 
   <!-- 8. Insects or rodents: the pest-control pages of the same hub -->
   ${section('disinfestazione', 'Insetti o topi? Serve la disinfestazione.', `<p class="measure" style="margin-top: var(--s3)">Per ogni tipo di infestazione usiamo il trattamento professionale adatto.</p>
       <ul class="rows two" style="margin-top: var(--s5)">
-${SUBS.map(s => '        ' + tradeRowPic(s)).join('\n')}
+${SUBS.filter(s => !s.merged).map(s => '        ' + tradeRowPic(s)).join('\n')}
       </ul>
       <p class="booked"><a href="${GROUP}/">Tutti i servizi di sanificazione e disinfestazione</a> · <a href="servizi/">Tutti i servizi</a></p>`)}`
 });

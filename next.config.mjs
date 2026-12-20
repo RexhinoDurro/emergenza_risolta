@@ -18,6 +18,9 @@ const require = createRequire(import.meta.url);
 const { GROUP_KEYS } = require('./content/landing.js');
 const GROUP = '/servizi/sanificazione-disinfestazione';
 const MOVED = [
+  /* "Muffe e cattivi odori" merged into the ozone page (20 December 2026): first, before the general rule below */
+  { source: '/servizi/disinfestazione/muffe-ozono', destination: `${GROUP}/sanificazione-ozono` },
+  { source: `${GROUP}/muffe-ozono`, destination: `${GROUP}/sanificazione-ozono` },
   { source: '/servizi/disinfestazione/:service', destination: `${GROUP}/:service` },
   /* tyre change is no longer offered (2026-12-19): its English page and its ad page go to the services; its Italian
      page too, from proxy.js, because the ad bridge there comes first */

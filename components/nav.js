@@ -24,7 +24,6 @@ export const GROUP = [
   [`${G}/cimici-dei-letti`, 'Cimici dei letti'],
   [`${G}/pulci-zecche-acari`, 'Pulci, zecche e acari'],
   [`${G}/tarli-derrate`, 'Tarli e infestanti delle derrate'],
-  [`${G}/muffe-ozono`, 'Muffe e cattivi odori'],
   [`${G}/sanificazione-ozono`, 'Sanificazione a ozono']
 ];
 export const MAIN = [

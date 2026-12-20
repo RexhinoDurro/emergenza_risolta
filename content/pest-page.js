@@ -238,7 +238,25 @@ ${groupRows.map(r => '        ' + r).join('\n')}
     others(t)
   ].filter(Boolean).join('\n\n  ');
 
-  return { main, questions };
+  /* "Muffe e cattivi odori" merged into the ozone page (20 December 2026): its cases and its way of working on mould
+     are drawn there (content/generate.js, OZONE); its old address forwards there (next.config.mjs). */
+  const ozone = {
+    cases: () => section('casi', 'Cosa ti serve? Scegli il tuo caso.', `${caseLists(CASES['muffe-ozono'], 'muffe-ozono')}
+      <p class="booked">Non trovi il tuo caso? Chiama, o <a href="{WA}">scrivici su WhatsApp</a>.</p>`),
+    mould: () => {
+      const pic = M.pick('svc-muffe-ozono-4-ai', '');
+      const steps = `<ol class="job-steps${pic ? '' : ` n${WORK['muffe-ozono'].steps.length}`}">
+${WORK['muffe-ozono'].steps.map(([a, b]) => `          <li><strong>${a}</strong> ${b}</li>`).join('\n')}
+        </ol>`;
+      return section('muffa', 'Se è muffa: prima la causa, poi l’ozono.', `<div class="${pic ? 'job-grid' : 'job'}">
+        ${pic ? M.photo(pic, 'Prima si cerca la causa: umidità, condensa, infiltrazioni.', 'crop') : ''}
+        ${steps}
+      </div>
+      <p class="measure" style="margin-top: var(--s5)">Intanto arieggia la stanza e asciuga la condensa dalle finestre. Se c’è una perdita d’acqua, chiudi la valvola e chiama l’<a href="servizi/idraulico/">idraulico</a>.</p>`);
+    }
+  };
+
+  return { main, questions, ozone };
 };
 
 /* The ad landing pages (content/landing.js) show the same cases and the same steps. */
