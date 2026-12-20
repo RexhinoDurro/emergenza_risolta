@@ -40,11 +40,23 @@ const relink = html => html.replace(/(href|src|poster)="(?!https?:|tel:|mailto:|
    the variable SITE_ORIGIN, read when the site is built (from the host or a .env file). */
 require('@next/env').loadEnvConfig(path.join(__dirname, '..'), process.env.npm_lifecycle_event === 'predev');
 const ORIGIN = new URL(process.env.SITE_ORIGIN || 'https://emergenzarisolta.eu').origin;
-/* Public pages are all for Google (2026-12-19, launch preparation); a page to keep out of it would be named here. */
-const NOINDEX = new Set([]);
+/* Public pages are for Google (2026-12-19, launch preparation), except these, kept out until they have their content
+   (SEO audit, 2026-12-20): the accessibility statement still has "…" in place of its facts, and the news and review
+   forms send nothing yet. Their English twins follow (content/en/build.js copies the flag). Take a page out of this
+   set when it is finished. */
+const NOINDEX = new Set(['accessibilita', 'news', 'recensioni']);
+/* The business, described once (SEO audit, 2026-12-20): its "@id" ties every page's data to it, so a service page's
+   provider and a post's publisher are the same business as the home page's, with its logo. Only facts the site already
+   states: no reviews, no ratings, no coordinates, no social profiles (there are none yet). */
+const BUSINESS_ID = `${ORIGIN}/#business`;
+const LOGO = { '@type': 'ImageObject', url: `${ORIGIN}/assets/brand/logo-badge.png`, width: 320, height: 320 };
+const PROVIDER = { '@type': ['HomeAndConstructionBusiness', 'EmergencyService'], '@id': BUSINESS_ID, name: 'Emergenza Risolta', telephone: '+390280889678', url: `${ORIGIN}/` };
+/* the call-out fee of the fee table below (feeTable): € 61,00 by day to € 122,00 at night, VAT included */
+const CALL_OUT = { '@type': 'Offer', priceSpecification: { '@type': 'PriceSpecification', minPrice: 61, maxPrice: 122, priceCurrency: 'EUR', valueAddedTaxIncluded: true } };
 const LD = {
-  '@context': 'https://schema.org', '@type': ['HomeAndConstructionBusiness', 'EmergencyService'],
+  '@context': 'https://schema.org', '@type': ['HomeAndConstructionBusiness', 'EmergencyService'], '@id': BUSINESS_ID,
   name: 'Emergenza Risolta', legalName: 'EMERGENZA RISOLTA SRL', url: `${ORIGIN}/`,
+  logo: LOGO, image: `${ORIGIN}/assets/brand/og-share.jpg`,
   telephone: '+390280889678', email: 'info@emergenzarisolta.eu', vatID: 'IT14625640967',
   address: { '@type': 'PostalAddress', streetAddress: 'Via Gaetano Negri 8', postalCode: '20123', addressLocality: 'Milano', addressRegion: 'MI', addressCountry: 'IT' },
   areaServed: { '@type': 'AdministrativeArea', name: 'Città metropolitana di Milano' },
@@ -70,7 +82,7 @@ let notFound = null;
 pages.push({
   slug: '',
   title: "Pronto intervento a Milano, 24 ore su 24: otto mestieri, un numero | Emergenza Risolta",
-  desc: "Idraulico, elettricista, fabbro, spurghi e altri quattro mestieri a Milano e provincia, giorno e notte. Uscita a prezzo fisso da € 61,00 IVA inclusa, prezzo del lavoro detto prima di iniziare, fattura sempre.",
+  desc: "Idraulico, elettricista, fabbro, spurghi e altri quattro mestieri a Milano e provincia, giorno e notte. Uscita da € 61,00 IVA inclusa.",
   wa: WA_HOME, noindex: false, ld: LD,
   /* {HERO_FILM}: the brand film in the first screen of content/home.html */
   html: relink(fs.readFileSync(path.join(__dirname, 'home.html'), 'utf8').replace(
@@ -79,10 +91,13 @@ pages.push({
     /* the photos written by hand in home.html get their smaller copies too (scripts/photo-sizes.js) */
     .replace(/<img src="assets\/photos\/([\w-]+)\.webp"([^>]*?) width="(\d+)"/g, (all, n, rest, w) => `<img src="assets/photos/${n}.webp"${M.srcset(n, Number(w), false)}${rest} width="${w}"`))
 });
+/* The site's name closes a page's title only when the whole title still fits the 60 characters Google shows
+   (SEO audit, 2026-12-20); a longer title keeps its own words whole instead. content/en/build.js does the same. */
+const named = title => (`${title} | Emergenza Risolta`.length <= 60 ? `${title} | Emergenza Risolta` : title);
 function page({ dir, file = 'index.html', title, desc, wa, main, ld }) {
   const waPage = wa ? waUrl(wa) : WA_HOME;
   /* the closing band, "Come funziona", is on every page: components/HowItWorks.jsx, in the shell (2026-12-09) */
-  const entry = { slug: dir, title: `${title} | Emergenza Risolta`, desc, wa: waPage, noindex: NOINDEX.has(dir), html: relink(main.split('{P}').join('').split('{WA}').join(waPage)).trim(), ...(ld ? { ld } : {}) };
+  const entry = { slug: dir, title: named(title), desc, wa: waPage, noindex: NOINDEX.has(dir), html: relink(main.split('{P}').join('').split('{WA}').join(waPage)).trim(), ...(ld ? { ld } : {}) };
   if (file === 'index.html') pages.push(entry); else notFound = { ...entry, slug: '404', noindex: true };
 }
 
@@ -202,9 +217,10 @@ for (const t of TRADES.concat(SUBS)) {
   const tradeLd = [
     {
       '@context': 'https://schema.org', '@type': 'Service', name: `${t.name} a Milano`, serviceType: t.name,
-      url: `${ORIGIN}/${tp}`, description: t.desc,
-      provider: { '@type': 'EmergencyService', name: 'Emergenza Risolta', telephone: '+390280889678', url: ORIGIN },
-      areaServed: { '@type': 'AdministrativeArea', name: 'Città metropolitana di Milano' }
+      url: `${ORIGIN}/${tp}`, description: t.desc, provider: PROVIDER,
+      areaServed: { '@type': 'AdministrativeArea', name: 'Città metropolitana di Milano' },
+      /* the planned trades (clearance) are quoted after a visit: no fixed call-out to state */
+      ...(t.planned ? {} : { offers: CALL_OUT })
     },
     {
       '@context': 'https://schema.org', '@type': 'BreadcrumbList',
@@ -218,7 +234,7 @@ for (const t of TRADES.concat(SUBS)) {
   ];
   page({
     dir: tp, title: t.title, wa: t.wa, ld: tradeLd,
-    desc: `${t.desc} Uscita a prezzo fisso da € 61,00 IVA inclusa, prezzo del lavoro detto prima di iniziare, fattura sempre.`,
+    desc: `${t.desc} Uscita da € 61,00 IVA inclusa.`,
     main: isPest ? `
   ${crumbs([['Home', ''], ['Servizi', 'servizi/'], ...(parent ? [[parent.name, `servizi/${parent.slug}/`]] : []), [t.name]])}
 
@@ -433,7 +449,7 @@ page({
   <section class="section where-page" aria-label="Cerca il tuo comune">
     <div class="wrap">
       ${townSearch()}
-      ${M.photo('home-area-v2-ai', '', 'wide')}
+      ${M.photo('home-area-v2-ai', '', 'wide', true)}
     </div>
   </section>
 
@@ -493,7 +509,8 @@ const privacyCheck = id => `<div class="check">
         </div>
         <p class="field-error" style="display:none"></p>`;
 /* The forms that become a job in the dashboard's queue (lib/enhance.js sends them when
-   NEXT_PUBLIC_REQUESTS_URL is set). The others are not connected yet and say so. */
+   NEXT_PUBLIC_REQUESTS_URL is set). The others are not connected yet and say so. A connected form has no such notice
+   in its HTML at all, so Google and a visitor without JavaScript never read it (SEO audit, 2026-12-20). */
 const REQUEST_FORMS = { 'richiesta-form': 'richiesta', 'video-form': 'videoassistenza', 'candidatura-form': 'candidatura' };
 const formShell = (id, inner, btn, done) => `<div class="error-summary" data-error-summary tabindex="-1" role="alert" hidden>
         <h3>Controlla questi campi</h3>
@@ -502,7 +519,7 @@ const formShell = (id, inner, btn, done) => `<div class="error-summary" data-err
       <form class="form" id="${id}" method="post" data-validate novalidate${REQUEST_FORMS[id] ? ` data-request="${REQUEST_FORMS[id]}"` : ''}>
         ${inner}${REQUEST_FORMS[id] ? `
         <div class="hp" aria-hidden="true"><label>Sito web <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>` : ''}
-        <p class="small" data-not-connected>${T('Modulo non ancora collegato: in questa bozza non invia nulla.')}</p>
+        ${REQUEST_FORMS[id] && process.env.NEXT_PUBLIC_REQUESTS_URL ? '' : `<p class="small" data-not-connected>${T('Modulo non ancora collegato: in questa bozza non invia nulla.')}</p>`}
         <div><button class="btn btn-ink" type="submit">${btn}</button></div>
         <p class="form-fail" data-form-fail role="alert" hidden></p>
       </form>
@@ -606,6 +623,15 @@ fs.writeFileSync(path.join(PUBLIC, 'emergenza-risolta.vcf'), ['BEGIN:VCARD', 'VE
 page({
   dir: OZONE, title: 'Sanificazione a ozono a Milano, su appuntamento',
   desc: 'Sanificazione a ozono e trattamento odori a Milano e provincia per case, uffici, locali e veicoli. Generatore Ozocid 400 e tecnico formato IWM.',
+  /* the service and the path to it, as the other service pages have (SEO audit, 2026-12-20); booked, so no fixed price */
+  ld: [
+    { '@context': 'https://schema.org', '@type': 'Service', name: 'Sanificazione a ozono a Milano', serviceType: 'Sanificazione a ozono', url: `${ORIGIN}/${OZONE}`,
+      description: 'Sanificazione a ozono e trattamento odori a Milano e provincia per case, uffici, locali e veicoli.', provider: PROVIDER,
+      areaServed: { '@type': 'AdministrativeArea', name: 'Città metropolitana di Milano' } },
+    { '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+      itemListElement: [['Home', ORIGIN], ['Servizi', `${ORIGIN}/servizi`], ['Sanificazione e disinfestazione', `${ORIGIN}/${GROUP}`], ['Sanificazione a ozono', `${ORIGIN}/${OZONE}`]]
+        .map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) }
+  ],
   wa: 'Ciao, vorrei una sanificazione a ozono. Zona: … Ambiente o veicolo: …',
   main: `
   ${crumbs([['Home', ''], ['Servizi', 'servizi/'], ['Sanificazione e disinfestazione', `${GROUP}/`], ['Sanificazione a ozono']])}
@@ -841,10 +867,10 @@ let AUTO_PAGE;
   AUTO_PAGE = { ...AUTO, wa }; /* the car's landing page reads its words (content/landing.js) */
   page({
     dir: 'servizi/apertura-auto', title: 'Apertura auto a Milano, 24 ore su 24', wa,
-    desc: `${AUTO.desc} Uscita a prezzo fisso da € 61,00 IVA inclusa, prezzo del lavoro detto prima di iniziare, fattura sempre.`,
+    desc: `${AUTO.desc} Uscita da € 61,00 IVA inclusa.`,
     ld: [
       { '@context': 'https://schema.org', '@type': 'Service', name: 'Apertura auto a Milano', serviceType: AUTO.name, url: `${ORIGIN}/servizi/apertura-auto`, description: AUTO.desc,
-        provider: { '@type': 'EmergencyService', name: 'Emergenza Risolta', telephone: '+390280889678', url: ORIGIN },
+        provider: PROVIDER, offers: CALL_OUT,
         areaServed: { '@type': 'AdministrativeArea', name: 'Città metropolitana di Milano' } },
       { '@context': 'https://schema.org', '@type': 'BreadcrumbList',
         itemListElement: [['Home', ORIGIN], ['Servizi', `${ORIGIN}/servizi`], [AUTO.name, `${ORIGIN}/servizi/apertura-auto`]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },
@@ -896,7 +922,8 @@ ${AUTO.rows.map(([a, b]) => `        <div class="row"><span class="what">${a}</s
     dir: `servizi/${B.slug}`, title: B.title, wa: B.wa, desc: B.desc,
     ld: [
       { '@context': 'https://schema.org', '@type': 'Service', name: 'Batteria auto scarica a Milano', serviceType: B.name, url, description: B.desc,
-        provider: { '@type': 'EmergencyService', name: 'Emergenza Risolta', telephone: '+390280889678', url: ORIGIN },
+        provider: PROVIDER, /* the fixed price of a jump start, call-out included (content/batteria.js) */
+        offers: { '@type': 'Offer', price: 85.4, priceCurrency: 'EUR', priceSpecification: { '@type': 'PriceSpecification', price: 85.4, priceCurrency: 'EUR', valueAddedTaxIncluded: true } },
         areaServed: { '@type': 'AdministrativeArea', name: 'Città metropolitana di Milano' } },
       { '@context': 'https://schema.org', '@type': 'BreadcrumbList',
         itemListElement: [['Home', ORIGIN], ['Servizi', `${ORIGIN}/servizi`], [B.name, url]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },

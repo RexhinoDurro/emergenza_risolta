@@ -1,6 +1,7 @@
 import Icon from './Icon';
 import PostCards from './PostCards';
 import SiteShell from './SiteShell';
+import TRADES from '@/content/trades';
 import { TEL_HREF, TEL_SHOWN, URGENT, tradeHref } from './nav';
 import { SECTIONS, dayOf, isoDay, ldScript, postLd, postPath } from '@/lib/blog';
 import { ORIGIN } from '@/lib/site';
@@ -115,7 +116,8 @@ export function Article({ post }) {
   const trade = post.trade ? URGENT.find(([href]) => href === tradeHref(post.trade.slug)) : null;
   const url = ORIGIN + postPath(post);
   const tags = [
-    ...(post.trade ? [{ href: `${base}/servizio/${post.trade.slug}`, label: post.trade.name }] : []),
+    /* only a service the site still has: a post about tyre change kept its trade in the dashboard (SEO audit, 2026-12-20) */
+    ...(post.trade && TRADES.some(t => t.slug === post.trade.slug) ? [{ href: `${base}/servizio/${post.trade.slug}`, label: post.trade.name }] : []),
     ...post.categories.map(item => ({ href: `${base}/categoria/${item.slug}`, label: item.name })),
   ];
   const related = post.related ?? [];

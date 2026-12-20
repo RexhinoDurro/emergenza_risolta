@@ -103,6 +103,8 @@ h3 { font-size: var(--fs-h3); line-height: 1.15; }
 .stack > * + * { margin-top: var(--s4); }
 .stack-lg > * + * { margin-top: var(--s5); }
 .ph { font-size: 1.5rem; line-height: 1; flex: none; }
+/* Icons are drawn from the sprite (scripts/icons.js) at the size of the text, as the icon font drew them. */
+svg.ph { display: inline-block; width: 1em; height: 1em; vertical-align: -0.125em; fill: currentColor; }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 .skip { position: absolute; left: var(--s2); top: -100px; background: #fff; color: var(--ink); padding: var(--s3) var(--s4); z-index: 50; font-weight: 700; }
@@ -1055,7 +1057,7 @@ main:has(.closing) + .footer { margin-top: 0; border-top: 1px solid #2C2C2C; }
    heavy or dark fill: on white the icon takes the deep shade, on black
    the light one. Red stays for calling and "what to do now".
    ===================================================================== */
-.ph-duotone::before { opacity: 0.25; }
+/* the light layer of each icon is a quarter of its colour: set in the sprite (scripts/icons.js) */
 .ic, .ic.ic {
   --c: #5F6368; --cb: #DADCE0;
   border: 0; border-radius: 12px;
@@ -1458,7 +1460,7 @@ main:has(.closing) + .footer { margin-top: 0; border-top: 1px solid #2C2C2C; }
    The pest-control pages, short structure (fourteenth round, 2026-12-19): content/pest-page.js
    ===================================================================== */
 /* the animals drawn for us, in the style of the Phosphor Duotone icons beside them (ANIMALS in content/media.js) */
-.ic svg.ph { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 16; stroke-linecap: round; stroke-linejoin: round; }
+.ic svg.ph:not(.ph-duotone) { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 16; stroke-linecap: round; stroke-linejoin: round; }
 .ic svg .tint { fill: currentColor; stroke: none; opacity: 0.25; }
 .ic svg .dot { fill: currentColor; stroke: none; }
 .ic.ic-pest, .ic.ic:has(> .ph-bed), .ic.ic:has(> .ph-paw-print), .ic.ic:has(> .ph-grains) { --c: #C5530A; --cb: #FCAD70; }

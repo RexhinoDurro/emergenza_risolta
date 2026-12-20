@@ -4,6 +4,5 @@ import { sectionRoutes } from '@/lib/blog-routes';
 const routes = sectionRoutes('blog');
 
 export const revalidate = 60;
-export const generateStaticParams = routes.serviceParams;
 export const generateMetadata = routes.serviceMetadata;
 export default routes.servicePage;

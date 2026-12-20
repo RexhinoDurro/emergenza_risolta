@@ -1,5 +1,4 @@
 import { Atkinson_Hyperlegible_Next, Barlow_Semi_Condensed } from 'next/font/google';
-import '@phosphor-icons/web/duotone';
 import './site.css';
 import CookieBar from '@/components/CookieBar';
 import SiteBehaviour from '@/components/SiteBehaviour';
@@ -27,9 +26,12 @@ export const viewport = { width: 'device-width', initialScale: 1, viewportFit: '
 
 export default async function RootLayout({ children }) {
   /* The page's nonce (proxy.js): the one inline script below carries it, so the policy lets it run. */
-  const nonce = (await headers()).get('x-nonce') ?? undefined;
+  const asked = await headers();
+  const nonce = asked.get('x-nonce') ?? undefined;
+  /* English under /en, Italian everywhere else (proxy.js sets x-lang). */
+  const lang = asked.get('x-lang') === 'en' ? 'en' : 'it';
   return (
-    <html lang="it" className={`${display.variable} ${text.variable}`} suppressHydrationWarning>
+    <html lang={lang} className={`${display.variable} ${text.variable}`} suppressHydrationWarning>
       <head>
         {/* The stylesheet shows a few things only when scripts run (.js …): say so before the first paint. */}
         <script nonce={nonce} dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />

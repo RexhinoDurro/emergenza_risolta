@@ -45,6 +45,8 @@ const EN = {
 const ATTRS = ['alt', 'aria-label', 'placeholder', 'title', 'data-error'];
 const LETTER = /[A-Za-zÀ-ÿ]/;
 const SUFFIX = ' | Emergenza Risolta';
+/* the name only when the title still fits 60 characters, as content/generate.js does */
+const named = title => ((title + SUFFIX).length <= 60 ? title + SUFFIX : title);
 
 /* Splits HTML into tags and text, leaving script and style bodies alone. */
 function tokens(html) {
@@ -149,7 +151,7 @@ function englishPages(pages, origin) {
       slug: enSlug,
       lang: 'en',
       alt: itSlug,
-      title: tr(it.title.replace(SUFFIX, '')) + SUFFIX,
+      title: named(tr(it.title.replace(SUFFIX, ''))),
       desc: tr(it.desc),
       wa: waEn(it.wa, dict),
       noindex: it.noindex,

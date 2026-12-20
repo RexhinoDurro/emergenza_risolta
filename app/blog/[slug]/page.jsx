@@ -2,8 +2,8 @@ import { sectionRoutes } from '@/lib/blog-routes';
 
 const routes = sectionRoutes('blog');
 
-/* The posts live when the site was built are written then; a newer one is written on its first visit. */
+/* Written on each visit from the dashboard's data, kept for a minute (lib/blog.js). No list of posts at build time
+   (SEO audit, 2026-12-20): a build made while the dashboard was down or had no posts gave a 500 for every later post. */
 export const revalidate = 60;
-export const generateStaticParams = routes.articleParams;
 export const generateMetadata = routes.articleMetadata;
 export default routes.articlePage;
