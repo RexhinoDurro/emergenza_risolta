@@ -68,10 +68,13 @@ export function proxy(request) {
   if (forward) return forward;
   /* Tyre change is no longer offered. Here and not in next.config.mjs, whose redirects run before the bridge. */
   if (url.pathname === '/servizi/cambio-gomma') return NextResponse.redirect(new URL('/servizi' + url.search, url), 308);
-  if (process.env.NODE_ENV !== 'production') return NextResponse.next();
+  /* The page's language for <html lang> in app/layout.jsx (SEO audit, 2026-12-20): the English pages live under /en.
+     Always set here, so a visitor cannot choose it with a header of their own. */
+  const headers = new Headers(request.headers);
+  headers.set('x-lang', url.pathname === '/en' || url.pathname.startsWith('/en/') ? 'en' : 'it');
+  if (process.env.NODE_ENV !== 'production') return NextResponse.next({ request: { headers } });
   const nonce = btoa(crypto.randomUUID());
   const csp = policy(nonce);
-  const headers = new Headers(request.headers);
   headers.set('x-nonce', nonce);
   headers.set('content-security-policy', csp);
   const response = NextResponse.next({ request: { headers } });

@@ -314,7 +314,7 @@ ${w.does.map(x => `          <li>${icon('check')}<span>${x}</span></li>`).join('
           </div>
           ${privacyCheck('lp')}
           <div class="hp" aria-hidden="true"><label>Sito web <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-          <p class="small" data-not-connected>${T('Modulo non ancora collegato: in questa bozza non invia nulla.')}</p>
+          ${process.env.NEXT_PUBLIC_REQUESTS_URL ? '' : `<p class="small" data-not-connected>${T('Modulo non ancora collegato: in questa bozza non invia nulla.')}</p>`}
           <div><button class="btn btn-ink lp-submit" type="submit">${icon('phone-incoming')}Richiamami</button></div>
           <p class="form-fail" data-form-fail role="alert" hidden></p>
         </form>

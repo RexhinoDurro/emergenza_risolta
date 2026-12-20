@@ -126,7 +126,7 @@ Keep the wordmark. Three lockups to produce: horizontal (header, vans, invoices)
 
 ## Eighth round (9 December 2026, later the same day): overriding the seventh where they differ
 - **Translate in place**: the "EN" button now translates the page where it is (Google's page translator, loaded only on the first tap; `components/Translate.jsx`). It turns into "IT", which gives the Italian back, also in place. The choice is kept in Google's own cookie, so the next page opens in English. Google's own bar is hidden. The logo, the number and the button carry `translate="no"`.
-- **Icons**: one style on the whole site, Phosphor **Duotone** (regular strokes, round caps, a soft fill of the same colour at 30 %), loaded from `@phosphor-icons/web/duotone`; there is no more Bold. Icons in a chip sit on a **dark tile** (`#18181B`, a 1 px white border at 8 %, 12 px corners), never on a filled colour square. Each trade and each idea keeps its own bright colour on that tile (water `#5AA9FF`, power `#FFC24A`, locks `#D5DBE3`, drains `#5BD47A`, tyres `#B9A3FF`, pests `#FF8F57`, cooling `#4FD6EC`, metalwork `#B0BAC6`, clearance `#E3AE78`, ozone `#43D1C6`, video `#FF78AC`, what to do now `#FF6B5E`).
+- **Icons**: one style on the whole site, Phosphor **Duotone** (regular strokes, round caps, a soft fill of the same colour at 30 %), drawn from the site's own sprite `public/icons.svg` (only the icons in use, written by `scripts/icons.js` from `@phosphor-icons/core` since 2026-12-20: the icon font held up every page); there is no more Bold. Icons in a chip sit on a **dark tile** (`#18181B`, a 1 px white border at 8 %, 12 px corners), never on a filled colour square. Each trade and each idea keeps its own bright colour on that tile (water `#5AA9FF`, power `#FFC24A`, locks `#D5DBE3`, drains `#5BD47A`, tyres `#B9A3FF`, pests `#FF8F57`, cooling `#4FD6EC`, metalwork `#B0BAC6`, clearance `#E3AE78`, ozone `#43D1C6`, video `#FF78AC`, what to do now `#FF6B5E`).
 - **"Cosa si è rotto?"** is a grid of twelve dark tiles (`.broke-grid`): 2 columns on phones (2 × 6), 3 from 600 px, 4 from 900 px, 6 from 1200 px (two rows of six). Twelve fills every row.
 - **"Nove mestieri, un numero."** has a twelfth card, "Non sai chi serve?" (a dark frame with the question mark, "Tutti i servizi", "Scrivici" on WhatsApp), so the grid has no empty slot at 2, 3 or 4 columns. The separate "Tutti i servizi" link under the grid is gone.
 - **"Controllaci prima di chiamare." is removed** from the home page. The company data stays in the footer, as the law asks. The footer line saying some images are made with AI is gone too.
@@ -221,3 +221,19 @@ Asked for by Rexhino: the `/lp/` pages had "a bad ui"; make them as good as the 
 - **Car battery is back** (`content/batteria.js`): service page in Italian and English and `/lp/batteria-auto`. Fixed price, written as in the running ad: "Avviamento: 70 € + IVA (85,40 € IVA inclusa)". Like Apertura auto it is outside the count of eight trades. Words and photographs from the old site.
 - **The cookie question is one slim row** (`components/CookieBar.jsx`), directly above the sticky contact bar, at the foot of the screen where there is none. "Rifiuta" and "Accetta" are the same size, white with a black border: red stays for calling. Whenever a phone number, a WhatsApp button, a form's button or the keyboard would meet it, it steps aside and comes back after.
 - **No colour or size of the rest changes.** The same two buttons are on the cookie page, where the current choice is filled in black.
+
+## Nineteenth round (20 December 2026): what the SEO audit asked of the code
+
+Asked for by Rexhino after the SEO audit of the test site. No colour, word or layout changes for the visitor, except where noted.
+
+- **Icons from a sprite.** The Phosphor icon font (183 KB of CSS and a 161 KB font, both holding up the first paint) is gone. `scripts/icons.js` writes `public/icons.svg` with only the icons in use and turns every icon into an inline `<svg><use>`; the duotone back layer keeps its 25 % opacity. The drawn animal icons keep their own stroke rule (`.ic svg.ph:not(.ph-duotone)`). First paint on a phone: about 2.1 s → 0.9 s (Lighthouse, simulated).
+- **Header badge** is the 204 px WebP (17 KB) instead of the 186 KB PNG.
+- **The first-screen film** does not start by itself on a phone that asked to save data or is on 2G/3G: the still stays, a tap plays it.
+- **First-screen photos load at once** on Zone servite and Chi siamo (they waited, lazily, and were the slowest part of those pages).
+- **`<html lang="en">`** on the English pages.
+- **Kept out of Google until finished**: accessibility statement, news, reviews (README, "Kept out of Google").
+- **"Modulo non ancora collegato"** is no longer in the HTML of a form that is connected (`NEXT_PUBLIC_REQUESTS_URL` set at build), so Google never reads it.
+- **Blog**: no page is written at build time (a build without the dashboard used to break every later post); the service tag of a post links only to a service the site still has (no more `/blog/servizio/cambio-gomma`); lists with fewer than three posts stay out of Google.
+- **Titles and descriptions**: the site name only where the title fits 60 characters; the descriptions' closing line is "Uscita da € 61,00 IVA inclusa." (it was 104 characters long and pushed most of them past what Google shows).
+- **Data for Google**: one business with an `@id`, its logo and picture; every service names it as provider, with the call-out fee (€ 61–122 VAT included) where it applies and the € 85,40 jump start on Batteria auto; the ozone page has its service and breadcrumb; posts name the business, with its logo, as publisher. JSON-LD now really escapes "<".
+

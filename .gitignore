@@ -7,6 +7,9 @@ next-env.d.ts
 
 # written by "npm run generate" before every dev and build
 content/pages.json
+# written by scripts/icons.js after it (the icon sprite and its version)
+public/icons.svg
+lib/icons-version.json
 scripts/out/
 
 .DS_Store

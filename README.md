@@ -18,12 +18,12 @@ Node 20 or newer.
 
 | Folder | What it holds |
 |---|---|
-| `app/` | The routes. `layout.jsx` loads the fonts, the icons and the stylesheet. `page.jsx` is the home page, `[...slug]/page.jsx` is every other page, `not-found.jsx` the 404. `sitemap.js` and `robots.js` write those two files. `site.css` is the whole stylesheet. |
+| `app/` | The routes. `layout.jsx` loads the fonts and the stylesheet and sets the page's language (`it`, or `en` under `/en`, from `proxy.js`). `page.jsx` is the home page, `[...slug]/page.jsx` is every other page, `not-found.jsx` the 404. `sitemap.js` and `robots.js` write those two files. `site.css` is the whole stylesheet. |
 | `components/` | The header, the footer and the bottom call bar as React components; their links are in `nav.js`. `SiteBehaviour.jsx` starts the scripts of `lib/enhance.js`. |
 | `content/` | The words of the site. `home.html` is the home page, written by hand. `generate.js` builds every other page from `trades.js` (the eight trades), `extra.js`, `original.js`, `legal.js` and the photo map in `media.js`. |
 | `lib/` | `site.js` reads the pages and builds each page's title, description and link preview. `enhance.js` adds the fee for the current hour, the town search, the form checks and the motion. |
 | `public/` | Photos, films, logos, the ozone documents, the contact card. |
-| `scripts/` | `brand-graphics.js` redraws the link-preview picture and the icons from the client's logos (needs Edge or Chrome, and ffmpeg). |
+| `scripts/` | `brand-graphics.js` redraws the link-preview picture and the icons from the client's logos (needs Edge or Chrome, and ffmpeg). `icons.js` (last step of `npm run generate`) writes `public/icons.svg`, the sprite of the Phosphor icons the pages use. `test-addresses.js` checks every old address, the sitemap and what Google reads. |
 | `DESIGN.md` | The design system: colours, type, spacing, components. |
 
 ## Google Ads landing pages
@@ -41,6 +41,9 @@ Posts are written, scheduled and published in the dashboard (repository `emergen
 | `/blog`, `/guide` | the live posts of each section, newest first, and their categories |
 | `/blog/<slug>`, `/guide/<slug>` | one post: its picture, text, questions and the link to its service page |
 | `/blog/categoria/<slug>`, `/guide/categoria/<slug>` | the posts of one category |
+| `/blog/servizio/<trade>`, `/guide/servizio/<trade>` | the posts about one service |
+
+Nothing of the blog is written at build time: every page is made on its first visit, so a post published after the build answers at once. A category or service list with fewer than three posts (`MIN_LIST_POSTS`) is kept out of Google and the sitemap.
 
 The code is `lib/blog.js` (reading the API), `lib/blog-routes.js` (the routes of a section) and `components/Blog.jsx` (the pages). Each page is cached and rebuilt at most once a minute, so a post planned for 9:00 is on the site by 9:01, and the same goes for `sitemap.xml`. The text of a post arrives as HTML written by the dashboard (`server/blog/body.py`), which escapes every word; the site prints it as it is.
 
@@ -58,7 +61,11 @@ Two things are deliberate:
 - **Page content is HTML, not JSX.** The pages were written as HTML first, and the nine trade pages share one template. Next renders that HTML inside React components.
 - **Links are plain `<a>` tags.** Each page loads as a document, so the small scripts in `lib/enhance.js` always start on a fresh page. The pages are static files, so this stays fast.
 
-Fonts and icons are served from the site itself: nothing is requested from Google or any other third party.
+Fonts and icons are served from the site itself: nothing is requested from Google or any other third party. The icons are one SVG sprite, `public/icons.svg?v=<version>`, built from `@phosphor-icons/core` with only the icons in use (about 50 KB, loaded after the page; the old icon font held up the first paint).
+
+**Kept out of Google** (`NOINDEX` in `content/generate.js`, and their English twins): `/accessibilita`, `/news`, `/recensioni`, until they have their content. Take a page out of the set, and out of `HELD` in `scripts/test-addresses.js`, to index it again. The landing pages `/lp/*` are always out.
+
+**Titles** end with " | Emergenza Risolta" only when the whole title still fits 60 characters; a longer one keeps its own words whole.
 
 ## Addresses
 

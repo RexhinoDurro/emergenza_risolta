@@ -198,7 +198,7 @@ ${EMERGENCIES.map(([id, title, tips, slug, link]) => `        <div id="${id}"><h
 
     /* ---- company ---- */
     chiSiamoWhy: () => `${section('why', 'Un solo numero per i guasti di casa.', `<div class="who-grid">
-        ${M.photo('home-night-v4-ai', 'Anche di notte. Il pronto intervento non chiude: di notte, nel fine settimana e nei giorni di festa.', 'wide')}
+        ${M.photo('home-night-v4-ai', 'Anche di notte. Il pronto intervento non chiude: di notte, nel fine settimana e nei giorni di festa.', 'wide', true)}
         <div class="stack">
           <p class="lead">Quando si rompe qualcosa in casa, in negozio o in ufficio, spesso non sai chi chiamare: l’idraulico, l’elettricista, il fabbro? Noi abbiamo messo i mestieri del pronto intervento sotto un solo nome e un solo numero.</p>
           <p>Chiami, ci dici cosa è successo e dove sei, e organizziamo l’intervento con il tecnico del mestiere giusto: che sia una perdita d’acqua di notte o una ringhiera da rifare.</p>
