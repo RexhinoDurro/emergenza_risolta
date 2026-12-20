@@ -60,7 +60,7 @@ const HOME_CARDS = [
   { href: 'servizi/fabbro-serramenti/', n: 'real-fabbro-cilindro', title: 'Fabbro e serramenti', sub: 'Chiuso fuori, serrature e serrande bloccate', icon: 'key' },
   { href: 'servizi/spurghi/', n: 'real-spurghi-cucina', title: 'Spurghi', sub: 'Fosse piene, scarichi lenti, cattivo odore dai pozzetti', icon: 'toilet' },
   { href: 'servizi/sgombero/', n: 'svc-sgombero-v4-ai', title: 'Sgombero', sub: 'Case, cantine, uffici: sopralluogo e preventivo', icon: 'package', pos: '50% 50%' },
-  { href: 'servizi/disinfestazione/', n: 'real-ozono-generatore', title: 'Disinfestazione', sub: 'Vespe, topi, blatte, cimici dei letti', icon: 'bug' },
+  { href: 'servizi/disinfestazione/', n: 'real-ozono-generatore', title: 'Sanificazione e disinfestazione', sub: 'Vespe, topi, blatte, muffe e cattivi odori', icon: 'bug' },
   { href: 'servizi/climatizzazione/', n: 'svc-climatizzazione-v4-ai', title: 'Climatizzazione', sub: 'Non raffredda, perde acqua, ricarica gas, installazione', icon: 'snowflake', pos: '100% 50%' },
   { href: 'servizi/carpenteria-metallica/', n: 'svc-carpenteria-metallica-v4-ai', title: 'Carpenteria metallica', sub: 'Cancelli, inferriate, ringhiere, saldature', icon: 'hammer' },
 ];
@@ -89,7 +89,7 @@ function page({ dir, file = 'index.html', title, desc, wa, main, ld }) {
 /* ---------- components (IDs from website-building/_shared/master-concepts.md) ---------- */
 const icon = n => `<i class="ph-duotone ph-${n} ph" aria-hidden="true"></i>`;
 const callBtn = (xl) => `<a class="btn btn-call${xl ? ' btn-xl' : ''}" href="tel:+390280889678">${icon('phone')}<span class="verb">Chiama</span> <span class="num">02 8088 9678</span></a>`; /* A1 */
-const waBtn = (label = 'Scrivi su WhatsApp') => `<a class="btn btn-wa" href="{WA}">${icon('whatsapp-logo')}${label}</a>`; /* A2 */
+const waBtn = (label = 'Scrivi su WhatsApp') => `<a class="btn btn-wa" href="{WA}">${icon('whatsapp-logo')}${label}</a>`; /* A2: one label on every page of the site (2026-12-20); the ad pages keep theirs */
 const reqBtn = (label, service) => `<a class="btn btn-ink" href="contatti/#richiesta" data-service="${service}">${label}</a>`; /* A5 */
 const feeNow = (extra) => `<p class="fee-now">
         <span class="amount" data-fee-now>Uscita da € 61,00 IVA inclusa</span>
@@ -178,11 +178,11 @@ const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 const bySlug = Object.fromEntries(TRADES.concat(SUBS).map(t => [t.slug, t]));
 /* A trade's address: the nine trades under servizi/; the pest-control services under the hub (see GROUP) */
 const tradePath = t => moved(t.parent ? `servizi/${t.parent}/${t.slug}` : `servizi/${t.slug}`);
-const tradeRowPic = t => `<li><a class="has-thumb" href="${tradePath(t)}/">${M.img(M.HERO[t.slug], { cls: 'thumb', alt: '' })}<span class="what">${t.name}</span><span class="who">${t.typical}</span>${icon('caret-right')}</a></li>`;
-const tradeRowIc = t => `<li><a class="has-ic" href="${tradePath(t)}/">${M.ic(M.TRADE_ICON[t.slug])}<span class="what">${t.name}</span><span class="who">${t.typical}</span>${icon('caret-right')}</a></li>`;
-const tradeRow = t => `<li><a class="has-ic" href="servizi/${t.slug}/">${M.ic(M.TRADE_ICON[t.slug] || 'wrench')}<span class="what">${t.name}</span><span class="who">${t.typical}</span>${icon('caret-right')}</a></li>`;
+const tradeRowPic = t => `<li><a class="has-thumb" href="${tradePath(t)}/">${M.img(M.HERO[t.slug], { cls: 'thumb', alt: '' })}<span class="what">${t.short || t.name}</span><span class="who">${t.typical}</span>${icon('caret-right')}</a></li>`;
+const tradeRowIc = t => `<li><a class="has-ic" href="${tradePath(t)}/">${M.ic(M.TRADE_ICON[t.slug])}<span class="what">${t.short || t.name}</span><span class="who">${t.typical}</span>${icon('caret-right')}</a></li>`;
+const tradeRow = t => `<li><a class="has-ic" href="servizi/${t.slug}/">${M.ic(M.TRADE_ICON[t.slug] || 'wrench')}<span class="what">${t.short || t.name}</span><span class="who">${t.typical}</span>${icon('caret-right')}</a></li>`;
 /* The hub's ten services, in this order: the nine pest-control pages, then the ozone page (on appointment). */
-const GROUP_ROWS = SUBS.map(tradeRowIc).concat(`<li><a class="has-ic" href="${OZONE}/">${M.ic('wind')}<span class="what">Sanificazione a ozono</span><span class="who">Odori, muffe, ambienti e veicoli</span>${icon('caret-right')}</a></li>`);
+const GROUP_ROWS = SUBS.map(tradeRowIc).concat(`<li><a class="has-ic" href="${OZONE}/">${M.ic('wind')}<span class="what">Sanificazione a ozono</span><span class="who">Case, uffici e veicoli, su appuntamento</span>${icon('caret-right')}</a></li>`);
 const X = require('./extra.js')({ section, band, faq, feeTable, townSearch, callBtn, T, TRADES });
 const O = require('./original.js')({ M, section, band, faq, feeTable, callBtn, waBtn, warning, T, facts, TRADES });
 
@@ -226,7 +226,7 @@ for (const t of TRADES.concat(SUBS)) {
   ${crumbs([['Home', ''], ['Servizi', 'servizi/'], [t.name]])}
 
   <!-- 1. Hero -->
-  ${hero({ h1: t.h1, lead: t.lead, actions: `${callBtn(true)}\n        ${waBtn(t.waLabel || 'Manda una foto su WhatsApp')}`, fee: feeNow('Vale per Milano e tutta la provincia.'), media: M.heroFilm(t.slug) })}
+  ${hero({ h1: t.h1, lead: t.lead, actions: `${callBtn(true)}\n        ${waBtn()}`, fee: feeNow('Vale per Milano e tutta la provincia.'), media: M.heroFilm(t.slug) })}
 
   <!-- 2. Safety steps (S4 + S1) -->
   ${section('now', t.nowTitle, `<ol class="step-cards">
@@ -322,7 +322,7 @@ ${bookable.map(t => '        ' + tradeRowPic(t)).join('\n')}
 
       <h2 class="group-title">Solo su appuntamento</h2>
       <ul class="rows two">
-        <li><a class="has-thumb" href="sanificazione-ozono/">${M.img('real-ozono-generatore', { cls: 'thumb', alt: '' })}<span class="what">Sanificazione a ozono</span><span class="who">Odori, muffe, ambienti e veicoli</span>${icon('caret-right')}</a></li>
+        <li><a class="has-thumb" href="sanificazione-ozono/">${M.img('real-ozono-generatore', { cls: 'thumb', alt: '' })}<span class="what">Sanificazione a ozono</span><span class="who">Case, uffici e veicoli, su appuntamento</span>${icon('caret-right')}</a></li>
         <li><a class="has-thumb" href="videoassistenza/">${M.img('video-hero-v4-ai', { cls: 'thumb', alt: '' })}<span class="what">Videoassistenza</span><span class="who">Un tecnico guarda il guasto con te, in videochiamata</span>${icon('caret-right')}</a></li>
       </ul>
     </div>
@@ -410,7 +410,7 @@ page({
         <li><strong>Pagamento</strong> ${T('Carta, bancomat o bonifico.')}</li>
         <li><strong>Videoassistenza</strong> Il costo te lo diciamo quando ti richiamiamo, prima della videochiamata.</li>
       </ul>
-      <div class="actions" style="margin-top: var(--s5)">${callBtn()}${waBtn('Chiedi su WhatsApp')}</div>`)}
+      <div class="actions" style="margin-top: var(--s5)">${callBtn()}${waBtn()}</div>`)}
 
   ${X.prezziExtra()}`
 });
@@ -610,7 +610,7 @@ page({
   main: `
   ${crumbs([['Home', ''], ['Servizi', 'servizi/'], ['Sanificazione e disinfestazione', `${GROUP}/`], ['Sanificazione a ozono']])}
 
-  ${hero({ photo: 'real-ozono-finestra', h1: 'Sanificazione a ozono a Milano, su appuntamento.', lead: 'Contro cattivi odori, muffe e contaminazione microbica, in case, uffici, locali e veicoli. Senza l’applicazione abituale di pesticidi chimici convenzionali.', actions: `${reqBtn('Richiedi la sanificazione', 'Sanificazione a ozono')}\n        ${waBtn('Manda le foto su WhatsApp')}` })}
+  ${hero({ photo: 'real-ozono-finestra', h1: 'Sanificazione a ozono a Milano, su appuntamento.', lead: 'Contro cattivi odori, muffe e contaminazione microbica, in case, uffici, locali e veicoli. Senza l’applicazione abituale di pesticidi chimici convenzionali.', actions: `${reqBtn('Richiedi la sanificazione', 'Sanificazione a ozono')}\n        ${waBtn()}` })}
 
   <!-- 2. Is it for me, and when is it not -->
   ${O.ozonoForYou()}
@@ -632,7 +632,7 @@ page({
   ${band('prezzo', 'Prezzo e appuntamento.', `<div class="agreement">
         <p class="lead" style="margin-top: var(--s4)">${T('Prezzo e durata: te li diciamo prima, dopo aver visto le foto o fatto un sopralluogo.')}</p>
         <div class="actions">${reqBtn('Richiedi la sanificazione', 'Sanificazione a ozono')}
-        ${waBtn('Manda le foto su WhatsApp')}</div>
+        ${waBtn()}</div>
       </div>`)}
 
   <!-- 5. Where it is used -->
@@ -854,7 +854,7 @@ let AUTO_PAGE;
     main: `
   ${crumbs([['Home', ''], ['Servizi', 'servizi/'], [AUTO.name]])}
 
-  ${hero({ h1: 'Apertura auto a Milano, giorno e notte.', lead: 'Chiavi chiuse in macchina, perse o nel bagagliaio? Ti raggiungiamo dove si trova l’auto, in strada, nei parcheggi e nei garage, e la apriamo senza forzarla. Il prezzo del lavoro lo senti sul posto, prima di iniziare.', actions: `${callBtn(true)}\n        ${waBtn('Manda la posizione su WhatsApp')}`, fee: feeNow('Vale per Milano e tutta la provincia.'), media: `<figure class="hero-photo">${M.img('svc-apertura-auto-v1-ai', { eager: true })}</figure>` })}
+  ${hero({ h1: 'Apertura auto a Milano, giorno e notte.', lead: 'Chiavi chiuse in macchina, perse o nel bagagliaio? Ti raggiungiamo dove si trova l’auto, in strada, nei parcheggi e nei garage, e la apriamo senza forzarla. Il prezzo del lavoro lo senti sul posto, prima di iniziare.', actions: `${callBtn(true)}\n        ${waBtn()}`, fee: feeNow('Vale per Milano e tutta la provincia.'), media: `<figure class="hero-photo">${M.img('svc-apertura-auto-v1-ai', { eager: true })}</figure>` })}
 
   ${section('now', 'Mentre aspetti, tre cose.', `<ol class="step-cards">
         <li><span class="step-pic">${P.picto('chiami-scrivi')}</span><span class="step-no" aria-hidden="true">1</span><p>Non rompere il vetro e non forzare la portiera: il danno costa più dell’apertura.</p></li>
@@ -906,7 +906,7 @@ ${AUTO.rows.map(([a, b]) => `        <div class="row"><span class="what">${a}</s
     main: `
   ${crumbs([['Home', ''], ['Servizi', 'servizi/'], [B.name]])}
 
-  ${hero({ h1: B.h1, lead: B.lead, actions: `${callBtn(true)}\n        ${waBtn(B.waLabel)}`, fee: `<p class="fee-now">
+  ${hero({ h1: B.h1, lead: B.lead, actions: `${callBtn(true)}\n        ${waBtn()}`, fee: `<p class="fee-now">
         <span class="amount">${B.PRICE}</span>
         <span>${B.included}</span>
       </p>`, photo: M.HERO[B.slug] })}
@@ -959,6 +959,26 @@ if (english.missing.length) console.warn(`content/en: ${english.missing.length} 
    After the English pages: they have no English twin. Hidden from Google and from the menu. */
 pages.push(...require('./landing.js')({ faq, M, P, T, TRADES, SUBS, AUTO: AUTO_PAGE, feeTable, warning, privacyCheck, fText, waUrl })
   .map(p => ({ ...p, html: relink(p.html), ...(p.variants ? { variants: Object.fromEntries(Object.entries(p.variants).map(([k, v]) => [k, { ...v, html: relink(v.html) }])) } : {}) })));
+
+/* ---------- draft markers (2026-12-20) ----------
+   T() wraps what the client has not confirmed. Those words never reach the public site: unless SHOW_DRAFTS=on
+   (a review build), every marked span is taken out, with any paragraph, list item or question left empty by it. */
+const SHOW_DRAFTS = process.env.SHOW_DRAFTS === 'on';
+function publish(html) {
+  if (SHOW_DRAFTS || !html) return html;
+  let out = html.replace(/\s*<span class="todo">[^<]*<\/span>/g, '');
+  for (let i = 0; i < 3; i++) out = out
+    .replace(/<(p|li|dd)\b[^>]*>\s*<\/\1>\s*/g, '')
+    .replace(/<div class="a"( lang="\w+")?>\s*<\/div>/g, '')
+    .replace(/<details\b[^>]*>\s*<summary\b[^>]*>[\s\S]*?<\/summary>\s*<\/details>\s*/g, '')
+    .replace(/<(ul|ol)\b[^>]*>\s*<\/\1>\s*/g, '');
+  if (/class="todo"/.test(out)) throw new Error('a draft marker survived: ' + out.match(/.{60}class="todo".{60}/)[0]);
+  return out;
+}
+const published = p => ({ ...p, html: publish(p.html),
+  ...(p.variants ? { variants: Object.fromEntries(Object.entries(p.variants).map(([k, v]) => [k, { ...v, html: publish(v.html) }])) } : {}) });
+pages.splice(0, pages.length, ...pages.map(published));
+if (notFound) notFound = published(notFound);
 
 /* ---------- hand the pages to Next (app/ reads this file; the sitemap and robots.txt are app/sitemap.js and app/robots.js) ---------- */
 fs.writeFileSync(path.join(__dirname, 'pages.json'), JSON.stringify({ origin: ORIGIN, pages, notFound }, null, 1) + '\n');

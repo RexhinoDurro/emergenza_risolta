@@ -175,17 +175,16 @@ ${w.steps.map(([a, b]) => `          <li><strong>${a}</strong> ${b}</li>`).join(
   /* The hub shows the work itself: three jobs, each photo opens its page. */
   const SHOWN = [['vespe-calabroni', 'svc-vespe-calabroni-4-ai'], ['derattizzazione', 'svc-disinfestazione-lavoro-2-ai'], ['blatte-scarafaggi', 'svc-blatte-scarafaggi-4-ai']];
   const shown = () => section('al-lavoro', 'Così lavoriamo, caso per caso.', `<ul class="job-cards">
-${SHOWN.map(([s, p]) => `        <li><a href="${tradePath(bySlug[s])}/">${M.img(p)}<span class="name">${bySlug[s].name}${icon('caret-right')}</span><span class="did">${WORK[s].steps[1].join(' ')}</span></a></li>`).join('\n')}
+${SHOWN.map(([s, p]) => `        <li><a href="${tradePath(bySlug[s])}/">${M.img(p)}<span class="name">${bySlug[s].short || bySlug[s].name}${icon('caret-right')}</span><span class="did">${WORK[s].steps[1].join(' ')}</span></a></li>`).join('\n')}
       </ul>`);
 
-  /* The safety steps, and who rings the bell: what the visitor has to know between the call and the visit. */
+  /* The safety steps: only what the visitor can do while waiting. "Who comes" is told by "Come funziona" (2026-12-20). */
   const now = t => section('now', t.nowTitle, `<ul class="step-cards">
 ${t.steps.map((s, i) => `        <li><span class="step-pic">${P.picto((t.pictos || P.STEP_PICTOS[t.slug] || [])[i] || 'chiami-scrivi')}</span><p>${s}</p></li>`).join('\n')}
-        <li><span class="step-pic">${P.picto('chi-mandiamo')}</span><p>Ti diciamo chi arriva e quando. Ha la divisa nera con il logo Emergenza Risolta.</p></li>
       </ul>
       ${t.warning ? warning(t.warning) : ''}`);
 
-  const row = s => `<li><a class="has-ic" href="${tradePath(bySlug[s])}/">${M.ic(M.TRADE_ICON[s] || 'wrench')}<span class="what">${bySlug[s].name}</span><span class="who">${bySlug[s].typical}</span>${icon('caret-right')}</a></li>`;
+  const row = s => `<li><a class="has-ic" href="${tradePath(bySlug[s])}/">${M.ic(M.TRADE_ICON[s] || 'wrench')}<span class="what">${bySlug[s].short || bySlug[s].name}</span><span class="who">${bySlug[s].typical}</span>${icon('caret-right')}</a></li>`;
   const others = t => section('altri', t.parent ? 'Hai visto altro?' : 'Serve un altro mestiere?', `<ul class="rows three">
 ${t.related.map(s => '        ' + row(s)).join('\n')}
       </ul>
@@ -207,7 +206,7 @@ ${groupRows.map(r => '        ' + r).join('\n')}
   </section>`;
 
   const main = t => [
-    hero({ h1: t.h1, lead: t.lead, actions: `${callBtn(true)}\n        ${waBtn(t.waLabel || 'Manda una foto su WhatsApp')}`, fee: feeNow('Vale per Milano e tutta la provincia.'), media: M.heroShot(t.slug), shot: !!M.HERO[t.slug] }),
+    hero({ h1: t.h1, lead: t.lead, actions: `${callBtn(true)}\n        ${waBtn()}`, fee: feeNow('Vale per Milano e tutta la provincia.'), media: M.heroShot(t.slug), shot: !!M.HERO[t.slug] }),
     t.warning ? now(t) : '',
     promises(),
     t.parent ? cases(t) : kinds(),

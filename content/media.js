@@ -242,7 +242,7 @@ const card = ({ href, n, title, sub = '', icon = '', booked = false, wa = '', po
   /* the photo stays clean; the trade's icon stands next to its name (2026-12-09, third pass) */
   return `<li class="svc-card"><a class="svc-main" href="${href}"><span class="shot">${pic}</span><span class="svc-head">${icon ? `<span class="ic" aria-hidden="true"><i class="ph-duotone ph-${icon} ph"></i></span>` : ''}<span class="what">${title}</span></span>${sub ? `<span class="who">${sub}</span>` : ''}</a><span class="svc-foot">${action}<a class="more" href="${href}">${more}<i class="ph-duotone ph-caret-right ph" aria-hidden="true"></i><span class="vh">: ${title}</span></a></span></li>`;
 };
-const EXTRA_TILES = [['sanificazione-ozono/', 'ozono-macchina-ai', 'Sanificazione a ozono', 'Odori, muffe, ambienti e veicoli'], ['videoassistenza/', 'video-hero-v4-ai', 'Videoassistenza', 'Un tecnico guarda il guasto con te']];
+const EXTRA_TILES = [['sanificazione-ozono/', 'ozono-macchina-ai', 'Sanificazione a ozono', 'Case, uffici e veicoli, su appuntamento'], ['videoassistenza/', 'video-hero-v4-ai', 'Videoassistenza', 'Un tecnico guarda il guasto con te']];
 
 /* One icon per trade, all in the same colour (website rules: never a different colour per service). */
 const TRADE_ICON = {

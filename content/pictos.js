@@ -61,7 +61,7 @@ const STEP_PICTOS = {
   elettricista: ['quadro-bagnato', 'presa-no'],
   'fabbro-serramenti': ['porta-no', 'foto-whatsapp'],
   spurghi: ['wc-no', 'tombino-no', 'lontano'],
-  disinfestazione: ['lontano', 'nido-no'],
+  disinfestazione: ['lontano', 'foto-whatsapp'],
   climatizzazione: ['telecomando', 'secchio', 'interruttore-giu'],
   'carpenteria-metallica': ['struttura-instabile', 'saldatura-no', 'foto-whatsapp'],
   sgombero: ['oggetti-valore', 'foto-stanze'],

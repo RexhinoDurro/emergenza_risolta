@@ -132,8 +132,9 @@ module.exports = [
     h1: 'Sanificazione e disinfestazione a Milano.',
     lead: 'Per case, condomini, uffici e negozi. Scegli qui sotto cosa hai visto, oppure chiamaci: ti spieghiamo come interveniamo.',
     wa: 'Ciao, ho un problema di insetti, topi o vespe. Zona: … Cosa ho visto: …',
-    nowTitle: 'Mentre aspetti, stai lontano dal nido.',
-    steps: ['Tieni lontani bambini e animali.', 'Se è un nido di vespe o calabroni, non avvicinarti e non provare a toglierlo.'],
+    /* the hub speaks for every pest, not only for wasps (2026-12-20); the nest advice is on the wasp page */
+    nowTitle: 'Mentre aspetti, tieni lontani bambini e animali.',
+    steps: ['Tieni lontani bambini e animali.', 'Non toccare insetti, topi o nidi: se puoi, mandaci una foto da lontano.'],
     rows: [
       ['Nido di vespe o calabroni', 'Dicci dove si trova il nido.'],
       ['Blatte, formiche o altri insetti in casa', 'Dicci in quale stanza li vedi e da quanto tempo.'],

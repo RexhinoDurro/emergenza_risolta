@@ -8,7 +8,8 @@
    The cookie page was rewritten for this site on 19 December 2026 (lib/ads.js, lib/arrival.js); the privacy page was not. */
 
 module.exports = ({ T, facts }) => {
-  const draftOf = day => `<p>${T('Bozza, da validare: testo in attesa di approvazione da parte del consulente legale dell’azienda.')}</p>
+  /* the draft notice is public, as on the live site: a plain note, not a draft marker (2026-12-20) */
+  const draftOf = day => `<p class="small">Bozza, da validare: testo in attesa di approvazione da parte del consulente legale dell’azienda.</p>
       <p class="small">Ultimo aggiornamento: ${day}</p>`;
   const draft = draftOf('29 ottobre 2026');
   const stack = `<p>${T('Elenco ripreso dal sito attuale: va aggiornato con l’hosting e i moduli del nuovo sito.')}</p>`;

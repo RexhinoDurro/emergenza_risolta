@@ -340,7 +340,7 @@ module.exports = [
     related: others('tarli-derrate'), parent: 'disinfestazione'
   },
   {
-    slug: 'muffe-ozono', name: 'Muffe, odori e sanificazione all’ozono', typical: 'Muffa, cattivi odori, ozono', bookable: true,
+    slug: 'muffe-ozono', name: 'Muffe, odori e sanificazione all’ozono', short: 'Muffe e cattivi odori', typical: 'Muffa sui muri, odori che non vanno via', bookable: true,
     title: 'Muffe e cattivi odori a Milano: bonifica e sanificazione all’ozono',
     desc: 'Valutazione di muffe, funghi e cattivi odori a Milano e provincia: rimozione della muffa visibile, indicazioni sulle cause e trattamento complementare all’ozono con OZOCID 400.',
     h1: 'Muffa o cattivi odori? Prima la causa, poi l’ozono se serve.',

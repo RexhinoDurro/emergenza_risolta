@@ -1650,5 +1650,10 @@
  "Rifiuta": "Reject",
  "Accetta": "Accept",
  "Con JavaScript disattivato il codice di Google non si carica: non c’è nulla da scegliere.": "With JavaScript turned off Google’s code doesn’t load: there is nothing to choose.",
- "Ciao, ho la batteria dell’auto scarica. Dove sono: … Auto: …": "Hi, my car battery is flat. Where I am: … Car: …"
+ "Ciao, ho la batteria dell’auto scarica. Dove sono: … Auto: …": "Hi, my car battery is flat. Where I am: … Car: …",
+ "Mentre aspetti, tieni lontani bambini e animali.": "While you wait, keep children and pets away.",
+ "Non toccare insetti, topi o nidi: se puoi, mandaci una foto da lontano.": "Don’t touch insects, rats or nests: if you can, send us a photo from a distance.",
+ "Case, uffici e veicoli, su appuntamento": "Homes, offices and vehicles, by appointment",
+ "Muffa sui muri, odori che non vanno via": "Mould on the walls, smells that won’t go away",
+ "Vespe, topi, blatte, muffe e cattivi odori": "Wasps, rats, cockroaches, mould and bad smells"
 }

@@ -27,10 +27,6 @@ export const GROUP = [
   [`${G}/muffe-ozono`, 'Muffe e cattivi odori'],
   [`${G}/sanificazione-ozono`, 'Sanificazione a ozono']
 ];
-export const BOOKED = [
-  [`${G}/sanificazione-ozono`, 'Sanificazione a ozono'],
-  ['/videoassistenza', 'Videoassistenza']
-];
 export const MAIN = [
   ['/pronto-intervento', 'Pronto intervento'],
   ['/prezzi', 'Prezzi'],
@@ -66,9 +62,9 @@ const byHref = Object.fromEntries(URGENT);
 /* the address of a trade by its slug (the dashboard's): disinfestazione is the hub */
 export const tradeHref = slug => (slug === 'disinfestazione' ? G : `/servizi/${slug}`);
 export const FOOTER = [
-  ['Servizi', [...['idraulico', 'elettricista', 'fabbro-serramenti', 'spurghi', 'climatizzazione', 'carpenteria-metallica', 'disinfestazione', 'sgombero'].map(s => [tradeHref(s), byHref[tradeHref(s)]]), ['/servizi/apertura-auto', 'Apertura auto'], ['/servizi/batteria-auto', 'Batteria auto']], 'wide'],
+  ['Servizi', [...['idraulico', 'elettricista', 'fabbro-serramenti', 'spurghi', 'climatizzazione', 'carpenteria-metallica', 'disinfestazione', 'sgombero'].map(s => [tradeHref(s), byHref[tradeHref(s)]]), ['/servizi/apertura-auto', 'Apertura auto'], ['/servizi/batteria-auto', 'Batteria auto'], ['/videoassistenza', 'Videoassistenza']], 'wide'],
+  /* the ozone page is in this group, so it is listed once (2026-12-20: the "Su appuntamento" column repeated it) */
   ['Sanificazione e disinfestazione', GROUP],
-  ['Su appuntamento', BOOKED],
   ['Aiuto', [
     ['/pronto-intervento', 'Pronto intervento: cosa fare subito'],
     ['/guide', 'Guide: cosa fare se…'],
