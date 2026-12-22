@@ -120,7 +120,7 @@ const WORK = {
   }
 };
 
-module.exports = ({ M, P, hero, section, band, warning, faq, feeTable, callBtn, waBtn, feeNow, icon, waUrl, tradePath, bySlug, groupRows }) => {
+module.exports = ({ M, P, hero, section, band, warning, faq, feeTable, callBtn, waBtn, reqBtn, feeNow, icon, waUrl, tradePath, bySlug, groupRows, ozonePart }) => {
   /* The questions the page still has to answer: the price has its own section. */
   const questions = t => t.faq.filter(([, a]) => a !== 'PRICE');
 
@@ -151,7 +151,7 @@ ${rows.map(c => '          ' + caseRow(c, slug)).join('\n')}
   const cases = t => section('casi', CASES[t.slug].some(c => c[3] === 'chiama') ? 'Cosa vedi? Scegli il tuo caso.' : 'Cosa ti serve? Scegli il tuo caso.', `${caseLists(CASES[t.slug], t.slug)}
       <p class="booked">Non trovi il tuo caso? Chiama, o <a href="{WA}">scrivici su WhatsApp</a>.${t.extraLink ? ` Vedi anche: <a href="${t.extraLink[0]}">${t.extraLink[1]}</a>.` : ''}</p>`);
 
-  const price = t => band('prezzi', t.bookable ? t.priceH2 : 'Paghi l’uscita, da € 61 a € 122. Il lavoro solo se dici sì.', `<div class="price-grid">
+  const price = t => band('prezzi', t.bookable ? t.priceH2 : `${t.parent ? 'Paghi' : 'Disinfestazione: paghi'} l’uscita, da € 61 a € 122. Il lavoro solo se dici sì.`, `<div class="price-grid">
         <div>
           ${feeTable()}
         </div>
@@ -159,9 +159,11 @@ ${rows.map(c => '          ' + caseRow(c, slug)).join('\n')}
           <dl class="two-costs">
             <div><dt>L’uscita</dt><dd>Il tecnico arriva, guarda il problema e ti dice quanto costa il lavoro.</dd></div>
             <div><dt>Il lavoro</dt><dd>Lo paghi solo se approvi il prezzo. Decidi prima di iniziare.</dd></div>
+            ${t.parent ? '' : '<div><dt>La sanificazione a ozono</dt><dd>Su appuntamento. Prezzo e durata te li diciamo prima, dopo aver visto le foto o fatto un sopralluogo.</dd></div>'}
           </dl>
           <p class="small"><a href="prezzi/">Cosa copre l’uscita e cosa no</a></p>
-          <div class="actions">${callBtn()}</div>
+          <div class="actions">${callBtn()}${t.parent ? '' : `
+          ${reqBtn('Richiedi la sanificazione', 'Sanificazione a ozono')}`}</div>
         </div>
       </div>`);
 
@@ -229,6 +231,8 @@ ${groupRows.map(r => '        ' + r).join('\n')}
     t.warning ? now(t) : '',
     promises(),
     t.parent ? cases(t) : kinds(),
+    /* the hub: the ozone part, the main service (22 December 2026, content/generate.js) */
+    t.parent ? '' : ozonePart(),
     price(t),
     t.parent ? work(t) : shown(),
     t.warning ? '' : now(t),
@@ -238,10 +242,12 @@ ${groupRows.map(r => '        ' + r).join('\n')}
     others(t)
   ].filter(Boolean).join('\n\n  ');
 
-  /* "Muffe e cattivi odori" merged into the ozone page (20 December 2026): its cases and its way of working on mould
-     are drawn there (content/generate.js, OZONE); its old address forwards there (next.config.mjs). */
+  /* "Muffe e cattivi odori" merged into the ozone page (20 December 2026), and the ozone page into the hub (22 December
+     2026): its cases and its way of working on mould are drawn in the hub's ozone part (content/generate.js, ozonePart);
+     the old addresses forward there (next.config.mjs). */
   const ozone = {
-    cases: () => section('casi', 'Cosa ti serve? Scegli il tuo caso.', `${caseLists(CASES['muffe-ozono'], 'muffe-ozono')}
+    cases: () => section('ozono', 'Sanificazione a ozono: muffa e cattivi odori.', `<p class="measure" style="margin-top: var(--s3)">Su appuntamento, per case, uffici, locali e veicoli. Scegli il tuo caso.</p>
+      ${caseLists(CASES['muffe-ozono'], 'muffe-ozono')}
       <p class="booked">Non trovi il tuo caso? Chiama, o <a href="{WA}">scrivici su WhatsApp</a>.</p>`),
     mould: () => {
       const pic = M.pick('svc-muffe-ozono-4-ai', '');

@@ -169,6 +169,11 @@ svg.ph { display: inline-block; width: 1em; height: 1em; vertical-align: -0.125e
 .menu-panel a.has-ic { gap: var(--s3); min-height: 60px; }
 .menu-panel .ic { width: 40px; height: 40px; }
 .menu-panel .ic .ph { font-size: 1.375rem; }
+/* the main service, set apart at the top of the menu (ozone, 2026-12-22): a red frame, the icon on red, a line under its name */
+.menu-panel a.is-main { min-height: 72px; padding: var(--s3); margin-bottom: var(--s2); border: 2px solid var(--red-on-black); border-radius: 10px; background: #1a1a1a; }
+.menu-panel a.is-main .ic { background: var(--red-on-black); color: #fff; border-radius: 8px; flex: none; }
+.menu-panel .menu-text { display: flex; flex-direction: column; gap: 2px; }
+.menu-panel .menu-line { font-family: var(--text); font-weight: 400; font-size: 0.9375rem; color: var(--on-black-muted); }
 /* a long group of the menu, folded (2026-12-19): the line reads like a menu link and opens the list in place */
 .menu-panel ul + .menu-fold, .menu-fold + h2 { margin-top: var(--s5); }
 .menu-fold > summary { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); min-height: 48px; font-family: var(--display); font-weight: 700; font-size: 1.25rem; cursor: pointer; list-style: none; border-bottom: 1px solid #2c2c2c; }
@@ -652,6 +657,8 @@ img.doc { width: 100%; max-width: 20rem; height: auto; border: 1px solid var(--l
 .rows .thumb { grid-column: 1; grid-row: 1 / span 2; width: 88px; height: 66px; object-fit: cover; border-radius: var(--radius); }
 .rows .has-thumb .what, .rows .has-thumb .who { grid-column: 2; }
 .rows .has-thumb .ph { grid-column: 3; }
+/* the hub's main service, first in its list (ozone, 2026-12-22): a warm row with a red edge */
+.rows a.is-main { background: var(--surface-warm); box-shadow: inset 4px 0 0 var(--red); padding-left: var(--s4); }
 @media (min-width: 600px) {
   .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .pic.wide img { aspect-ratio: 21 / 9; }

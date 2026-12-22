@@ -12,10 +12,12 @@ export const URGENT = [
   ['/servizi/carpenteria-metallica', 'Carpenteria metallica'],
   ['/servizi/sgombero', 'Sgombero']
 ];
-/* Sanificazione e disinfestazione (2026-12-19): the hub, the nine pest-control pages and the ozone page under it
-   (content/generate.js, GROUP). The names are those of content/disinfestazione.js. */
+/* Sanificazione e disinfestazione (2026-12-19): the hub and the pest-control pages under it (content/generate.js, GROUP).
+   The names are those of content/disinfestazione.js. Ozone, the main service, is part of the hub since 22 December 2026
+   (#ozono), and comes first. */
 const G = '/servizi/sanificazione-disinfestazione';
 export const GROUP = [
+  [`${G}#ozono`, 'Sanificazione a ozono'],
   [`${G}/derattizzazione`, 'Derattizzazione'],
   [`${G}/blatte-scarafaggi`, 'Blatte e scarafaggi'],
   [`${G}/formiche-insetti-striscianti`, 'Formiche e insetti striscianti'],
@@ -23,8 +25,7 @@ export const GROUP = [
   [`${G}/vespe-calabroni`, 'Vespe e calabroni'],
   [`${G}/cimici-dei-letti`, 'Cimici dei letti'],
   [`${G}/pulci-zecche-acari`, 'Pulci, zecche e acari'],
-  [`${G}/tarli-derrate`, 'Tarli e infestanti delle derrate'],
-  [`${G}/sanificazione-ozono`, 'Sanificazione a ozono']
+  [`${G}/tarli-derrate`, 'Tarli e infestanti delle derrate']
 ];
 export const MAIN = [
   ['/pronto-intervento', 'Pronto intervento'],
@@ -34,9 +35,11 @@ export const MAIN = [
   ['/contatti', 'Contatti']
 ];
 
-/* The phone menu starts from what has happened, not from the name of a trade. */
+/* The phone menu starts from what has happened, not from the name of a trade.
+   Ozone first and set apart, the main service (the client, 22 December 2026): [address, name, icon, 'main', line]. */
 export const MENU = [
   ['Cosa è successo?', [
+    [G, 'Sanificazione a ozono', 'wind', 'main', 'Muffa e cattivi odori. Anche vespe, topi e insetti'],
     ['/servizi/idraulico', 'Perde acqua', 'drop'],
     ['/servizi/fabbro-serramenti', 'Chiuso fuori casa', 'key'],
     ['/servizi/elettricista', 'Salta la corrente', 'lightning'],
@@ -44,7 +47,6 @@ export const MENU = [
     ['/servizi/sgombero', 'Casa o cantina da svuotare', 'package'],
     ['/servizi/apertura-auto', 'Chiavi chiuse in macchina', 'car'],
     ['/servizi/batteria-auto', 'L’auto non parte', 'car-battery'],
-    [G, 'Vespe, topi, insetti', 'bug'],
     ['/pronto-intervento', 'Cosa fare subito, mentre aspetti', 'first-aid']
   ]],
   /* folded: one line in the menu until it is opened, so the ten pages do not push everything else down */
@@ -99,11 +101,12 @@ export const URGENT_EN = [
   ['/en/services/property-clearance', 'Property clearance']
 ];
 export const BOOKED_EN = [
-  ['/en/ozone-sanitization', 'Ozone sanitising'],
+  ['/en/services/pest-control#ozono', 'Ozone sanitising'],
   ['/en/video-assistance', 'Video assistance']
 ];
 export const MENU_EN = [
   ['What happened?', [
+    ['/en/services/pest-control', 'Ozone sanitising', 'wind', 'main', 'Mould and bad smells. Also wasps, rats and insects'],
     ['/en/services/plumber', 'Water leaking', 'drop'],
     ['/en/services/locksmith-windows-doors', 'Locked out', 'key'],
     ['/en/services/electrician', 'Power keeps tripping', 'lightning'],
@@ -111,7 +114,6 @@ export const MENU_EN = [
     ['/en/services/property-clearance', 'House or cellar to clear', 'package'],
     ['/en/services/car-unlocking', 'Keys locked in the car', 'car'],
     ['/en/services/car-battery', 'Car won’t start', 'car-battery'],
-    ['/en/services/pest-control', 'Wasps, rats, insects', 'bug'],
     ['/en/emergency', 'What to do now, while you wait', 'first-aid']
   ]],
   ['Services', [

@@ -56,6 +56,8 @@ for (const file of CODE) {
 for (const file of CODE) {
   const text = fs.readFileSync(file, 'utf8');
   for (const m of text.matchAll(/icon:\s*['"]([a-z0-9-]+)['"]/g)) if (exists(m[1])) names.add(m[1]);
+  /* the menu's entries (components/nav.js): [address, name, icon, …] */
+  for (const m of text.matchAll(/\[\s*[\w`'"${}\/#.-]+,\s*'[^']*',\s*'([a-z0-9-]+)'/g)) if (exists(m[1])) names.add(m[1]);
 }
 
 const symbols = [...names].sort().map(name => {

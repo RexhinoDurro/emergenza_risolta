@@ -127,11 +127,13 @@ module.exports = [
        (content/generate.js, GROUP), with the ozone page and the nine pest-control pages under it. The slug stays
        "disinfestazione": it is the trade the dashboard knows. */
     slug: 'disinfestazione', name: 'Sanificazione e disinfestazione', typical: 'Ozono, vespe, topi, blatte, cimici dei letti',
-    title: 'Sanificazione e disinfestazione a Milano: ozono, vespe, topi, insetti',
-    desc: 'Disinfestazione, derattizzazione e sanificazione a ozono a Milano e provincia per case, condomini, uffici e negozi.',
-    h1: 'Sanificazione e disinfestazione a Milano.',
-    lead: 'Per case, condomini, uffici e negozi. Scegli qui sotto cosa hai visto, oppure chiamaci: ti spieghiamo come interveniamo.',
-    wa: 'Ciao, ho un problema di insetti, topi o vespe. Zona: … Cosa ho visto: …',
+    /* the ozone page is part of this page since 22 December 2026 (content/generate.js, ozonePart): ozone first, the
+       main service */
+    title: 'Sanificazione a ozono e disinfestazione a Milano',
+    desc: 'Sanificazione a ozono contro muffa e cattivi odori, disinfestazione e derattizzazione a Milano e provincia, per case, condomini, uffici, negozi e veicoli.',
+    h1: 'Sanificazione a ozono e disinfestazione a Milano.',
+    lead: 'Ozono contro muffa e cattivi odori, su appuntamento. Disinfestazione per vespe, topi e insetti. Per case, condomini, uffici, negozi e veicoli: scegli qui sotto il tuo caso, oppure chiamaci.',
+    wa: 'Ciao, mi serve una sanificazione a ozono o una disinfestazione. Zona: … Cosa ho visto: …',
     /* the hub speaks for every pest, not only for wasps (2026-12-20); the nest advice is on the wasp page */
     nowTitle: 'Mentre aspetti, tieni lontani bambini e animali.',
     steps: ['Tieni lontani bambini e animali.', 'Non toccare insetti, topi o nidi: se puoi, mandaci una foto da lontano.'],
@@ -145,11 +147,17 @@ module.exports = [
     priceH2: 'Per la disinfestazione paghi l’uscita, da € 61 a € 122. Il lavoro lo approvi prima.',
     role: 'il tecnico',
     scope: 'Disinfestazione da blatte, formiche e altri insetti; cimici dei letti, pulci, zecche e acari; zanzare, vespe e calabroni con rimozione dei nidi; derattizzazione; prevenzione e monitoraggio; sanificazione ambientale.',
-    faqTitle: 'Domande sulla disinfestazione',
+    faqTitle: 'Domande su ozono e disinfestazione',
+    /* the ozone page's questions came here with it (22 December 2026) */
     faq: [
       ['Quanto costa una disinfestazione?', 'PRICE', true],
+      ['Devo uscire durante il trattamento a ozono?', 'Sì. Durante la generazione di ozono nelle aree trattate non devono esserci persone, animali domestici né piante.', true],
+      ['Dopo quanto tempo posso rientrare?', 'Quando il tecnico ha controllato la concentrazione di ozono e verificato la sicurezza.'],
+      ['Cosa fare contro l’odore di fumo in casa?', 'Il trattamento con ozono interviene sugli odori persistenti negli ambienti interni, come quelli di fumo, cucina e animali domestici.'],
+      ['L’ozono elimina la muffa per sempre?', 'Non necessariamente. La muffa visibile va rimossa con metodi adeguati, e bisogna risolvere la causa dell’umidità per ridurre il rischio che torni.'],
+      ['Quanto dura il trattamento a ozono?', 'Dipende da dimensioni, ventilazione, problema e tipo di intervento. Il rientro viene deciso dopo le verifiche di sicurezza.'],
+      ['L’ozono serve contro insetti e topi?', 'No. Per cimici dei letti, blatte, vespe, topi, pulci, zecche, acari e tarme serve la disinfestazione, con il trattamento adatto a ciascuna infestazione. <a href="#tipi">Scegli il tuo caso</a>.'],
       ['Lavorate anche per uffici, negozi e condomini?', 'Sì: abitazioni, condomini, uffici e locali commerciali.'],
-      ['Fate anche la sanificazione a ozono?', 'Sì, su appuntamento. Durante il trattamento nella stanza non resta nessuno. <a href="{P}sanificazione-ozono/">Come funziona la sanificazione a ozono</a>.'],
       ['In quali zone lavorate?', 'ZONE']
     ],
     related: ['spurghi', 'sgombero', 'idraulico']

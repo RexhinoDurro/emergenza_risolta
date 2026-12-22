@@ -256,7 +256,7 @@ ${EMERGENCIES.map(([id, title, tips, slug, link]) => `        <div id="${id}"><h
       <div class="not-for">
         <h3>Serve altro se</h3>
         <ul class="plain">
-          <li>Hai vespe, topi, blatte o cimici: serve la <a href="servizi/disinfestazione/#tipi">disinfestazione</a>.</li>
+          <li>Hai vespe, topi, blatte o cimici: serve la <a href="#tipi">disinfestazione</a>.</li>
           <li>C’è una perdita o uno scarico intasato: l’odore torna finché non si ripara.</li>
           <li>C’è muffa sui muri: prima si cerca la causa. <a href="#muffa">Come lavoriamo sulla muffa</a>.</li>
         </ul>

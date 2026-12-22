@@ -340,9 +340,10 @@ module.exports = [
     related: others('tarli-derrate'), parent: 'disinfestazione'
   },
   {
-    /* merged into the ozone page on 20 December 2026: no page of its own any more. The entry stays for its ad group
-       (content/landing.js) and for the cases and steps the ozone page draws from it. */
-    merged: 'sanificazione-ozono',
+    /* merged into the ozone page on 20 December 2026, which is part of the hub since 22 December 2026: no page of its
+       own any more. The entry stays for its ad group (content/landing.js) and for the cases and steps the hub's ozone
+       part draws from it. */
+    merged: 'sanificazione-disinfestazione#ozono',
     slug: 'muffe-ozono', name: 'Muffe, odori e sanificazione all’ozono', short: 'Muffe e cattivi odori', typical: 'Muffa sui muri, odori che non vanno via', bookable: true,
     title: 'Muffe e cattivi odori a Milano: bonifica e sanificazione all’ozono',
     desc: 'Valutazione di muffe, funghi e cattivi odori a Milano e provincia: rimozione della muffa visibile, indicazioni sulle cause e trattamento complementare all’ozono con OZOCID 400.',

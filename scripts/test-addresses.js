@@ -30,7 +30,11 @@ const HELD = ['/news', '/en/news', '/recensioni', '/en/reviews'];
 const REDIRECTS = [
   ['/servizi/cambio-gomma', '/servizi'],
   ['/en/services/tyre-change', '/en/services'],
-  ['/servizi/disinfestazione/derattizzazione', '/servizi/sanificazione-disinfestazione/derattizzazione']
+  ['/servizi/disinfestazione/derattizzazione', '/servizi/sanificazione-disinfestazione/derattizzazione'],
+  /* the ozone page and "Muffe e cattivi odori", merged into the hub (to its #ozono part, which a redirect cannot show here) */
+  ['/servizi/sanificazione-disinfestazione/sanificazione-ozono', '/servizi/sanificazione-disinfestazione'],
+  ['/servizi/sanificazione-disinfestazione/muffe-ozono', '/servizi/sanificazione-disinfestazione'],
+  ['/servizi/disinfestazione/muffe-ozono', '/servizi/sanificazione-disinfestazione']
 ];
 
 const BRIDGE = Object.fromEntries(['idraulico', 'elettricista', 'fabbro-serramenti', 'spurghi', 'climatizzazione', 'carpenteria-metallica',
@@ -61,7 +65,7 @@ async function run(base, bridge) {
       const listed = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
       check(listed.length > 40 && listed.every(u => u.startsWith(ORIGIN)), 'sitemap: every address is on ' + ORIGIN);
       check(!listed.some(u => u.includes('/lp/')), 'sitemap: no landing page');
-      const moved = { '/sanificazione-ozono': '/servizi/sanificazione-disinfestazione/sanificazione-ozono', '/servizi/disinfestazione': '/servizi/sanificazione-disinfestazione' };
+      const moved = { '/sanificazione-ozono': '/servizi/sanificazione-disinfestazione', '/en/ozone-sanitization': '/en/services/pest-control', '/servizi/disinfestazione': '/servizi/sanificazione-disinfestazione' };
       for (const o of OLD) {
         const there = listed.some(u => new URL(u).pathname === (moved[o] || o));
         check(there !== HELD.includes(o), there ? `sitemap: ${o} is listed but held out of Google` : `sitemap: ${o} is missing`);

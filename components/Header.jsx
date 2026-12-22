@@ -35,11 +35,12 @@ export default function Header({ lang = 'it', alt }) {
             {menu.map(([title, list, kind]) => {
               const links = (
                 <ul>
-                  {list.map(([href, label, icon]) => (
-                    <li key={href}>
-                      <a href={href} className={icon ? 'has-ic' : undefined}>
+                  {list.map(([href, label, icon, kind, line]) => (
+                    <li key={href + label}>
+                      {/* 'main': the main service, set apart at the top (ozone, 2026-12-22) */}
+                      <a href={href} className={[icon ? 'has-ic' : '', kind === 'main' ? 'is-main' : ''].join(' ').trim() || undefined}>
                         {icon ? <span className="ic" aria-hidden="true"><Icon name={icon} /></span> : null}
-                        {label}
+                        {line ? <span className="menu-text"><span>{label}</span><span className="menu-line">{line}</span></span> : label}
                       </a>
                     </li>
                   ))}

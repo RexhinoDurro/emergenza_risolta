@@ -25,13 +25,16 @@ const waUrl = text => WA_BASE + encodeURIComponent(text);
    servizi/sanificazione-disinfestazione/. Links still written to the old addresses are moved here, in one place;
    next.config.mjs sends visitors of the old addresses to the new ones. */
 const GROUP = 'servizi/sanificazione-disinfestazione';
-const OZONE = `${GROUP}/sanificazione-ozono`;
-const moved = p => p.replace(/^servizi\/disinfestazione(?=\/|$)/, GROUP).replace(/^sanificazione-ozono(?=\/|$)/, OZONE);
+const moved = p => p.replace(/^servizi\/disinfestazione(?=\/|$)/, GROUP);
+/* The ozone page merged into the hub (22 December 2026): a link to it, at either of its old addresses, opens the hub at
+   its ozone part (#ozono). next.config.mjs sends the old addresses there too. */
+const OZONE_PAGE = /^(servizi\/sanificazione-disinfestazione\/)?sanificazione-ozono\/?(index\.html)?$/;
 
 /* "servizi/idraulico/" becomes "/servizi/idraulico", "contatti/#richiesta" becomes "/contatti#richiesta", "" becomes "/" */
 const clean = u => {
-  const [p0, hash] = u.split('#');
-  const p = moved(p0);
+  let [p0, hash] = u.split('#');
+  let p = moved(p0);
+  if (OZONE_PAGE.test(p)) { p = GROUP + '/'; if (hash === undefined) hash = 'ozono'; }
   return '/' + p.replace(/(^|\/)index\.html$/, '$1').replace(/\/$/, '') + (hash !== undefined ? '#' + hash : '');
 };
 const relink = html => html.replace(/(href|src|poster)="(?!https?:|tel:|mailto:|#|\/)([^"]*)"/g, (m, a, u) => `${a}="${clean(u)}"`);
@@ -64,7 +67,7 @@ const LD = {
 };
 const COMUNI = require('./comuni.json');
 
-/* {SERVICE_CARDS}: the eight trades of the home page, as cards (photo, icon and name, line, Chiama, Vedi il servizio).
+/* {SERVICE_CARDS}: eight services of the home page, as cards (photo, icon and name, line, Chiama, Vedi il servizio).
    Ozone and video assistance have their own sections (2026-12-09). Eight cards: 4 × 2 on wide screens, 2 × 4 on phones. */
 const HOME_CARDS = [
   { href: 'servizi/idraulico/', n: 'real-idraulico-sifone', title: 'Idraulico', sub: 'Perdite, tubi rotti, scarichi intasati', icon: 'drop' },
@@ -72,7 +75,9 @@ const HOME_CARDS = [
   { href: 'servizi/fabbro-serramenti/', n: 'real-fabbro-cilindro', title: 'Fabbro e serramenti', sub: 'Chiuso fuori, serrature e serrande bloccate', icon: 'key' },
   { href: 'servizi/spurghi/', n: 'real-spurghi-cucina', title: 'Spurghi', sub: 'Fosse piene, scarichi lenti, cattivo odore dai pozzetti', icon: 'toilet' },
   { href: 'servizi/sgombero/', n: 'svc-sgombero-v4-ai', title: 'Sgombero', sub: 'Case, cantine, uffici: sopralluogo e preventivo', icon: 'package', pos: '50% 50%' },
-  { href: 'servizi/disinfestazione/', n: 'real-ozono-generatore', title: 'Sanificazione e disinfestazione', sub: 'Vespe, topi, blatte, muffe e cattivi odori', icon: 'bug' },
+  /* Batteria auto in place of Sanificazione e disinfestazione (22 December 2026): ozone, the main service, has its own
+     section further down the home page, and its button opens the hub */
+  { href: 'servizi/batteria-auto/', n: 'svc-batteria-auto-ai', title: 'Batteria auto', sub: 'L’auto non parte: avviamento in strada, nei parcheggi e nei garage', icon: 'car-battery', pos: '72% 50%' },
   { href: 'servizi/climatizzazione/', n: 'svc-climatizzazione-v4-ai', title: 'Climatizzazione', sub: 'Non raffredda, perde acqua, ricarica gas, installazione', icon: 'snowflake', pos: '100% 50%' },
   { href: 'servizi/carpenteria-metallica/', n: 'svc-carpenteria-metallica-v4-ai', title: 'Carpenteria metallica', sub: 'Cancelli, inferriate, ringhiere, saldature', icon: 'hammer' },
 ];
@@ -194,14 +199,57 @@ const bySlug = Object.fromEntries(TRADES.concat(SUBS).map(t => [t.slug, t]));
 /* A trade's address: the nine trades under servizi/; the pest-control services under the hub (see GROUP) */
 const tradePath = t => moved(t.parent ? `servizi/${t.parent}/${t.slug}` : `servizi/${t.slug}`);
 const tradeRowPic = t => `<li><a class="has-thumb" href="${tradePath(t)}/">${M.img(M.HERO[t.slug], { cls: 'thumb', alt: '' })}<span class="what">${t.short || t.name}</span><span class="who">${t.typical}</span>${icon('caret-right')}</a></li>`;
-/* The hub's ten services, in this order: the nine pest-control pages, then the ozone page (on appointment). */
-/* The services of the hub with their own photos, not icons (20 December 2026). */
-const GROUP_ROWS = SUBS.filter(s => !s.merged).map(tradeRowPic).concat(`<li><a class="has-thumb" href="${OZONE}/">${M.img(M.pick('ozono-avvio-ai', 'real-ozono-generatore'), { cls: 'thumb', alt: '' })}<span class="what">Sanificazione a ozono</span><span class="who">Muffa e cattivi odori. Case, uffici e veicoli</span>${icon('caret-right')}</a></li>`);
+/* The hub's services, each with its own photo (20 December 2026). Ozone first, the main service (22 December 2026): its
+   part is on the hub itself (#ozono); then the eight pest-control pages. */
+const GROUP_ROWS = [`<li><a class="has-thumb is-main" href="${GROUP}/#ozono">${M.img(M.pick('ozono-avvio-ai', 'real-ozono-generatore'), { cls: 'thumb', alt: '' })}<span class="what">Sanificazione a ozono</span><span class="who">Muffa e cattivi odori. Case, uffici e veicoli</span>${icon('caret-right')}</a></li>`]
+  .concat(SUBS.filter(s => !s.merged).map(tradeRowPic));
 const X = require('./extra.js')({ section, band, faq, feeTable, townSearch, callBtn, T, TRADES });
 const O = require('./original.js')({ M, section, band, faq, feeTable, callBtn, waBtn, warning, T, facts, TRADES });
 
 /* The hub and the nine pest pages have their own, shorter structure (2026-12-19): content/pest-page.js */
-const PEST = require('./pest-page.js')({ M, P, hero, section, band, warning, faq, feeTable, callBtn, waBtn, feeNow, icon, waUrl, tradePath, bySlug, groupRows: GROUP_ROWS });
+/* The ozone part of the hub (the ozone page until 22 December 2026, merged there because it said the same thing): what it
+   is for, mould, how it goes, where it is used, the machine and the documents. Its price and its questions are in the
+   hub's own price band and questions (content/pest-page.js, content/trades.js).
+   The client's brief of 17 December holds here too: ozone is not offered against rodents, insects or mites,
+   no "99%", no "senza residui", no re-entry times (content/disinfestazione.js). */
+const ozonePart = () => [
+  PEST.ozone.cases(),
+  O.ozonoForYou(),
+  PEST.ozone.mould(),
+  section('ozono-come', 'Ozono: come si svolge, in quattro passi.', `<ol class="steps-long">
+        <li><div><strong>Ambienti liberi.</strong> Durante la generazione di ozono non restano dentro persone, animali o piante.</div></li>
+        <li><div><strong>Generatore in funzione.</strong> Il tecnico posiziona il generatore, imposta il timer e chiude l’ambiente.</div></li>
+        <li><div><strong>Controllo dell’ozono.</strong> A fine trattamento controlliamo la concentrazione di ozono nell’ambiente.</div></li>
+        <li><div><strong>Rientro.</strong> Si arieggia, e quando il tecnico ha verificato la sicurezza torni a usare gli ambienti.</div></li>
+      </ol>
+      ${warning('Durante il trattamento nessuno resta dentro: né persone, né animali, né piante.')}
+      <div class="pair pair-phone">
+        ${M.photo(M.pick('ozono-sopralluogo-ai', 'ozono-pannello-ai'), 'Prima vediamo gli ambienti: prezzo e durata li sai prima.', 'crop')}
+        ${M.photo(M.pick('ozono-prepara-ai', 'ozono-sicurezza-ai'), 'Prima di iniziare: fuori persone, animali e piante.', 'crop')}
+      </div>
+      ${M.pick('ozono-avvio-ai', '') && M.pick('ozono-attesa-ai', '') ? `<div class="pair pair-phone">
+        ${M.photo('ozono-avvio-ai', 'Il tecnico imposta il timer e chiude l’ambiente.', 'crop')}
+        ${M.photo('ozono-attesa-ai', 'Durante il trattamento la stanza resta chiusa e vuota.', 'crop')}
+      </div>` : ''}
+      <div class="actions" style="margin-top: var(--s5)">${reqBtn('Richiedi la sanificazione', 'Sanificazione a ozono')}
+        ${waBtn()}</div>`),
+  `<section class="section" id="dove" aria-labelledby="h-dove">
+    <div class="wrap">
+      <h2 id="h-dove">Dove si usa l’ozono: ambienti, veicoli, tessuti.</h2>
+      <div class="covers">
+        <div><h3>Ambienti</h3><ul><li>Case, appartamenti, uffici e negozi</li><li>Ristoranti, bar, hotel e B&amp;B</li><li>Scuole, palestre, studi medici</li><li>Magazzini, cantine e garage</li></ul></div>
+        <div><h3>Veicoli</h3><ul><li>Auto, taxi e NCC</li><li>Furgoni, camion, camper</li><li>Ambulanze e auto mediche</li><li>Autobus e minibus</li></ul></div>
+        <div><h3>Tessuti e oggetti</h3><ul><li>Divani, materassi, tappeti e tende</li><li>Vestiti, scarpe, caschi</li><li>Frigoriferi, forni e cappe</li><li>Climatizzatori e canalizzazioni</li></ul></div>
+      </div>
+      ${M.pick('ozono-ufficio-ai', '') && M.pick('ozono-auto-ai', '') ? `<div class="pair pair-phone">
+        ${M.photo('ozono-ufficio-ai', 'Uffici e negozi.', 'crop')}
+        ${M.photo('ozono-auto-ai', 'Auto, taxi e NCC.', 'crop')}
+      </div>` : ''}
+    </div>
+  </section>`,
+  O.ozonoProof()
+].join('\n\n  ');
+const PEST = require('./pest-page.js')({ M, P, hero, section, band, warning, faq, feeTable, callBtn, waBtn, reqBtn, feeNow, icon, waUrl, tradePath, bySlug, groupRows: GROUP_ROWS, ozonePart });
 
 /* ---------- trade pages (Landing) ---------- */
 for (const t of TRADES.concat(SUBS.filter(s => !s.merged))) {
@@ -221,6 +269,12 @@ for (const t of TRADES.concat(SUBS.filter(s => !s.merged))) {
       /* the planned trades (clearance) are quoted after a visit: no fixed call-out to state */
       ...(t.planned ? {} : { offers: CALL_OUT })
     },
+    /* the hub holds the ozone service too (22 December 2026): booked, so no fixed price */
+    ...(t.slug === 'disinfestazione' ? [{
+      '@context': 'https://schema.org', '@type': 'Service', name: 'Sanificazione a ozono a Milano', serviceType: 'Sanificazione a ozono',
+      url: `${ORIGIN}/${tp}#ozono`, description: 'Sanificazione a ozono e trattamento odori a Milano e provincia per case, uffici, locali e veicoli.', provider: PROVIDER,
+      areaServed: { '@type': 'AdministrativeArea', name: 'Città metropolitana di Milano' }
+    }] : []),
     {
       '@context': 'https://schema.org', '@type': 'BreadcrumbList',
       itemListElement: [['Home', ORIGIN], ['Servizi', `${ORIGIN}/servizi`], ...(parent ? [[parent.name, `${ORIGIN}/${tradePath(parent)}`]] : []), [t.name, `${ORIGIN}/${tp}`]]
@@ -614,98 +668,7 @@ ${serviceOptions.map(o => `            <option>${o}</option>`).join('\n')}
 fs.writeFileSync(path.join(PUBLIC, 'emergenza-risolta.vcf'), ['BEGIN:VCARD', 'VERSION:3.0', 'FN:Emergenza Risolta', 'ORG:EMERGENZA RISOLTA SRL', 'TEL;TYPE=WORK,VOICE:+390280889678', 'EMAIL:info@emergenzarisolta.eu', 'ADR;TYPE=WORK:;;Via Gaetano Negri 8;Milano;MI;20123;Italia', `URL:${ORIGIN}/`, 'NOTE:Pronto intervento 24 ore su 24 a Milano e provincia. Stesso numero su WhatsApp.', 'END:VCARD', ''].join('\r\n'));
 
 /* ---------- booked services (Request) ---------- */
-/* The ozone page (moved under the hub on 2026-12-19, GROUP). Ordered by what a visitor asks, in turn:
-   is it for my problem, how does it go and must I leave, what does it cost and how do I book, where is it used,
-   who does it and with what, questions; last, the way to pest control for insects and rodents.
-   The client's brief of 17 December holds here too: ozone is not offered against rodents, insects or mites,
-   no "99%", no "senza residui", no re-entry times (content/disinfestazione.js). */
-page({
-  dir: OZONE, title: 'Sanificazione a ozono, muffe e odori a Milano',
-  desc: 'Sanificazione a ozono contro muffe e cattivi odori a Milano e provincia, per case, uffici, locali e veicoli. Prima la causa, poi l’ozono. Generatore Ozocid 400 e tecnico formato IWM.',
-  /* the service and the path to it, as the other service pages have (SEO audit, 2026-12-20); booked, so no fixed price */
-  ld: [
-    { '@context': 'https://schema.org', '@type': 'Service', name: 'Sanificazione a ozono a Milano', serviceType: 'Sanificazione a ozono', url: `${ORIGIN}/${OZONE}`,
-      description: 'Sanificazione a ozono e trattamento odori a Milano e provincia per case, uffici, locali e veicoli.', provider: PROVIDER,
-      areaServed: { '@type': 'AdministrativeArea', name: 'Città metropolitana di Milano' } },
-    { '@context': 'https://schema.org', '@type': 'BreadcrumbList',
-      itemListElement: [['Home', ORIGIN], ['Servizi', `${ORIGIN}/servizi`], ['Sanificazione e disinfestazione', `${ORIGIN}/${GROUP}`], ['Sanificazione a ozono', `${ORIGIN}/${OZONE}`]]
-        .map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) }
-  ],
-  wa: 'Ciao, vorrei una sanificazione a ozono. Zona: … Ambiente o veicolo: …',
-  main: `
-  ${crumbs([['Home', ''], ['Servizi', 'servizi/'], ['Sanificazione e disinfestazione', `${GROUP}/`], ['Sanificazione a ozono']])}
-
-  ${hero({ photo: 'real-ozono-finestra', h1: 'Sanificazione a ozono a Milano, su appuntamento.', lead: 'Contro cattivi odori, muffe e contaminazione microbica, in case, uffici, locali e veicoli. Senza l’applicazione abituale di pesticidi chimici convenzionali.', actions: `${reqBtn('Richiedi la sanificazione', 'Sanificazione a ozono')}\n        ${waBtn()}` })}
-
-  <!-- 2. What do you need: the cases of the former "Muffe e cattivi odori" page (merged here on 20 December 2026) -->
-  ${PEST.ozone.cases()}
-
-  <!-- 3. Is it for me, and when is it not; and mould, cause first -->
-  ${O.ozonoForYou()}
-
-  ${PEST.ozone.mould()}
-
-  <!-- 3. How it goes: nobody stays inside -->
-  ${section('how', 'Come si svolge, in quattro passi.', `<ol class="steps-long">
-        <li><div><strong>Ambienti liberi.</strong> Durante la generazione di ozono non restano dentro persone, animali o piante.</div></li>
-        <li><div><strong>Generatore in funzione.</strong> Il tecnico posiziona il generatore, imposta il timer e chiude l’ambiente.</div></li>
-        <li><div><strong>Controllo dell’ozono.</strong> A fine trattamento controlliamo la concentrazione di ozono nell’ambiente.</div></li>
-        <li><div><strong>Rientro.</strong> Si arieggia, e quando il tecnico ha verificato la sicurezza torni a usare gli ambienti.</div></li>
-      </ol>
-      ${warning('Durante il trattamento nessuno resta dentro: né persone, né animali, né piante.')}
-      <div class="pair pair-phone">
-        ${M.photo(M.pick('ozono-sopralluogo-ai', 'ozono-pannello-ai'), 'Prima vediamo gli ambienti: prezzo e durata li sai prima.', 'crop')}
-        ${M.photo(M.pick('ozono-prepara-ai', 'ozono-sicurezza-ai'), 'Prima di iniziare: fuori persone, animali e piante.', 'crop')}
-      </div>
-      ${M.pick('ozono-avvio-ai', '') && M.pick('ozono-attesa-ai', '') ? `<div class="pair pair-phone">
-        ${M.photo('ozono-avvio-ai', 'Il tecnico imposta il timer e chiude l’ambiente.', 'crop')}
-        ${M.photo('ozono-attesa-ai', 'Durante il trattamento la stanza resta chiusa e vuota.', 'crop')}
-      </div>` : ''}`)}
-
-  <!-- 4. Price and booking: the one band -->
-  ${band('prezzo', 'Prezzo e appuntamento.', `<div class="agreement">
-        <p class="lead" style="margin-top: var(--s4)">${T('Prezzo e durata: te li diciamo prima, dopo aver visto le foto o fatto un sopralluogo.')}</p>
-        <div class="actions">${reqBtn('Richiedi la sanificazione', 'Sanificazione a ozono')}
-        ${waBtn()}</div>
-      </div>`)}
-
-  <!-- 5. Where it is used -->
-  <section class="section" id="dove" aria-labelledby="h-dove">
-    <div class="wrap">
-      <h2 id="h-dove">Dove si usa: ambienti, veicoli, tessuti.</h2>
-      <div class="covers">
-        <div><h3>Ambienti</h3><ul><li>Case, appartamenti, uffici e negozi</li><li>Ristoranti, bar, hotel e B&amp;B</li><li>Scuole, palestre, studi medici</li><li>Magazzini, cantine e garage</li></ul></div>
-        <div><h3>Veicoli</h3><ul><li>Auto, taxi e NCC</li><li>Furgoni, camion, camper</li><li>Ambulanze e auto mediche</li><li>Autobus e minibus</li></ul></div>
-        <div><h3>Tessuti e oggetti</h3><ul><li>Divani, materassi, tappeti e tende</li><li>Vestiti, scarpe, caschi</li><li>Frigoriferi, forni e cappe</li><li>Climatizzatori e canalizzazioni</li></ul></div>
-      </div>
-      ${M.pick('ozono-ufficio-ai', '') && M.pick('ozono-auto-ai', '') ? `<div class="pair pair-phone">
-        ${M.photo('ozono-ufficio-ai', 'Uffici e negozi.', 'crop')}
-        ${M.photo('ozono-auto-ai', 'Auto, taxi e NCC.', 'crop')}
-      </div>` : ''}
-    </div>
-  </section>
-
-  <!-- 6. The machine, who uses it, the documents -->
-  ${O.ozonoProof()}
-
-  <!-- 7. Questions -->
-  ${section('faq', 'Domande sulla sanificazione a ozono', faq([
-    ['Devo uscire durante il trattamento?', 'Sì. Durante la generazione di ozono nelle aree trattate non devono esserci persone, animali domestici né piante.', true],
-    ['Dopo quanto tempo posso rientrare?', 'Quando il tecnico ha controllato la concentrazione di ozono e verificato la sicurezza.'],
-    ['Cosa fare contro l’odore di fumo in casa?', 'Il trattamento con ozono interviene sugli odori persistenti negli ambienti interni, come quelli di fumo, cucina e animali domestici.'],
-    ['L’ozono elimina la muffa per sempre?', 'Non necessariamente. La muffa visibile va rimossa con metodi adeguati, e bisogna risolvere la causa dell’umidità per ridurre il rischio che torni.'],
-    ['Quanto dura il trattamento?', 'Dipende da dimensioni, ventilazione, problema e tipo di intervento. Il rientro viene deciso dopo le verifiche di sicurezza.'],
-    ['E per insetti e roditori?', 'Per cimici dei letti, blatte, vespe, topi, pulci, zecche, acari e tarme serve la disinfestazione, con il trattamento adatto a ciascuna infestazione. Trovi il tuo caso qui sotto.']
-  ]))}
-
-  <!-- 8. Insects or rodents: the pest-control pages of the same hub -->
-  ${section('disinfestazione', 'Insetti o topi? Serve la disinfestazione.', `<p class="measure" style="margin-top: var(--s3)">Per ogni tipo di infestazione usiamo il trattamento professionale adatto.</p>
-      <ul class="rows two" style="margin-top: var(--s5)">
-${SUBS.filter(s => !s.merged).map(s => '        ' + tradeRowPic(s)).join('\n')}
-      </ul>
-      <p class="booked"><a href="${GROUP}/">Tutti i servizi di sanificazione e disinfestazione</a> · <a href="servizi/">Tutti i servizi</a></p>`)}`
-});
-
+/* The ozone page was here until 22 December 2026: it is now the ozone part of the hub (ozonePart, above). */
 page({
   dir: 'videoassistenza', title: 'Videoassistenza: un tecnico guarda il guasto con te',
   desc: 'Videoassistenza Emergenza Risolta: per un problema piccolo o per far vedere il guasto prima di un intervento. Mandi la richiesta, ti richiamiamo e fissiamo la videochiamata.',
