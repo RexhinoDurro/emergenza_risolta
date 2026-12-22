@@ -10,6 +10,8 @@ content/pages.json
 # written by scripts/icons.js after it (the icon sprite and its version)
 public/icons.svg
 lib/icons-version.json
+# written by scripts/asset-versions.js
+lib/asset-versions.json
 scripts/out/
 
 .DS_Store
@@ -18,6 +20,5 @@ Thumbs.db
 
 # copied from node_modules at build time (scripts/copy-vendor.js)
 /public/vendor/
-public/assets/photos/w640/
-public/assets/photos/w1024/
+public/assets/photos/w[0-9]*/
 content/en/todo.json

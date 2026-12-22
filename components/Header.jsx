@@ -2,6 +2,7 @@ import { Fragment } from 'react';
 import Icon from './Icon';
 import Translate from './Translate';
 import { MENU, MENU_EN, TEL_HREF, TEL_SHOWN } from './nav';
+import { asset } from '@/lib/asset';
 
 /* lang: the page's language. alt: the address of the same page in the other language, when there is one:
    then EN / IT is a plain link to it; without one, EN translates the page in place (Translate). */
@@ -13,8 +14,8 @@ export default function Header({ lang = 'it', alt }) {
       <div className="wrap">
         {/* The two logos together: the client's round badge and the long logo, upright (2026-12-09). */}
         <a className="logo" href={en ? '/en' : '/'} aria-label="Emergenza Risolta, home" translate="no">
-          <img className="badge" src="/assets/brand/logo-badge-204.webp" alt="" width="204" height="204" />
-          <img className="long" src="/assets/brand/logo-long-upright-on-dark.svg" alt="" width="312" height="126" />
+          <img className="badge" src={asset('/assets/brand/logo-badge-136.webp')} alt="" width="136" height="136" />
+          <img className="long" src={asset('/assets/brand/logo-long-upright-on-dark.svg')} alt="" width="312" height="126" />
         </a>
 
         <a className="header-call" href={TEL_HREF} aria-label={`${en ? 'Call' : 'Chiama'} ${TEL_SHOWN}`}>

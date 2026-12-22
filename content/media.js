@@ -166,21 +166,28 @@ HERO['muffe-ozono'] = HERO['muffe-ozono'] || 'real-ozono-generatore';
 const AI_NOTE = '';
 
 /* The smaller copies made by scripts/photo-sizes.js, when they exist: the browser picks the one it needs.
-   A first-screen photo fills about half a wide screen; a card about a third. */
+   A first-screen photo fills about half a wide screen; a card about a third.
+   SLOTS (2026-12-22): how wide the small ones really are, so a phone does not fetch a full-screen photo for them. */
 const PHOTOS = require('path').join(__dirname, '..', 'public', 'assets', 'photos');
-const srcset = (n, w, eager) => {
+const { SIZES } = require('./photo-widths.js');
+const SLOTS = {
+  thumb: '88px',
+  card: '(min-width: 900px) 260px, 50vw', /* .svc-cards: four in a row, two on a phone */
+  tile: '(min-width: 900px) 260px, (min-width: 600px) 33vw, 50vw' /* .tiles */
+};
+const srcset = (n, w, eager, slotName) => {
   const fs = require('fs');
-  const sizes = [640, 1024].filter(size => fs.existsSync(require('path').join(PHOTOS, `w${size}`, n + '.webp')));
+  const sizes = SIZES.filter(size => fs.existsSync(require('path').join(PHOTOS, `w${size}`, n + '.webp')));
   if (!sizes.length) return '';
   const list = [...sizes.map(size => `/assets/photos/w${size}/${n}.webp ${size}w`), `/assets/photos/${n}.webp ${w}w`].join(', ');
-  const slot = eager ? '(min-width: 900px) 50vw, 100vw' : '(min-width: 1000px) 33vw, (min-width: 600px) 50vw, 100vw';
+  const slot = SLOTS[slotName] || (eager ? '(min-width: 900px) 50vw, 100vw' : '(min-width: 1000px) 33vw, (min-width: 600px) 50vw, 100vw');
   return ` srcset="${list}" sizes="${slot}"`;
 };
 
-const img = (n, { cls = '', eager = false, alt } = {}) => {
+const img = (n, { cls = '', eager = false, alt, slot = cls } = {}) => {
   if (!DIMS[n]) throw new Error('unknown photo: ' + n);
   const [w, h] = DIMS[n];
-  return `<img${cls ? ` class="${cls}"` : ''} src="assets/photos/${n}.webp"${srcset(n, w, eager)} alt="${esc(alt !== undefined ? alt : ALT[n] || '')}" width="${w}" height="${h}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"${OVR.focus[n] ? ` style="object-position:${OVR.focus[n]}"` : ''}>`;
+  return `<img${cls ? ` class="${cls}"` : ''} src="assets/photos/${n}.webp"${srcset(n, w, eager, slot)} alt="${esc(alt !== undefined ? alt : ALT[n] || '')}" width="${w}" height="${h}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"${OVR.focus[n] ? ` style="object-position:${OVR.focus[n]}"` : ''}>`;
 };
 
 /* cls: "crop" = 4:3, "tall" = portrait on wide screens, "wide" = banner, "hero-photo" */
@@ -223,11 +230,15 @@ const film = (file, poster, label, desc, w = 1080, h = 1080, cls = '') => {
    for less motion (lib/enhance.js).
    On a phone (under 720 px) the same place shows `film`, the trade's film with its words, between the headline and
    the buttons (client decision, the same month); what it says the page says in text around it. */
+/* Speed (2026-12-22): a phone gets a copy 960 px wide, a third to a half of the weight, when public/assets/video/phone/
+   has it. After changing a film, make its copy again:
+   ffmpeg -i <film>.mp4 -an -vf scale=960:-2:flags=lanczos -c:v libx264 -preset slow -crf 27 -pix_fmt yuv420p -movflags +faststart phone/<film>.mp4 */
+const phoneFilm = file => require('fs').existsSync(require('path').join(LOOPS, 'phone', `${file}.mp4`)) ? `phone/${file}` : file;
 const heroFilm = (slug, film = `${slug}-it`, poster = `${slug}-poster-it`) => `<div class="hero-blend" aria-hidden="true">
           <div class="film-frame" style="--poster:url('/assets/photos/${slug}-hero-poster-it.webp');--poster-phone:url('/assets/photos/${poster}.webp')">
             <picture class="hero-still"><source media="(max-width: 719px)" srcset="/assets/photos/${poster}.webp"><img src="/assets/photos/${slug}-hero-poster-it.webp" alt="" width="960" height="720" fetchpriority="high" decoding="async"></picture>
             <video muted loop playsinline preload="none" tabindex="-1" width="960" height="720" data-autoplay>
-              <source media="(max-width: 719px)" src="assets/video/${film}.mp4" type="video/mp4">
+              <source media="(max-width: 719px)" src="assets/video/${phoneFilm(film)}.mp4" type="video/mp4">
               <source src="assets/video/${slug}-hero-it.mp4" type="video/mp4">
             </video>
           </div>
@@ -256,13 +267,13 @@ const heroShot = slug => {
   if (!n) return '';
   const [wide, phone] = SHOT_FOCUS[n] || ['50% 50%', '50% 50%'];
   const loop = require('fs').existsSync(require('path').join(LOOPS, `${slug}-shot-loop.mp4`))
-    ? `\n          <video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" width="1280" height="720" poster="/assets/photos/${n}.webp" data-autoplay><source src="/assets/video/${slug}-shot-loop.mp4" type="video/mp4"></video>`
+    ? `\n          <video muted loop playsinline preload="none" tabindex="-1" aria-hidden="true" width="1280" height="720" poster="/assets/photos/${n}.webp" data-autoplay>${phoneFilm(`${slug}-shot-loop`) === `${slug}-shot-loop` ? '' : `<source media="(max-width: 719px)" src="/assets/video/phone/${slug}-shot-loop.mp4" type="video/mp4">`}<source src="/assets/video/${slug}-shot-loop.mp4" type="video/mp4"></video>`
     : '';
   return `<div class="hero-shot" style="--focus:${wide};--focus-phone:${phone}">${img(n, { eager: true }).replace(/ style="[^"]*"/, '')}${loop}</div>`;
 };
 
 /* A link with a photo above its name: the list of trades on the home page, "other trades" on trade pages. */
-const tile = (href, n, title, sub = '') => `<li><a class="tile" href="${href}"><span class="shot">${img(n, { alt: '' })}</span><span class="what">${title}</span>${sub ? `<span class="who">${sub}</span>` : ''}</a></li>`;
+const tile = (href, n, title, sub = '') => `<li><a class="tile" href="${href}"><span class="shot">${img(n, { alt: '', slot: 'tile' })}</span><span class="what">${title}</span>${sub ? `<span class="who">${sub}</span>` : ''}</a></li>`;
 /* A service card (2026-12-09): the photo with the trade's icon on it (and the AI line when the picture is
    generated), the name, one line of what it fixes, and one action at the bottom. Urgent trades call;
    booked services ask on WhatsApp, never "call now" (website rules: a booked service is never an emergency).
@@ -273,7 +284,7 @@ const card = ({ href, n, title, sub = '', icon = '', booked = false, wa = '', po
   if (!n) {
     return `<li class="svc-card svc-card-ask"><a class="svc-main" href="${href}"><span class="shot shot-blank"><span class="ic" aria-hidden="true"><i class="ph-duotone ph-${icon} ph"></i></span></span><span class="what">${title}</span>${sub ? `<span class="who">${sub}</span>` : ''}<span class="more">${more}<i class="ph-duotone ph-caret-right ph" aria-hidden="true"></i></span></a><a class="svc-act svc-act-wa" href="${wa}"><i class="ph-duotone ph-whatsapp-logo ph" aria-hidden="true"></i>Scrivici<span class="vh"> su WhatsApp</span></a></li>`;
   }
-  let pic = img(n, { alt: '' });
+  let pic = img(n, { alt: '', slot: 'card' });
   if (pos && !/ style="/.test(pic)) pic = pic.replace('<img ', `<img style="object-position:${pos}" `);
   const action = booked
     ? `<a class="svc-act svc-act-wa" href="${wa}"><i class="ph-duotone ph-whatsapp-logo ph" aria-hidden="true"></i>Scrivici<span class="vh"> su WhatsApp per ${title}</span></a>`

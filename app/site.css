@@ -1607,3 +1607,11 @@ main:has(.closing) + .footer { margin-top: 0; border-top: 1px solid #2C2C2C; }
 body:has(> .cookie-bar) .footer::after { content: ''; display: block; height: var(--cookie-h, 0px); }
 @media (min-width: 900px) { .cookie-bar p { font-size: 1rem; } .cookie-bar .wrap { gap: var(--s3); } .cookie-bar button { width: 7rem; } }
 @media print { .cookie-bar { display: none !important; } }
+
+/* ---------- Speed (2026-12-22) ----------
+   Sections away from the screen are laid out and painted only when the visitor gets near them: on a phone that is most
+   of the work of opening a page. Their words stay in the page for search, screen readers and "find in page". 700px is a
+   guess at the height until a section has been seen once; from then on the browser remembers the real one. */
+@media screen {
+  main .section, main .band, .how-band, .footer { content-visibility: auto; contain-intrinsic-size: auto 700px; }
+}

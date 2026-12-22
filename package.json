@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "generate": "node scripts/copy-vendor.js && node scripts/photo-sizes.js && node content/generate.js && node scripts/icons.js",
+    "generate": "node scripts/copy-vendor.js && node scripts/photo-sizes.js && node content/generate.js && node scripts/icons.js && node scripts/asset-versions.js",
     "predev": "npm run generate",
     "dev": "next dev",
     "prebuild": "npm run generate",

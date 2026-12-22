@@ -3,6 +3,7 @@ import PostCards from './PostCards';
 import SiteShell from './SiteShell';
 import TRADES from '@/content/trades';
 import { TEL_HREF, TEL_SHOWN, URGENT, tradeHref } from './nav';
+import { blogHtml, blogPicture } from '@/lib/blog-picture';
 import { SECTIONS, dayOf, isoDay, ldScript, postLd, postPath } from '@/lib/blog';
 import { ORIGIN } from '@/lib/site';
 
@@ -28,7 +29,7 @@ function Picture({ picture, eager, className = 'pic hero-photo wide-subject' }) 
   return (
     <figure className={className}>
       <img
-        src={picture.url}
+        {...blogPicture(picture.url, '(min-width: 1100px) 1086px, 100vw', picture.width)}
         alt={picture.alt}
         width={picture.width}
         height={picture.height}
@@ -150,7 +151,7 @@ export function Article({ post }) {
       <div className="section article-layout">
         <div className="wrap article-grid">
           <article className="post-body" aria-labelledby="h-hero">
-            <div className="prose" dangerouslySetInnerHTML={{ __html: post.html }} />
+            <div className="prose" dangerouslySetInnerHTML={{ __html: blogHtml(post.html) }} />
 
             {post.faq?.length ? (
               <section className="article-faq" id="faq" aria-labelledby="h-faq">
@@ -207,7 +208,7 @@ export function Article({ post }) {
               {related.map(item => (
                 <li key={`${item.section}/${item.slug}`}>
                   <a href={postPath(item)}>
-                    {item.cover ? <img src={item.cover.url} alt="" width={item.cover.width} height={item.cover.height} loading="lazy" decoding="async" /> : <span className="related-empty" aria-hidden="true"><Icon name="article" /></span>}
+                    {item.cover ? <img {...blogPicture(item.cover.url, '160px', item.cover.width)} alt="" width={item.cover.width} height={item.cover.height} loading="lazy" decoding="async" /> : <span className="related-empty" aria-hidden="true"><Icon name="article" /></span>}
                     <span>
                       <span className="related-title">{item.title}</span>
                       <span className="related-meta">{dayOf(item.published_at)}{item.reading_time ? ` · ${item.reading_time} min` : ''}</span>

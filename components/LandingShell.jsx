@@ -1,6 +1,7 @@
 import { Company } from './Footer';
 import Icon from './Icon';
 import { TEL_HREF, TEL_SHOWN } from './nav';
+import { asset } from '@/lib/asset';
 
 /* The shell of the Google Ads landing pages (/lp/<service>, content/landing.js, 2026-12-19).
    One job: a call, a WhatsApp message or a call back. So no menu, no language button, no blog and no
@@ -14,8 +15,8 @@ export default function LandingShell({ page }) {
       <header className="header on-black lp-header">
         <div className="wrap">
           <span className="logo" role="img" aria-label="Emergenza Risolta" translate="no">
-            <img className="badge" src="/assets/brand/logo-badge-204.webp" alt="" width="204" height="204" />
-            <img className="long" src="/assets/brand/logo-long-upright-on-dark.svg" alt="" width="312" height="126" />
+            <img className="badge" src={asset('/assets/brand/logo-badge-136.webp')} alt="" width="136" height="136" />
+            <img className="long" src={asset('/assets/brand/logo-long-upright-on-dark.svg')} alt="" width="312" height="126" />
           </span>
           <a className="header-call" href={TEL_HREF} aria-label={`Chiama ${TEL_SHOWN}`}>
             <Icon name="phone" /><span className="verb">Chiama</span><span className="num" translate="no">{TEL_SHOWN}</span>

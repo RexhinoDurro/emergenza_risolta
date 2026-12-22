@@ -41,13 +41,40 @@ const SAME_PAGE = [
   { source: '/servizi/disinfestazione', destination: GROUP }
 ];
 
+/* Where the blog's pictures live: the dashboard, over https only. */
+const BLOG_PICTURES = [process.env.NEXT_PUBLIC_REQUESTS_URL, process.env.BLOG_API_ORIGIN].flatMap(value => {
+  try {
+    const { protocol, hostname, port } = new URL(value);
+    return protocol === 'https:' ? [{ protocol: 'https', hostname, port, pathname: '/media/**', search: '' }] : [];
+  } catch {
+    return [];
+  }
+});
+
+/* How long browsers and Cloudflare keep our files (speed, 2026-12-22). An address with a version (?v=…,
+   scripts/asset-versions.js and scripts/icons.js) never changes its content: a year. The others: a day. */
+const YEAR = [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }];
+const DAY = [{ key: 'Cache-Control', value: 'public, max-age=86400' }];
+const VERSIONED = [{ type: 'query', key: 'v' }];
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   /* The site runs as a Next.js server ("npm run build", then "npm start"). The 26 pages of
      content/pages.json are still written once at build time; only the blog and the guides are
      rebuilt while the site runs, at most once a minute, so a post planned in the dashboard
      appears at its time without a new build. Until 2026-12-06 the site was a static export (out/). */
-  images: { unoptimized: true },
+  /* The resizer serves only the dashboard's blog pictures (lib/blog-picture.js, 2026-12-22): their file names change
+     with the picture, so a copy is good for a month. The site's own photos have their sizes made at build time. */
+  images: {
+    remotePatterns: BLOG_PICTURES,
+    localPatterns: [],
+    deviceSizes: [640, 828, 1200, 1920],
+    imageSizes: [384],
+    qualities: [65],
+    formats: ['image/webp'],
+    minimumCacheTTL: 2592000,
+    maximumDiskCacheSize: 300_000_000
+  },
   /* No "X-Powered-By: Next.js": nothing tells a visitor what the site is built with. */
   poweredByHeader: false,
   async redirects() {
@@ -58,7 +85,12 @@ const nextConfig = {
   },
   async headers() {
     if (process.env.NODE_ENV !== 'production') return [];
-    return [{ source: '/:path*', headers: SECURITY }];
+    return [
+      { source: '/:path*', headers: SECURITY },
+      { source: '/assets/:path*', missing: VERSIONED, headers: DAY },
+      { source: '/assets/:path*', has: VERSIONED, headers: YEAR },
+      { source: '/icons.svg', has: VERSIONED, headers: YEAR }
+    ];
   },
 };
 

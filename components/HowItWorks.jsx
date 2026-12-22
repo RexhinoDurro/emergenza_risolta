@@ -1,6 +1,7 @@
 import P from '@/content/pictos';
 import Icon from './Icon';
 import { TEL_HREF, TEL_SHOWN } from './nav';
+import { asset } from '@/lib/asset';
 
 /* "Come funziona" (2026-12-09): the black band that closes every page before the footer. Three steps, each with
    its drawing (content/pictos.js), the call and WhatsApp buttons, and the 2D film that tells the same story with
@@ -48,8 +49,8 @@ export default function HowItWorks({ wa = WA_DEFAULT, lang = 'it' }) {
         </div>
         <figure className="film how-film">
           <div className="film-frame">
-            <video controls muted playsInline preload="none" poster="/assets/photos/come-funziona-2d-poster.webp" width="1920" height="1080" aria-label={en ? 'Film: how Emergenza Risolta works' : 'Filmato: come funziona Emergenza Risolta'}>
-              <source src="/assets/video/come-funziona-2d-it.mp4" type="video/mp4" />
+            <video controls muted playsInline preload="none" poster={asset('/assets/photos/come-funziona-2d-poster.webp')} width="1920" height="1080" aria-label={en ? 'Film: how Emergenza Risolta works' : 'Filmato: come funziona Emergenza Risolta'}>
+              <source src={asset('/assets/video/come-funziona-2d-it.mp4')} type="video/mp4" />
             </video>
           </div>
           <figcaption className="film-caption">

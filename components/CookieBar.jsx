@@ -29,6 +29,8 @@ export default function CookieBar() {
     if (!open || !bar) return undefined;
     const sticky = document.querySelector('[data-bar]');
     const links = [...document.querySelectorAll(KEEP_CLEAR)].filter(el => !el.closest('[data-bar], .cookie-bar'));
+    /* only the ones on screen are measured (speed, 2026-12-22): measuring them all would lay out the whole page */
+    const near = new Set();
     let frame = 0, back = 0, typing = false;
 
     const check = () => {
@@ -40,7 +42,7 @@ export default function CookieBar() {
       bar.toggleAttribute('data-lowest', !up);
       html.style.setProperty('--cookie-h', `${bar.offsetHeight}px`);
       const bottom = window.innerHeight - up + 4, top = window.innerHeight - up - bar.offsetHeight - 4;
-      const inTheWay = typing || links.some(el => {
+      const inTheWay = typing || [...near].some(el => {
         const r = el.getBoundingClientRect();
         return r.width > 0 && r.bottom > top && r.top < bottom;
       });
@@ -51,7 +53,12 @@ export default function CookieBar() {
     const soon = () => { if (!frame) frame = requestAnimationFrame(check); };
     const keyboard = e => { typing = e.type === 'focusin' && e.target.matches('input:not([type="checkbox"]), textarea, select'); soon(); };
 
-    check();
+    const onScreen = new IntersectionObserver(entries => {
+      entries.forEach(entry => { if (entry.isIntersecting) near.add(entry.target); else near.delete(entry.target); });
+      soon();
+    }, { rootMargin: '80px 0px' });
+    links.forEach(el => onScreen.observe(el));
+    soon();
     const sizes = new ResizeObserver(soon);
     sizes.observe(bar);
     sizes.observe(document.body);
@@ -64,6 +71,7 @@ export default function CookieBar() {
     return () => {
       clearTimeout(back);
       cancelAnimationFrame(frame);
+      onScreen.disconnect();
       sizes.disconnect();
       past.disconnect();
       window.removeEventListener('scroll', soon);

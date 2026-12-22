@@ -94,7 +94,7 @@ pages.push({
     '{HERO_FILM}', M.heroFilm('home', 'emergenza-risolta-16x9-it', 'video-poster')
   ).replace('{SERVICE_CARDS}', HOME_CARDS.map(c => '        ' + M.card(c)).join('\n'))
     /* the photos written by hand in home.html get their smaller copies too (scripts/photo-sizes.js) */
-    .replace(/<img src="assets\/photos\/([\w-]+)\.webp"([^>]*?) width="(\d+)"/g, (all, n, rest, w) => `<img src="assets/photos/${n}.webp"${M.srcset(n, Number(w), false)}${rest} width="${w}"`))
+    .replace(/<img src="assets\/photos\/([\w-]+)\.webp"([^>]*?) width="(\d+)"/g, (all, n, rest, w) => /srcset=/.test(rest) ? all : `<img src="assets/photos/${n}.webp"${M.srcset(n, Number(w), false)}${rest} width="${w}"`))
 });
 /* The site's name closes a page's title only when the whole title still fits the 60 characters Google shows
    (SEO audit, 2026-12-20); a longer title keeps its own words whole instead. content/en/build.js does the same. */

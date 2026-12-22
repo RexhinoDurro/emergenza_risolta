@@ -1,4 +1,5 @@
 import Icon from './Icon';
+import { blogPicture } from '@/lib/blog-picture';
 import { SECTIONS, dayOf, isoDay, postPath } from '@/lib/blog';
 
 /* Posts as cards, laid out as Tolatiles does (2026-12-09): the picture 16:9, the categories as small tags, the title,
@@ -14,7 +15,7 @@ export default function PostCards({ posts, headingLevel = 'h3' }) {
             <a className="post-card" href={postPath(post)}>
               {post.cover ? (
                 <span className="post-pic">
-                  <img src={post.cover.url} alt={post.cover.alt || ''} width={post.cover.width} height={post.cover.height} loading="lazy" decoding="async" />
+                  <img {...blogPicture(post.cover.url, '(min-width: 1000px) 345px, (min-width: 700px) 50vw, 100vw', post.cover.width)} alt={post.cover.alt || ''} width={post.cover.width} height={post.cover.height} loading="lazy" decoding="async" />
                 </span>
               ) : (
                 <span className="post-pic post-pic-empty" aria-hidden="true"><Icon name={post.section === 'guide' ? 'first-aid' : 'article'} /></span>
