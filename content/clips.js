@@ -4,17 +4,23 @@
 
    Each one needs, before the section shows at all (a missing file or text keeps the whole section off the page):
    - public/assets/video/clip-<id>.mp4        720 x 1280, with its sound:
-     ffmpeg -i <original>.mp4 -vf scale=720:-2:flags=lanczos -c:v libx264 -preset slow -crf 26 -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart clip-<id>.mp4
-   - public/assets/photos/clip-<id>.webp      720 x 1280, the technician at work or arriving, no subtitles on it
+     ffmpeg -i <original>.mp4 -vf scale=720:-2:flags=lanczos -c:v libx264 -preset slow -crf 27 -pix_fmt yuv420p -c:a aac -b:a 96k -movflags +faststart clip-<id>.mp4
+   - public/assets/photos/clip-<id>.webp      600 x 1066, the technician at work or arriving, no subtitles on it
+     clip-salvavita is not the whole film: the burnt socket (6.9 to 10.9 s) is out, because the line above the section
+     says to leave the house and call 112. The breaker shot runs slower under the words "salta ancora" to cover it.
    - desc: what is seen and said, for people who cannot see or hear it (its English in content/en/strings.json) */
 const fs = require('fs');
 const path = require('path');
 
 const CLIPS = [
-  { id: 'rubinetto', title: 'Il rubinetto è a secco', trade: 'Idraulico', time: '0:28', href: '/servizi/idraulico', desc: '' },
-  { id: 'salvavita', title: 'Salta il salvavita', trade: 'Elettricista', time: '0:38', href: '/servizi/elettricista', desc: '' },
-  { id: 'porta', title: 'Chiuso fuori casa', trade: 'Fabbro e serramenti', time: '0:44', href: '/servizi/fabbro-serramenti', desc: '' },
-  { id: 'batteria', title: 'L’auto non parte', trade: 'Batteria auto', time: '0:27', href: '/servizi/batteria-auto', desc: '' }
+  { id: 'rubinetto', title: 'Il rubinetto è a secco', trade: 'Idraulico', time: '0:28', href: '/servizi/idraulico', desc: 
+    'Una donna apre il rubinetto della cucina e non esce acqua. Arriva l’idraulico di Emergenza Risolta e chiede se manca solo in cucina o in tutta casa. Controlla che i rubinetti sotto il lavandino siano aperti, svita il filtro, che spesso è pieno di calcare, e alla fine cambia la cartuccia del miscelatore. L’acqua torna a scorrere.' },
+  { id: 'salvavita', title: 'Salta il salvavita', trade: 'Elettricista', time: '0:35', href: '/servizi/elettricista', desc: 
+    'È sera e in cucina va via la luce. Qualcuno riarma il salvavita, che salta ancora. Una donna chiama Emergenza Risolta e risponde una persona. Arrivano due tecnici: prima guardano il guasto, poi dicono il prezzo. Controllano il quadro elettrico e sostituiscono una presa. La luce torna, e dopo il lavoro c’è sempre la fattura.' },
+  { id: 'porta', title: 'Chiuso fuori casa', trade: 'Fabbro e serramenti', time: '0:44', href: '/servizi/fabbro-serramenti', desc: 
+    'Un uomo esce con la spazzatura e la porta si chiude: le chiavi sono dentro. Un tecnico spiega di non forzarla e di mandare un messaggio WhatsApp. L’uomo scrive e riceve la risposta: «Tranquillo, non forzare la porta. Arriviamo». Un fabbro di Emergenza Risolta lavora sulla serratura e apre la porta.' },
+  { id: 'batteria', title: 'L’auto non parte', trade: 'Batteria auto', time: '0:27', href: '/servizi/batteria-auto', desc: 
+    'Un uomo gira la chiave, ma l’auto non parte. Chiama Emergenza Risolta e manda la posizione. Il tecnico arriva, apre il cofano e trova la batteria scarica: collega l’avviatore e l’auto riparte. L’uomo ringrazia dal finestrino.' }
 ];
 
 const ASSETS = path.join(__dirname, '..', 'public', 'assets');
@@ -27,7 +33,7 @@ const lacks = c => [
 const icon = n => `<i class="ph-duotone ph-${n} ph" aria-hidden="true"></i>`;
 
 const card = (c, M) => `        <li><a class="clip" href="/assets/video/clip-${c.id}.mp4" data-clip="${c.id}">
-          <span class="shot"><img src="/assets/photos/clip-${c.id}.webp"${M.srcset(`clip-${c.id}`, 720, false, 'card')} alt="" width="720" height="1280" loading="lazy" decoding="async"><span class="clip-time">${icon('play')}<span class="vh">Guarda il video, durata</span> ${c.time}</span></span>
+          <span class="shot"><img src="/assets/photos/clip-${c.id}.webp"${M.srcset(`clip-${c.id}`, 600, false, 'card')} alt="" width="600" height="1066" loading="lazy" decoding="async"><span class="clip-time">${icon('play')}<span class="vh">Guarda il video, durata</span> ${c.time}</span></span>
           <span class="what">${c.title}</span>
           <span class="who">${c.trade}</span>
         </a></li>`;
