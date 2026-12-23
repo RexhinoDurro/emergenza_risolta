@@ -237,10 +237,3 @@ Asked for by Rexhino after the SEO audit of the test site. No colour, word or la
 - **Titles and descriptions**: the site name only where the title fits 60 characters; the descriptions' closing line is "Uscita da € 61,00 IVA inclusa." (it was 104 characters long and pushed most of them past what Google shows).
 - **Data for Google**: one business with an `@id`, its logo and picture; every service names it as provider, with the call-out fee (€ 61–122 VAT included) where it applies and the € 85,40 jump start on Batteria auto; the ozone page has its service and breadcrumb; posts name the business, with its logo, as publisher. JSON-LD now really escapes "<".
 
-## Twentieth round (23 December 2026): the four spoken videos on the home page
-
-- **"Guarda come interveniamo."**, between the service cards and the ozone panel (`content/clips.js`): four stills, four in a row from 900 px and two by two below, on the service cards' columns and 14 px corners. The play label is white: red stays for calling.
-- **A tap opens the player** (`clips()` in `lib/enhance.js`), with sound: the video on the left, trade, title, Chiama and "Vedi il servizio" on the right; on a phone the video fills the screen with Chiama under it. No autoplay, and no video loads before the tap.
-- **Under them** one small line, "Video realizzati con IA": an exception to "No AI lines", for these four only.
-- **Plays are counted one video at a time**, under `/video/<id>`; a call from the player has the place "video".
-- **The red strip says 8 mestieri**, as the headline does.

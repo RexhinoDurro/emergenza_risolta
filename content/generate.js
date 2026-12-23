@@ -93,7 +93,6 @@ pages.push({
   html: relink(fs.readFileSync(path.join(__dirname, 'home.html'), 'utf8').replace(
     '{HERO_FILM}', M.heroFilm('home', 'emergenza-risolta-16x9-it', 'video-poster')
   ).replace('{SERVICE_CARDS}', HOME_CARDS.map(c => '        ' + M.card(c)).join('\n'))
-    .replace('{HOME_CLIPS}', () => require('./clips.js')(M))
     /* the photos written by hand in home.html get their smaller copies too (scripts/photo-sizes.js) */
     .replace(/<img src="assets\/photos\/([\w-]+)\.webp"([^>]*?) width="(\d+)"/g, (all, n, rest, w) => /srcset=/.test(rest) ? all : `<img src="assets/photos/${n}.webp"${M.srcset(n, Number(w), false)}${rest} width="${w}"`))
 });
