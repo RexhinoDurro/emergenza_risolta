@@ -1608,6 +1608,43 @@ body:has(> .cookie-bar) .footer::after { content: ''; display: block; height: va
 @media (min-width: 900px) { .cookie-bar p { font-size: 1rem; } .cookie-bar .wrap { gap: var(--s3); } .cookie-bar button { width: 7rem; } }
 @media print { .cookie-bar { display: none !important; } }
 
+/* ---------- "Guarda come interveniamo." (content/clips.js, 2026-12-23) ----------
+   Four stills on the service cards' columns and corners; the play label is white, because red is for calling.
+   The player: the video on the left and the call on the right; on a phone the video fills the screen, the call under it. */
+.clips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s6) var(--s4); margin-top: var(--s5); }
+.clip { display: block; color: inherit; text-decoration: none; }
+.clip .shot { position: relative; display: block; aspect-ratio: 9 / 16; border-radius: 14px; overflow: hidden; background: var(--surface-warm); }
+.clip .shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.clip-time { position: absolute; left: var(--s2); bottom: var(--s2); display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding-inline: var(--s3); border-radius: var(--radius); background: var(--surface); color: var(--ink); font-family: var(--display); font-weight: 700; font-size: 1.125rem; font-variant-numeric: tabular-nums; }
+.clip .what { display: block; margin-top: var(--s3); font-family: var(--display); font-weight: 700; font-size: var(--fs-lead); line-height: 1.15; }
+.clip:hover .what { text-decoration: underline; text-underline-offset: 0.2em; }
+.clip .who { display: block; margin-top: var(--s1); font-size: var(--fs-small); line-height: 1.4; color: var(--muted); }
+.clip:focus-visible { outline-offset: 4px; }
+.clips-note { margin-top: var(--s5); }
+@media (min-width: 600px) { .clips { column-gap: var(--s5); } }
+@media (min-width: 900px) { .clips { grid-template-columns: repeat(4, minmax(0, 1fr)); } .clip .who { font-size: 0.9375rem; } }
+
+.clip-box { width: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; background: var(--black); color: #fff; }
+.clip-box::backdrop { background: rgba(14, 14, 14, 0.82); }
+.clip-in { position: relative; display: grid; grid-template-rows: minmax(0, 1fr) auto; height: 100%; }
+.clip-in video { display: block; width: 100%; height: 100%; object-fit: contain; background: var(--black); }
+.clip-close { position: absolute; z-index: 1; top: var(--s3); right: var(--s3); display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 2px solid #fff; border-radius: var(--radius); background: var(--black); color: #fff; font-size: 1.5rem; cursor: pointer; }
+.clip-close:hover { background: #1f1f1f; }
+.clip-side { display: grid; padding: var(--s4) var(--gutter) calc(var(--s4) + env(safe-area-inset-bottom)); }
+.clip-trade { color: var(--on-black-muted); }
+.clip-side .btn-call { margin-top: var(--s3); }
+.clip-side .btn-line { display: none; }
+@media (min-width: 720px), (min-width: 560px) and (orientation: landscape) {
+  /* the last figure leaves the call button its 340 px on a narrow tablet */
+  .clip-box { width: fit-content; height: min(82dvh, 880px, (100vw - 2 * var(--gutter) - 340px) * 16 / 9); max-width: calc(100vw - 2 * var(--gutter)); margin: auto; border-radius: 14px; }
+  .clip-in { grid-template: minmax(0, 1fr) / auto minmax(0, 450px); }
+  .clip-in video { width: auto; aspect-ratio: 9 / 16; }
+  .clip-side { align-content: center; justify-items: start; padding: var(--s8) var(--s5) var(--s4); overflow-y: auto; }
+  .clip-side .btn-line { display: inline-flex; margin-top: var(--s2); }
+}
+@media (min-width: 900px) { .clip-side { padding: var(--s8) var(--s7); } .clip-side h3 { font-size: var(--fs-h2); } }
+html:has(.clip-box[open]) { overflow: hidden; scrollbar-gutter: stable; }
+
 /* ---------- Speed (2026-12-22) ----------
    Sections away from the screen are laid out and painted only when the visitor gets near them: on a phone that is most
    of the work of opening a page. Their words stay in the page for search, screen readers and "find in page". 700px is a
