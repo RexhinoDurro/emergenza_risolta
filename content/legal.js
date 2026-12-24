@@ -7,7 +7,9 @@
    rewritten for whatever the new site ends up using. They are marked on the page.
    The cookie page was rewritten for this site on 19 December 2026 (lib/ads.js, lib/arrival.js); the privacy page was not. */
 
+/* What the cookie page says follows what is on: GA4 only when its variable is set (lib/ads.js, 24 December 2026). */
 module.exports = ({ T, facts }) => {
+  const GA4 = (process.env.NEXT_PUBLIC_GA4_ID || '').trim() !== '';
   /* the draft notice is public, as on the live site: a plain note, not a draft marker (2026-12-20) */
   const draftOf = day => `<p class="small">Bozza, da validare: testo in attesa di approvazione da parte del consulente legale dell’azienda.</p>
       <p class="small">Ultimo aggiornamento: ${day}</p>`;
@@ -100,7 +102,7 @@ ${rows.map(([name, who, what, life]) => `        <li><strong>${name}</strong> Fo
       <h2>Modifiche a questa informativa</h2>
       <p>Se cambiamo il modo in cui trattiamo i dati aggiorniamo questa pagina e la data indicata in alto.</p>`;
 
-  const cookie = `${draftOf('19 dicembre 2026')}
+  const cookie = `${draftOf(GA4 ? '24 dicembre 2026' : '19 dicembre 2026')}
 
       <h2>Cosa sono i cookie</h2>
       <p>I cookie sono piccoli file che un sito salva nel tuo browser. Strumenti simili, come la memoria locale del browser, funzionano allo stesso modo: in questa pagina li chiamiamo tutti “cookie”.</p>
@@ -108,7 +110,7 @@ ${rows.map(([name, who, what, life]) => `        <li><strong>${name}</strong> Fo
       <h2>Cookie tecnici (sempre attivi)</h2>
       <p>Servono a far funzionare il sito e a ricordare la tua scelta sui cookie. Per questi cookie non serve il consenso (art. 122 del Codice privacy).</p>
       ${cookies([
-        ['er_ads_consent', 'questo sito', 'Ricorda la tua scelta sui cookie pubblicitari', '6 mesi'],
+        ['er_ads_consent', 'questo sito', GA4 ? 'Ricorda la tua scelta sui cookie di Google' : 'Ricorda la tua scelta sui cookie pubblicitari', '6 mesi'],
         ['er-arrival', 'questo sito', 'Ricorda la pagina da cui sei entrato e, se arrivi da un annuncio, i codici dell’annuncio che erano nell’indirizzo (gclid, gbraid, wbraid, utm). Li riceviamo solo se ci mandi un modulo', 'fino a quando chiudi la scheda'],
         ['er-service', 'questo sito', 'Ricorda il servizio che hai scelto, per preparare il modulo', 'fino a quando chiudi la scheda'],
         ['googtrans', 'questo sito', 'Ricorda che vuoi leggere in inglese una pagina senza versione inglese. Si crea solo se tocchi “EN” su quella pagina, che viene tradotta da Google', '1 anno']
@@ -117,7 +119,13 @@ ${rows.map(([name, who, what, life]) => `        <li><strong>${name}</strong> Fo
       <h2>Statistiche del sito (senza cookie)</h2>
       <p>Contiamo le pagine viste e i tocchi su “Chiama” e “WhatsApp” senza cookie e senza salvare nulla sul tuo telefono. Teniamo solo i totali di ogni giorno.</p>
 
-      <h2 id="google-ads">Cookie pubblicitari di Google Ads (solo se accetti)</h2>
+${GA4 ? `      <h2 id="google-analytics">Cookie statistici di Google Analytics 4 (solo se accetti)</h2>
+      <p>Se accetti, Google Analytics 4 ci dice quante persone visitano il sito, da dove arrivano, quali pagine aprono e se toccano “Chiama” o “WhatsApp” o mandano un modulo. Di un modulo riceve solo il servizio e la pagina da cui è iniziata la visita, mai quello che scrivi. Prima della tua scelta, e se rifiuti, Google Analytics non riceve nulla.</p>
+      ${cookies([
+        ['_ga e _ga_ (seguito dal codice del nostro sito)', 'Google, su questo sito', 'Distinguono un visitatore dall’altro e una visita dall’altra', 'fino a 2 anni']
+      ])}
+
+` : ''}      <h2 id="google-ads">Cookie pubblicitari di Google Ads (solo se accetti)</h2>
       <p>Facciamo pubblicità su Google. Se accetti, questi cookie servono a sapere se chi tocca un nostro annuncio poi ci chiama, ci scrive su WhatsApp o ci manda un modulo, e quindi quali annunci funzionano. Google può usarli anche per mostrare annunci personalizzati.</p>
       ${cookies([
         ['_gcl_ (cookie che iniziano così, per esempio _gcl_au e _gcl_aw)', 'Google, su questo sito', 'Ricordano il tocco su un nostro annuncio e lo collegano a quello che fai sul sito', '90 giorni'],
@@ -125,8 +133,7 @@ ${rows.map(([name, who, what, life]) => `        <li><strong>${name}</strong> Fo
         ['NID', 'Google, su google.com', 'Ricorda le tue preferenze e serve a mostrare annunci nei servizi di Google', '6 mesi dall’ultimo uso']
       ])}
       <p>Prima della tua scelta, e se rifiuti, Google non salva cookie pubblicitari. Il suo codice si carica lo stesso e manda a Google un segnale senza cookie: la pagina aperta con il suo indirizzo (compreso il codice dell’annuncio, se c’è), il tocco su “Chiama” o “WhatsApp”, il modulo inviato, il tipo di browser e l’indirizzo IP della connessione.</p>
-      <p>“Accetta” dà a Google anche il consenso per i cookie statistici, ma oggi su questo sito non ne usiamo.</p>
-      <p>Google può trattare questi dati anche negli Stati Uniti, con le garanzie dell’EU-US Data Privacy Framework. Informativa di Google: <a href="https://policies.google.com/privacy" rel="noopener">policies.google.com/privacy</a>. I cookie di Google: <a href="https://policies.google.com/technologies/cookies" rel="noopener">policies.google.com/technologies/cookies</a>.</p>
+${GA4 ? '' : '      <p>“Accetta” dà a Google anche il consenso per i cookie statistici, ma oggi su questo sito non ne usiamo.</p>\n'}      <p>Google può trattare questi dati anche negli Stati Uniti, con le garanzie dell’EU-US Data Privacy Framework. Informativa di Google: <a href="https://policies.google.com/privacy" rel="noopener">policies.google.com/privacy</a>. I cookie di Google: <a href="https://policies.google.com/technologies/cookies" rel="noopener">policies.google.com/technologies/cookies</a>.</p>
 
       <h2>Servizi di altri</h2>
       <p>Alcune news contengono un video di YouTube (Google) o di TikTok. Al posto del video vedi un’anteprima: finché non premi play il sito non carica nulla da questi servizi. Quando premi play su un video, il lettore di YouTube (dal dominio youtube-nocookie.com) o di TikTok si carica per quel video: da quel momento la piattaforma può salvare i propri cookie nel tuo browser e ricevere dati come il tuo indirizzo IP, secondo la propria informativa (<a href="https://policies.google.com/privacy" rel="noopener">informativa di Google</a>, <a href="https://www.tiktok.com/legal/page/eea/privacy-policy/en" rel="noopener">informativa di TikTok</a>). Premere play vale come tua scelta per quel solo video.</p>
@@ -141,8 +148,8 @@ ${rows.map(([name, who, what, life]) => `        <li><strong>${name}</strong> Fo
       <div class="cookie-choice" data-cookie-choice hidden>
         <div role="status">
           <p data-cookie-state="none">Adesso: non hai ancora scelto.</p>
-          <p data-cookie-state="granted" hidden>Adesso: hai accettato i cookie pubblicitari.</p>
-          <p data-cookie-state="denied" hidden>Adesso: hai rifiutato i cookie pubblicitari.</p>
+          <p data-cookie-state="granted" hidden>${GA4 ? 'Adesso: hai accettato i cookie di Google.' : 'Adesso: hai accettato i cookie pubblicitari.'}</p>
+          <p data-cookie-state="denied" hidden>${GA4 ? 'Adesso: hai rifiutato i cookie di Google.' : 'Adesso: hai rifiutato i cookie pubblicitari.'}</p>
         </div>
         <div class="cookie-answers"><button type="button" data-cookie-set="denied">Rifiuta</button><button type="button" data-cookie-set="granted">Accetta</button></div>
       </div>

@@ -24,14 +24,19 @@ const ADS_SCRIPT = ADS ? ' https://www.googletagmanager.com https://www.googlead
 const ADS_CONNECT = ADS ? ' https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://pagead2.googlesyndication.com https://ad.doubleclick.net https://www.google.com https://www.google.it' : '';
 const ADS_FRAME = ADS ? ' https://www.googletagmanager.com' : '';
 
+/* Google Analytics 4 (NEXT_PUBLIC_GA4_ID), from the same guide: only when it is on. */
+const GA4 = (process.env.NEXT_PUBLIC_GA4_ID || '').trim() !== '';
+const GA4_SCRIPT = GA4 && !ADS ? ' https://www.googletagmanager.com' : '';
+const GA4_CONNECT = GA4 ? ' https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.googletagmanager.com https://stats.g.doubleclick.net' : '';
+
 function policy(nonce) {
   return [
     "default-src 'self'",
-    `script-src 'self' 'nonce-${nonce}' 'strict-dynamic' https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com https://www.gstatic.com${ADS_SCRIPT}`,
+    `script-src 'self' 'nonce-${nonce}' 'strict-dynamic' https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com https://www.gstatic.com${ADS_SCRIPT}${GA4_SCRIPT}`,
     "style-src 'self' 'unsafe-inline' https://translate.googleapis.com https://www.gstatic.com",
     `img-src 'self' data: blob: https: ${DASHBOARD}`.trim(),
     "font-src 'self' data:",
-    `connect-src 'self' ${DASHBOARD} https://tiles.openfreemap.org https://translate.googleapis.com https://translate-pa.googleapis.com${ADS_CONNECT}`.replace(/\s+/g, ' '),
+    `connect-src 'self' ${DASHBOARD} https://tiles.openfreemap.org https://translate.googleapis.com https://translate-pa.googleapis.com${ADS_CONNECT}${GA4_CONNECT}`.replace(/\s+/g, ' '),
     "worker-src 'self' blob:",
     "child-src 'self' blob:",
     `frame-src 'self' https://www.youtube-nocookie.com https://player.vimeo.com https://www.openstreetmap.org https://translate.google.com${ADS_FRAME}`,

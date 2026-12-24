@@ -82,7 +82,8 @@ No address of ours is written in the code: set these on the host. "Build" means 
 | `SITE_ORIGIN` | The site's own public address, for canonical links, sitemap, robots.txt, link previews, contact card. Default `https://emergenzarisolta.eu` | build |
 | `NEXT_PUBLIC_REQUESTS_URL` | Where the forms go: `<dashboard>/api/public/requests/`. The cookie-free statistics go to `stats/` beside it | build |
 | `BLOG_API_ORIGIN` | The dashboard's address for the blog and the guides, as seen from this server. Default `http://localhost:8000` | build and start |
-| `NEXT_PUBLIC_GOOGLE_ADS_ID` | Google tag, `AW-…`. Empty: no tag, no cookie question, nothing sent | build |
+| `NEXT_PUBLIC_GOOGLE_ADS_ID` | Google tag, `AW-…`. Empty: no Ads tag, nothing sent to Google Ads; no cookie question when GA4 is off too | build |
+| `NEXT_PUBLIC_GA4_ID` | Google Analytics 4, `G-…`. Loaded only after "Accetta"; the cookie question and the cookie page then name it. Empty: no GA4 | build |
 | `NEXT_PUBLIC_ADS_LABEL_CALL`, `NEXT_PUBLIC_ADS_LABEL_WHATSAPP`, `NEXT_PUBLIC_ADS_LABEL_FORM` | The label of each conversion (the part after the `/` in `send_to`). Empty: that conversion is not sent | build |
 | `ADS_LP_FORWARD` | `on`: visits to `/servizi/<slug>` with gclid, gbraid or wbraid go to the landing page (302, query kept). Anything else: off | start |
 

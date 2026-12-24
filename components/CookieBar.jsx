@@ -1,13 +1,20 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { ADS_ID, CHOICE_EVENT, readChoice, setChoice } from '@/lib/ads';
+import { ADS_ID, GA4_ID, CHOICE_EVENT, readChoice, setChoice } from '@/lib/ads';
 
 /* The cookie question (2026-12-19): one slim bar at the foot of the screen, above the sticky contact bar, until the
-   visitor answers. Shown only when the Google tag is on (NEXT_PUBLIC_GOOGLE_ADS_ID): without it there is nothing to ask.
+   visitor answers. Shown only when Google Ads or GA4 is on (NEXT_PUBLIC_GOOGLE_ADS_ID, NEXT_PUBLIC_GA4_ID): without them there is
+   nothing to ask. The question names what is on, because the answer counts only for that (lib/ads.js).
    The two answers look the same. The bar never covers a way to reach us: whenever one of these would be under it, it
    steps aside, and comes back when they have scrolled away. */
 const KEEP_CLEAR = 'a[href^="tel:"], a[href*="wa.me/"], [data-copy], button[type="submit"], .lp-callback a';
+
+const QUESTION = !GA4_ID
+  ? { it: 'Cookie Google per misurare e personalizzare gli annunci? ', en: 'Google cookies to measure and personalise ads? ' }
+  : !ADS_ID
+    ? { it: 'Cookie Google per le statistiche di visita? ', en: 'Google cookies for visit statistics? ' }
+    : { it: 'Cookie Google per le statistiche di visita e per misurare e personalizzare gli annunci? ', en: 'Google cookies for visit statistics and to measure and personalise ads? ' };
 
 export default function CookieBar() {
   const [open, setOpen] = useState(false);
@@ -15,7 +22,7 @@ export default function CookieBar() {
   const ref = useRef(null);
 
   useEffect(() => {
-    if (!ADS_ID) return undefined;
+    if (!ADS_ID && !GA4_ID) return undefined;
     setEn(/^\/en(\/|$)/.test(location.pathname));
     setOpen(!readChoice());
     const answered = () => setOpen(false);
@@ -87,7 +94,7 @@ export default function CookieBar() {
     <section ref={ref} className="cookie-bar" aria-label="Cookie" lang={en ? 'en' : 'it'} data-aside="">
       <div className="wrap">
         <p>
-          {en ? 'Google cookies to measure and personalise ads? ' : 'Cookie Google per misurare e personalizzare gli annunci? '}
+          {en ? QUESTION.en : QUESTION.it}
           <a href={en ? '/en/cookies' : '/cookie'}>{en ? 'Details' : 'Dettagli'}</a>
         </p>
         <button type="button" onClick={() => setChoice('denied')}>{en ? 'Reject' : 'Rifiuta'}</button>
