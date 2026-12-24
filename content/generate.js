@@ -975,7 +975,10 @@ function publish(html) {
     .replace(/<(p|li|dd)\b[^>]*>\s*<\/\1>\s*/g, '')
     .replace(/<div class="a"( lang="\w+")?>\s*<\/div>/g, '')
     .replace(/<details\b[^>]*>\s*<summary\b[^>]*>[\s\S]*?<\/summary>\s*<\/details>\s*/g, '')
-    .replace(/<(ul|ol)\b[^>]*>\s*<\/\1>\s*/g, '');
+    /* not the forms' own empty list, which lib/enhance.js fills with what is missing: without it no form was sent
+       (20 to 24 December 2026) */
+    .replace(/(<h3>Controlla questi campi<\/h3>\s*|<h3>Check these fields<\/h3>\s*)?<(ul|ol)\b[^>]*>\s*<\/\2>\s*/g, (all, form) => (form ? all : ''));
+  if (/data-error-summary/.test(out) && !/data-error-summary[^>]*>\s*<h3>[^<]*<\/h3>\s*<ul><\/ul>/.test(out)) throw new Error('a form lost its list of errors');
   if (/class="todo"/.test(out)) throw new Error('a draft marker survived: ' + out.match(/.{60}class="todo".{60}/)[0]);
   return out;
 }
