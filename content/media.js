@@ -234,9 +234,9 @@ const film = (file, poster, label, desc, w = 1080, h = 1080, cls = '') => {
    has it. After changing a film, make its copy again:
    ffmpeg -i <film>.mp4 -an -vf scale=960:-2:flags=lanczos -c:v libx264 -preset slow -crf 27 -pix_fmt yuv420p -movflags +faststart phone/<film>.mp4 */
 const phoneFilm = file => require('fs').existsSync(require('path').join(LOOPS, 'phone', `${file}.mp4`)) ? `phone/${file}` : file;
-const heroFilm = (slug, film = `${slug}-it`, poster = `${slug}-poster-it`) => `<div class="hero-blend" aria-hidden="true">
+const heroFilm = (slug, film = `${slug}-it`, poster = `${slug}-poster-it`, alt = '') => `<div class="hero-blend" aria-hidden="true">
           <div class="film-frame" style="--poster:url('/assets/photos/${slug}-hero-poster-it.webp');--poster-phone:url('/assets/photos/${poster}.webp')">
-            <picture class="hero-still"><source media="(max-width: 719px)" srcset="/assets/photos/${poster}.webp"><img src="/assets/photos/${slug}-hero-poster-it.webp" alt="" width="960" height="720" fetchpriority="high" decoding="async"></picture>
+            <picture class="hero-still"><source media="(max-width: 719px)" srcset="/assets/photos/${poster}.webp"><img src="/assets/photos/${slug}-hero-poster-it.webp" alt="${esc(alt)}" width="960" height="720" fetchpriority="high" decoding="async"></picture>
             <video muted loop playsinline preload="none" tabindex="-1" width="960" height="720" data-autoplay>
               <source media="(max-width: 719px)" src="assets/video/${phoneFilm(film)}.mp4" type="video/mp4">
               <source src="assets/video/${slug}-hero-it.mp4" type="video/mp4">
@@ -279,12 +279,12 @@ const tile = (href, n, title, sub = '') => `<li><a class="tile" href="${href}"><
    booked services ask on WhatsApp, never "call now" (website rules: a booked service is never an emergency).
    The card's upper part opens the service page. */
 const TEL = 'tel:+390280889678';
-const card = ({ href, n, title, sub = '', icon = '', booked = false, wa = '', pos = '', more = 'Vedi il servizio' }) => {
+const card = ({ href, n, title, sub = '', icon = '', booked = false, wa = '', pos = '', more = 'Vedi il servizio', alt = '' }) => {
   /* no photo (the "Non sai chi serve?" card): a dark frame with the icon large, so the grid keeps its rhythm */
   if (!n) {
     return `<li class="svc-card svc-card-ask"><a class="svc-main" href="${href}"><span class="shot shot-blank"><span class="ic" aria-hidden="true"><i class="ph-duotone ph-${icon} ph"></i></span></span><span class="what">${title}</span>${sub ? `<span class="who">${sub}</span>` : ''}<span class="more">${more}<i class="ph-duotone ph-caret-right ph" aria-hidden="true"></i></span></a><a class="svc-act svc-act-wa" href="${wa}"><i class="ph-duotone ph-whatsapp-logo ph" aria-hidden="true"></i>Scrivici<span class="vh"> su WhatsApp</span></a></li>`;
   }
-  let pic = img(n, { alt: '', slot: 'card' });
+  let pic = img(n, { alt, slot: 'card' }); /* the home page describes its photos (2026-12-24) */
   if (pos && !/ style="/.test(pic)) pic = pic.replace('<img ', `<img style="object-position:${pos}" `);
   const action = booked
     ? `<a class="svc-act svc-act-wa" href="${wa}"><i class="ph-duotone ph-whatsapp-logo ph" aria-hidden="true"></i>Scrivici<span class="vh"> su WhatsApp per ${title}</span></a>`

@@ -14,8 +14,8 @@ export default function Header({ lang = 'it', alt }) {
       <div className="wrap">
         {/* The two logos together: the client's round badge and the long logo, upright (2026-12-09). */}
         <a className="logo" href={en ? '/en' : '/'} aria-label="Emergenza Risolta, home" translate="no">
-          <img className="badge" src={asset('/assets/brand/logo-badge-136.webp')} alt="" width="136" height="136" />
-          <img className="long" src={asset('/assets/brand/logo-long-upright-on-dark.svg')} alt="" width="312" height="126" />
+          <img className="badge" src={asset('/assets/brand/logo-badge-136.webp')} alt={en ? 'Round Emergenza Risolta badge: a house under the symbols of the trades' : 'Stemma rotondo di Emergenza Risolta: una casa sotto i simboli dei mestieri'} width="136" height="136" />
+          <img className="long" src={asset('/assets/brand/logo-long-upright-on-dark.svg')} alt={en ? 'Emergenza Risolta logo' : 'Logo Emergenza Risolta'} width="312" height="126" />
         </a>
 
         <a className="header-call" href={TEL_HREF} aria-label={`${en ? 'Call' : 'Chiama'} ${TEL_SHOWN}`}>
