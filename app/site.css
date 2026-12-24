@@ -533,6 +533,7 @@ figcaption { font-size: var(--fs-small); color: var(--muted); margin-top: var(--
 /* the request forms: a field only scripts fill in, and the line that says why a request did not leave */
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .form-fail { border-left: 4px solid var(--red); padding: var(--s3) var(--s4); max-width: 36rem; font-weight: 700; }
+.form-done, .form-fail, .error-summary { scroll-margin-block: 96px; } /* clear of the header and the bars when they take the focus */
 .form-done { border-left: 4px solid var(--green); padding: var(--s3) var(--s4); max-width: 36rem; margin-top: var(--s5); font-weight: 700; }
 
 /* ---------- draft marker (U4). Nothing with .todo ships. ---------- */
@@ -583,6 +584,9 @@ figcaption { font-size: var(--fs-small); color: var(--muted); margin-top: var(--
 .tab-call { background: var(--red); color: #fff; }
 .tab-call:active { background: var(--red-pressed); }
 @media (min-width: 900px) { .tabbar { display: none; } }
+/* While a form is on screen or a field is being filled the bottom bar is away (lib/enhance.js): it came back under the
+   finger, over the send button, and the tap was lost (24 December 2026). */
+.form-here .tabbar, .form-here .lp-bar, .typing .tabbar, .typing .lp-bar { display: none; }
 @media (max-width: 359px) { .tab { font-size: 0.8125rem; } }
 
 @media (prefers-reduced-motion: reduce) {

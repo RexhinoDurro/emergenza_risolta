@@ -623,7 +623,7 @@ ${serviceOptions.map(o => `            <option>${o}</option>`).join('\n')}
           <span class="hint" id="foto-hint">Fino a 5 file: JPG, PNG o WEBP, massimo 3 MB ciascuno.</span>
           <input class="file" id="foto" name="foto" type="file" accept="image/*" multiple aria-describedby="foto-hint">
         </div>
-        ${privacyCheck('richiesta')}`, 'Richiedi una chiamata', `${T('Richiesta inviata. Ti richiamiamo entro … .')} Se è urgente chiama ora il <a class="fig" href="tel:+390280889678">02 8088 9678</a>.`)}`)}
+        ${privacyCheck('richiesta')}`, 'Richiedi una chiamata', `Richiesta inviata: ti richiamiamo noi. Se è urgente chiama ora il <a class="fig" href="tel:+390280889678">02 8088 9678</a>.`)}`)}
 
   <section class="section" aria-labelledby="h-when">
     <div class="wrap">
@@ -972,13 +972,14 @@ function publish(html) {
   if (SHOW_DRAFTS || !html) return html;
   let out = html.replace(/\s*<span class="todo">[^<]*<\/span>/g, '');
   for (let i = 0; i < 3; i++) out = out
-    .replace(/<(p|li|dd)\b[^>]*>\s*<\/\1>\s*/g, '')
+    .replace(/<(p|li|dd)\b(?![^>]*data-form-fail)[^>]*>\s*<\/\1>\s*/g, '') /* not the forms' box for "it did not go through" */
     .replace(/<div class="a"( lang="\w+")?>\s*<\/div>/g, '')
     .replace(/<details\b[^>]*>\s*<summary\b[^>]*>[\s\S]*?<\/summary>\s*<\/details>\s*/g, '')
     /* not the forms' own empty list, which lib/enhance.js fills with what is missing: without it no form was sent
        (20 to 24 December 2026) */
     .replace(/(<h3>Controlla questi campi<\/h3>\s*|<h3>Check these fields<\/h3>\s*)?<(ul|ol)\b[^>]*>\s*<\/\2>\s*/g, (all, form) => (form ? all : ''));
   if (/data-error-summary/.test(out) && !/data-error-summary[^>]*>\s*<h3>[^<]*<\/h3>\s*<ul><\/ul>/.test(out)) throw new Error('a form lost its list of errors');
+  if (/<form[^>]*data-request/.test(out) && !/data-form-fail/.test(out)) throw new Error('a form lost its box for a request that did not go through');
   if (/class="todo"/.test(out)) throw new Error('a draft marker survived: ' + out.match(/.{60}class="todo".{60}/)[0]);
   return out;
 }
