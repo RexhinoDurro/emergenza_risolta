@@ -70,7 +70,7 @@ const card = (f, M) => `<li><a class="ad" href="/assets/video/ad-${f.slug}-it.mp
           <span class="ad-trade">${f.trade}</span>
         </a></li>`;
 
-const row = (films, M) => `<ul class="ad-row" tabindex="0" aria-label="Video">
+const row = (films, M) => `<ul class="ad-row${films.length > 1 ? ' ad-round' : ''}" tabindex="0" aria-label="Video">
         ${films.map(f => card(f, M)).join('\n        ')}
       </ul>`;
 
