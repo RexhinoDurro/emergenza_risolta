@@ -964,7 +964,7 @@ if (english.missing.length) console.warn(`content/en: ${english.missing.length} 
 /* ---------- the Google Ads landing pages (2026-12-19), /lp/<service>: content/landing.js ----------
    After the English pages: they have no English twin. Hidden from Google and from the menu. */
 pages.push(...require('./landing.js')({ faq, M, P, T, TRADES, SUBS, AUTO: AUTO_PAGE, feeTable, warning, privacyCheck, fText, waUrl })
-  .map(p => ({ ...p, html: ADS.place(relink(p.html), p.slug, M, p.wa), ...(p.variants ? { variants: Object.fromEntries(Object.entries(p.variants).map(([k, v]) => [k, { ...v, html: ADS.place(relink(v.html), `${p.slug}?${k}`, M, v.wa) }])) } : {}) })));
+  .map(p => ({ ...p, html: ADS.place(relink(p.html), p.slug, M), ...(p.variants ? { variants: Object.fromEntries(Object.entries(p.variants).map(([k, v]) => [k, { ...v, html: ADS.place(relink(v.html), `${p.slug}?${k}`, M) }])) } : {}) })));
 
 /* ---------- draft markers (2026-12-20) ----------
    T() wraps what the client has not confirmed. Those words never reach the public site: unless SHOW_DRAFTS=on

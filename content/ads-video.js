@@ -1,30 +1,30 @@
 /* The video ads (vertical films with sound): one list, read by the home page, the service pages and the ad pages.
-   Nothing of a film loads before a tap: a card is a cover picture and a link; lib/enhance.js, adVideos(), opens the
-   one player of the page. Files: public/assets/video/ad-<slug>-it.mp4, public/assets/video/phone/ad-<slug>-it.mp4,
+   Nothing of a film loads before a tap: a card is a cover picture and a link; lib/enhance.js, adVideos(), plays the
+   film in the card itself, one at a time. Files: public/assets/video/ad-<slug>-it.mp4, public/assets/video/phone/ad-<slug>-it.mp4,
    public/assets/photos/ad-<slug>-poster.webp. To take a film off the site, delete its line here. */
 const fs = require('fs');
 const path = require('path');
 
-/* slug, title, service shown under it, seconds, address of its service page ('' = none) */
+/* slug, title, service shown under it, seconds */
 const GROUP = 'servizi/sanificazione-disinfestazione';
 const FILMS = [
-  ['rubinetto', 'Il rubinetto è a secco', 'Idraulico', 57, 'servizi/idraulico'],
-  ['elettricista', 'Salta il salvavita', 'Elettricista', 55, 'servizi/elettricista'],
-  ['porta', 'Chiuso fuori casa', 'Fabbro', 45, 'servizi/fabbro-serramenti'],
-  ['caldaia', 'Niente acqua calda', 'Caldaie', 50, ''],
-  ['spurghi-wc', 'Il WC è otturato', 'Spurghi', 54, 'servizi/spurghi'],
-  ['climatizzazione', 'Il condizionatore non raffredda', 'Climatizzazione', 62, 'servizi/climatizzazione'],
-  ['batteria-auto', 'L’auto non parte', 'Batteria auto', 59, 'servizi/batteria-auto'],
-  ['apertura-auto', 'Le chiavi sono rimaste in macchina', 'Apertura auto', 47, 'servizi/apertura-auto'],
-  ['serranda-negozio', 'La serranda non si alza', 'Serrande negozi', 42, 'servizi/fabbro-serramenti'],
-  ['fognature', 'L’acqua sale in cantina', 'Spurghi e fognature', 59, 'servizi/spurghi'],
-  ['vespe', 'Un nido di vespe sul balcone', 'Disinfestazione', 49, `${GROUP}/vespe-calabroni`],
-  ['ozono-cimici', 'Cimici nel letto', 'Cimici dei letti', 50, `${GROUP}/cimici-dei-letti`],
-  ['ozono-muffa', 'Muffa in camera', 'Sanificazione a ozono', 47, `${GROUP}#ozono`],
-  ['ozono-appartamento', 'Odore di fumo in casa', 'Sanificazione a ozono', 88, `${GROUP}#ozono`],
-  ['ozono-dentista', 'Ozono nello studio dentistico', 'Sanificazione a ozono', 47, `${GROUP}#ozono`],
-  ['ozono-dopo-infestanti', 'Ozono dopo la disinfestazione', 'Sanificazione a ozono', 49, `${GROUP}#ozono`]
-].map(([slug, title, trade, seconds, to]) => ({ slug, title, trade, seconds, to }));
+  ['rubinetto', 'Il rubinetto è a secco', 'Idraulico', 57],
+  ['elettricista', 'Salta il salvavita', 'Elettricista', 55],
+  ['porta', 'Chiuso fuori casa', 'Fabbro', 45],
+  ['caldaia', 'Niente acqua calda', 'Caldaie', 50],
+  ['spurghi-wc', 'Il WC è otturato', 'Spurghi', 54],
+  ['climatizzazione', 'Il condizionatore non raffredda', 'Climatizzazione', 62],
+  ['batteria-auto', 'L’auto non parte', 'Batteria auto', 59],
+  ['apertura-auto', 'Le chiavi sono rimaste in macchina', 'Apertura auto', 47],
+  ['serranda-negozio', 'La serranda non si alza', 'Serrande negozi', 42],
+  ['fognature', 'L’acqua sale in cantina', 'Spurghi e fognature', 59],
+  ['vespe', 'Un nido di vespe sul balcone', 'Disinfestazione', 49],
+  ['ozono-cimici', 'Cimici nel letto', 'Cimici dei letti', 50],
+  ['ozono-muffa', 'Muffa in camera', 'Sanificazione a ozono', 47],
+  ['ozono-appartamento', 'Odore di fumo in casa', 'Sanificazione a ozono', 88],
+  ['ozono-dentista', 'Ozono nello studio dentistico', 'Sanificazione a ozono', 47],
+  ['ozono-dopo-infestanti', 'Ozono dopo la disinfestazione', 'Sanificazione a ozono', 49]
+].map(([slug, title, trade, seconds]) => ({ slug, title, trade, seconds }));
 
 /* page address: [the section the films come after, the films in order] */
 const PAGES = {
@@ -64,25 +64,11 @@ const icon = n => `<i class="ph-duotone ph-${n} ph" aria-hidden="true"></i>`;
 const clock = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 const TEL = `<a class="btn btn-call" href="tel:+390280889678">${icon('phone')}<span class="verb">Chiama</span> <span class="num">02 8088 9678</span></a>`;
 
-const card = (f, M) => `<li><a class="ad" href="/assets/video/ad-${f.slug}-it.mp4" data-ad data-phone="/assets/video/phone/ad-${f.slug}-it.mp4"${f.to ? ` data-to="to-${f.slug}"` : ''}>
-          <span class="ad-pic"><img src="/assets/photos/ad-${f.slug}-poster.webp"${M.srcset(`ad-${f.slug}-poster`, 600, false).replace(/ sizes="[^"]*"/, "")} sizes="(min-width: 400px) 260px, 68vw" alt="" width="600" height="1067" loading="lazy" decoding="async"><span class="ad-play" aria-hidden="true">${icon('play')}${clock(f.seconds)}</span></span>
+const card = (f, M) => `<li><a class="ad" href="/assets/video/ad-${f.slug}-it.mp4" data-ad data-phone="/assets/video/phone/ad-${f.slug}-it.mp4">
+          <span class="ad-pic"><img src="/assets/photos/ad-${f.slug}-poster.webp"${M.srcset(`ad-${f.slug}-poster`, 600, false).replace(/ sizes="[^"]*"/, "")} sizes="(min-width: 400px) 260px, 68vw" alt="" width="600" height="1067" loading="lazy" decoding="async"><span class="ad-play" aria-hidden="true">${icon('play')}</span><span class="ad-time" aria-hidden="true">${clock(f.seconds)}</span></span>
           <span class="ad-title"><span class="vh">Guarda il video:</span> <span data-ad-title>${f.title}</span></span>
-          <span class="ad-trade" data-ad-trade>${f.trade}</span>
-        </a>${f.to ? `<a id="to-${f.slug}" href="/${f.to}" hidden>Vedi il servizio</a>` : ''}</li>`;
-
-/* the one player of the page; on an ad page it offers the call and WhatsApp, and no way out to another page */
-const player = wa => `<dialog class="ad-box dark on-black" aria-labelledby="ad-h">
-      <button class="ad-close" type="button" aria-label="Chiudi il video">${icon('x')}</button>
-      <div class="ad-stage"><video controls playsinline preload="none" width="720" height="1280"></video></div>
-      <div class="ad-side">
-        <p class="ad-kind">Video</p>
-        <h2 id="ad-h">Video</h2>
-        <div class="actions">
-          ${TEL}
-          ${wa ? `<a class="btn btn-wa" href="${wa}">${icon('whatsapp-logo')}WhatsApp</a>` : '<a class="btn btn-line ad-link" href="/servizi" hidden>Vedi il servizio</a>'}
-        </div>
-      </div>
-    </dialog>`;
+          <span class="ad-trade">${f.trade}</span>
+        </a></li>`;
 
 const row = (films, M) => `<ul class="ad-row" tabindex="0" aria-label="Video">
         ${films.map(f => card(f, M)).join('\n        ')}
@@ -104,12 +90,11 @@ function home(M) {
       </div>
       ${row(LIVE, M)}
     </div>
-    ${player('')}
   </section>`;
 }
 
-/* puts the films of a page after the section PAGES names; `key` is the page's address, `wa` only for an ad page */
-function place(html, key, M, wa = '') {
+/* puts the films of a page after the section PAGES names; `key` is the page's address */
+function place(html, key, M) {
   if (!html || !PAGES[key]) return html;
   const [after, slugs] = PAGES[key];
   const films = slugs.map(s => LIVE.find(f => f.slug === s)).filter(Boolean);
@@ -127,9 +112,8 @@ function place(html, key, M, wa = '') {
         <p class="lead">Dalla chiamata al lavoro finito, in circa un minuto.</p>
         ${one ? `<div class="actions">${TEL}</div>` : ''}
       </div>
-      ${row(films.map(f => ({ ...f, to: '' })), M)}
+      ${row(films, M)}
     </div>
-    ${player(wa)}
   </section>`;
   return html.slice(0, end) + block + html.slice(end);
 }

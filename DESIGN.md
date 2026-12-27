@@ -240,6 +240,7 @@ Asked for by Rexhino after the SEO audit of the test site. No colour, word or la
 
 ## 27 December 2026: the video ads
 
-- **Sixteen vertical films with sound** (`content/ads-video.js`, the one list): a row to swipe on the home page (`#video`), and each film on its service page and ad page. The boiler film is only on the home page: there is no boiler page. The row never moves by itself.
+- **Sixteen vertical films with sound** (`content/ads-video.js`, the one list): a row to swipe on the home page (`#video`), and each film on its service page and ad page. The boiler film is only on the home page: there is no boiler page. The home row goes round without an end, with no bar under it, by swipe or with the two buttons; it never moves by itself.
+- **A tap plays the film in the card itself**, over its cover, with sound and the browser's controls: no window over the page. One film at a time: another film, or the card going out of view, stops it and its cover is back. The round play button is in the middle of the cover, the length in the corner.
 - **Nothing of a film loads before a tap**; phones get the files in `video/phone/`. The films are not in git: they are on the server in `~/emergenza-videos/web` and must be copied into `public/assets/video/` before a build in a fresh clone. A film whose files are missing is left out.
 - **Speed**: notes and indentation leave the pages' HTML in the build, small pictures no longer list the big copies, and the still picture of "Come funziona" and the bold italic font are no longer fetched ahead.
