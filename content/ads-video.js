@@ -78,16 +78,8 @@ function home(M) {
   if (!LIVE.length) return '';
   return `<section class="section ads" id="video" aria-labelledby="h-video-ads">
     <div class="wrap">
-      <div class="ads-head">
-        <div>
-          <h2 id="h-video-ads">Guarda come interveniamo.</h2>
-          <p class="lead">Un guasto, una chiamata, un tecnico. Scegli il tuo caso.</p>
-        </div>
-        <div class="ads-nav" hidden>
-          <button type="button" data-ads="-1" aria-label="Video precedenti">${icon('caret-left')}</button>
-          <button type="button" data-ads="1" aria-label="Altri video">${icon('caret-right')}</button>
-        </div>
-      </div>
+      <h2 id="h-video-ads">Guarda come interveniamo.</h2>
+      <p class="lead">Un guasto, una chiamata, un tecnico. Scegli il tuo caso.</p>
       ${row(LIVE, M)}
     </div>
   </section>`;
