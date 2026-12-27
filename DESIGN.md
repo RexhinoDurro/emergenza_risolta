@@ -237,3 +237,9 @@ Asked for by Rexhino after the SEO audit of the test site. No colour, word or la
 - **Titles and descriptions**: the site name only where the title fits 60 characters; the descriptions' closing line is "Uscita da € 61,00 IVA inclusa." (it was 104 characters long and pushed most of them past what Google shows).
 - **Data for Google**: one business with an `@id`, its logo and picture; every service names it as provider, with the call-out fee (€ 61–122 VAT included) where it applies and the € 85,40 jump start on Batteria auto; the ozone page has its service and breadcrumb; posts name the business, with its logo, as publisher. JSON-LD now really escapes "<".
 
+
+## 27 December 2026: the video ads
+
+- **Sixteen vertical films with sound** (`content/ads-video.js`, the one list): a row to swipe on the home page (`#video`), and each film on its service page and ad page. The boiler film is only on the home page: there is no boiler page. The row never moves by itself.
+- **Nothing of a film loads before a tap**; phones get the files in `video/phone/`. The films are not in git: they are on the server in `~/emergenza-videos/web` and must be copied into `public/assets/video/` before a build in a fresh clone. A film whose files are missing is left out.
+- **Speed**: notes and indentation leave the pages' HTML in the build, small pictures no longer list the big copies, and the still picture of "Come funziona" and the bold italic font are no longer fetched ahead.

@@ -179,7 +179,12 @@ const srcset = (n, w, eager, slotName) => {
   const fs = require('fs');
   const sizes = SIZES.filter(size => fs.existsSync(require('path').join(PHOTOS, `w${size}`, n + '.webp')));
   if (!sizes.length) return '';
-  const list = [...sizes.map(size => `/assets/photos/w${size}/${n}.webp ${size}w`), `/assets/photos/${n}.webp ${w}w`].join(', ');
+  /* a picture in a small slot never needs the big copies: 88 px three times over is 264, half a phone 645 (speed, 2026-12-27) */
+  const most = { thumb: 320, card: 800, tile: 800 }[slotName];
+  if (most && sizes.includes(most)) return ` srcset="${sizes.filter(size => size <= most).map(size => `/assets/photos/w${size}/${n}.webp ${size}w`).join(', ')}" sizes="${SLOTS[slotName]}"`;
+  /* a 1200 px original is hardly sharper than its 1024 px copy and weighs twice as much: phones get the copy */
+  const full = sizes.includes(1024) && w <= 1280 ? [] : [`/assets/photos/${n}.webp ${w}w`];
+  const list = [...sizes.map(size => `/assets/photos/w${size}/${n}.webp ${size}w`), ...full].join(', ');
   const slot = SLOTS[slotName] || (eager ? '(min-width: 900px) 50vw, 100vw' : '(min-width: 1000px) 33vw, (min-width: 600px) 50vw, 100vw');
   return ` srcset="${list}" sizes="${slot}"`;
 };

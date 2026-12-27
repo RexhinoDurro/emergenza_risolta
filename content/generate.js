@@ -82,6 +82,7 @@ const HOME_CARDS = [
   { href: 'servizi/carpenteria-metallica/', n: 'svc-carpenteria-metallica-v4-ai', title: 'Carpenteria metallica', sub: 'Cancelli, inferriate, ringhiere, saldature', icon: 'hammer' },
 ];
 
+const ADS = require('./ads-video.js'); /* the video ads: home carousel, service pages, ad pages */
 const pages = [];
 let notFound = null;
 pages.push({
@@ -92,7 +93,7 @@ pages.push({
   /* {HERO_FILM}: the brand film in the first screen of content/home.html */
   html: relink(fs.readFileSync(path.join(__dirname, 'home.html'), 'utf8').replace(
     '{HERO_FILM}', M.heroFilm('home', 'emergenza-risolta-16x9-it', 'video-poster', 'Un mazzo di chiavi nella serratura di una porta nera')
-  ).replace('{SERVICE_CARDS}', HOME_CARDS.map(c => '        ' + M.card({ ...c, alt: M.ALT[c.n] })).join('\n'))
+  ).replace('{AD_FILMS}', () => ADS.home(M)).replace('{SERVICE_CARDS}', HOME_CARDS.map(c => '        ' + M.card({ ...c, alt: M.ALT[c.n] })).join('\n'))
     /* the photos written by hand in home.html get their smaller copies too (scripts/photo-sizes.js) */
     .replace(/<img src="assets\/photos\/([\w-]+)\.webp"([^>]*?) width="(\d+)"/g, (all, n, rest, w) => /srcset=/.test(rest) ? all : `<img src="assets/photos/${n}.webp"${M.srcset(n, Number(w), false)}${rest} width="${w}"`))
 });
@@ -953,6 +954,7 @@ ${B.flow.map(([a, b], i) => `        <li><span class="flow-pic">${P.picto(P.FLOW
 
 /* ---------- the English pages (2026-12-09), at the original site's /en/ addresses: content/en/build.js ----------
    Each Italian page with an English twin says where it is (alt), and the other way round. */
+for (const page of pages) page.html = ADS.place(page.html, page.slug, M); /* before the English pages are made from these */
 const EnglishPages = require('./en/build.js');
 const english = EnglishPages.englishPages(pages, ORIGIN);
 for (const page of pages) { const twin = EnglishPages.enTwin(page.slug); if (twin) page.alt = twin; }
@@ -962,7 +964,7 @@ if (english.missing.length) console.warn(`content/en: ${english.missing.length} 
 /* ---------- the Google Ads landing pages (2026-12-19), /lp/<service>: content/landing.js ----------
    After the English pages: they have no English twin. Hidden from Google and from the menu. */
 pages.push(...require('./landing.js')({ faq, M, P, T, TRADES, SUBS, AUTO: AUTO_PAGE, feeTable, warning, privacyCheck, fText, waUrl })
-  .map(p => ({ ...p, html: relink(p.html), ...(p.variants ? { variants: Object.fromEntries(Object.entries(p.variants).map(([k, v]) => [k, { ...v, html: relink(v.html) }])) } : {}) })));
+  .map(p => ({ ...p, html: ADS.place(relink(p.html), p.slug, M, p.wa), ...(p.variants ? { variants: Object.fromEntries(Object.entries(p.variants).map(([k, v]) => [k, { ...v, html: ADS.place(relink(v.html), `${p.slug}?${k}`, M, v.wa) }])) } : {}) })));
 
 /* ---------- draft markers (2026-12-20) ----------
    T() wraps what the client has not confirmed. Those words never reach the public site: unless SHOW_DRAFTS=on
@@ -983,8 +985,11 @@ function publish(html) {
   if (/class="todo"/.test(out)) throw new Error('a draft marker survived: ' + out.match(/.{60}class="todo".{60}/)[0]);
   return out;
 }
-const published = p => ({ ...p, html: publish(p.html),
-  ...(p.variants ? { variants: Object.fromEntries(Object.entries(p.variants).map(([k, v]) => [k, { ...v, html: publish(v.html) }])) } : {}) });
+/* Notes and indentation are for us, not for the visitor: out of the pages' HTML (speed, 2026-12-27: makes up for the
+   video cards on the home page). The blog marks stay: components/SiteShell.jsx reads them. */
+const lean = html => html && html.replace(/<!--(?!BLOG_STRIP)[\s\S]*?-->/g, '').replace(/>\s*\n\s*</g, '>\n<');
+const published = p => ({ ...p, html: lean(publish(p.html)),
+  ...(p.variants ? { variants: Object.fromEntries(Object.entries(p.variants).map(([k, v]) => [k, { ...v, html: lean(publish(v.html)) }])) } : {}) });
 pages.splice(0, pages.length, ...pages.map(published));
 if (notFound) notFound = published(notFound);
 

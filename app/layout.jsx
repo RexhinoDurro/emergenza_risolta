@@ -6,7 +6,10 @@ import { headers } from 'next/headers';
 import { ORIGIN } from '@/lib/site';
 
 /* Both families are downloaded at build time and served from this site: no request goes to Google. */
-const display = Barlow_Semi_Condensed({ subsets: ['latin'], weight: ['700', '800'], style: ['normal', 'italic'], variable: '--font-display', display: 'swap' });
+const display = Barlow_Semi_Condensed({ subsets: ['latin'], weight: ['700', '800'], style: ['normal'], variable: '--font-display', display: 'swap' });
+/* the same family in italic: 800 is the phone number in the header; 700 is on no first screen, so it is not fetched ahead (speed, 2026-12-27) */
+const displayItalic = Barlow_Semi_Condensed({ subsets: ['latin'], weight: ['800'], style: ['italic'], variable: '--font-display-italic', display: 'swap' });
+const displayItalicBold = Barlow_Semi_Condensed({ subsets: ['latin'], weight: ['700'], style: ['italic'], variable: '--font-display-italic-bold', display: 'swap', preload: false });
 const text = Atkinson_Hyperlegible_Next({ subsets: ['latin'], weight: ['400', '700'], variable: '--font-text', display: 'swap', adjustFontFallback: false });
 
 export const metadata = {

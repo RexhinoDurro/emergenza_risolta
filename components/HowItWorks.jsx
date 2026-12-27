@@ -49,7 +49,7 @@ export default function HowItWorks({ wa = WA_DEFAULT, lang = 'it' }) {
         </div>
         <figure className="film how-film">
           <div className="film-frame">
-            <video controls muted playsInline preload="none" poster={asset('/assets/photos/come-funziona-2d-poster.webp')} width="1920" height="1080" aria-label={en ? 'Film: how Emergenza Risolta works' : 'Filmato: come funziona Emergenza Risolta'}>
+            <video controls muted playsInline preload="none" data-poster={asset('/assets/photos/come-funziona-2d-poster.webp')} width="1920" height="1080" aria-label={en ? 'Film: how Emergenza Risolta works' : 'Filmato: come funziona Emergenza Risolta'}>
               <source src={asset('/assets/video/come-funziona-2d-it.mp4')} type="video/mp4" />
             </video>
           </div>

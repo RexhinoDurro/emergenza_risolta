@@ -22,3 +22,7 @@ Thumbs.db
 /public/vendor/
 public/assets/photos/w[0-9]*/
 content/en/todo.json
+
+# the video ads (content/ads-video.js): made from the originals on the server, too heavy for git
+/public/assets/video/ad-*-it.mp4
+/public/assets/video/phone/ad-*-it.mp4
