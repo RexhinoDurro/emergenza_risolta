@@ -20,7 +20,7 @@ const PEST = require('./pest-page.js');
 const { WORK } = require('./original.js');
 const BATTERY = require('./batteria.js');
 
-module.exports = function landingPages({ faq, M, P, T, TRADES, SUBS, AUTO, feeTable, warning, privacyCheck, fText, waUrl }) {
+module.exports = function landingPages({ faq, M, P, T, TRADES, SUBS, NEW, AUTO, feeTable, warning, privacyCheck, fText, waUrl }) {
   const icon = n => `<i class="ph-duotone ph-${n} ph" aria-hidden="true"></i>`;
   const callBtn = xl => `<a class="btn btn-call${xl ? ' btn-xl' : ''}" href="tel:+390280889678">${icon('phone')}<span class="verb">Chiama</span> <span class="num">02 8088 9678</span></a>`;
   const waBtn = (href, label) => `<a class="btn btn-wa" href="${href}">${icon('whatsapp-logo')}${label}</a>`;
@@ -46,7 +46,9 @@ module.exports = function landingPages({ faq, M, P, T, TRADES, SUBS, AUTO, feeTa
     sgombero: [['house-line', 'foto'], ['package', 'foto'], ['couch', 'foto'], ['storefront', 'foto'], ['broom', 'foto']],
     disinfestazione: [['vespa', 'chiama'], ['blatta', 'foto'], ['bed', 'foto'], ['topo', 'chiama'], ['wind', 'foto']],
     'apertura-auto': [['car', 'chiama'], ['key', 'chiama'], ['suitcase', 'chiama']],
-    'batteria-auto': [['car', 'chiama'], ['headlights', 'chiama'], ['battery-warning-vertical', 'foto']]
+    'batteria-auto': [['car', 'chiama'], ['headlights', 'chiama'], ['battery-warning-vertical', 'foto']],
+    'serrande-negozi': [['storefront', 'chiama'], ['storefront', 'chiama'], ['storefront', 'chiama', 'Non passarci sotto. Dicci se è manuale o elettrica.'], ['storefront', 'foto'], ['key', 'chiama'], ['storefront', 'foto']],
+    'pulizia-fognature': [['waves', 'chiama'], ['drop', 'chiama'], ['toilet', 'chiama'], ['wind', 'foto'], ['toilet', 'foto'], ['sparkle', 'foto']]
   };
   const casesOf = (key, rows) => PEST.CASES[key] || (HOW[key] && rows.map(([what, tell], i) => {
     const [ic, how, otherTell, otherWhat] = HOW[key][i];
@@ -60,8 +62,8 @@ module.exports = function landingPages({ faq, M, P, T, TRADES, SUBS, AUTO, feeTa
     idraulico: [3, 1, 4, 5, 6, 0], elettricista: [0, 1, 2, 3], 'fabbro-serramenti': [0, 1, 2, 3, 7, 5], spurghi: [0, 1, 3, 2],
     climatizzazione: [0, 1, 2, 6, 3, 5]
   };
-  const workOf = key => {
-    const w = WORK[key];
+  const workOf = (key, own) => {
+    const w = own || WORK[key];
     if (PEST.WORK[key]) {
       const p = PEST.WORK[key], near = p.photo || M.pick(`svc-${key}-5-ai`, M.pick(`svc-${key}-5`, ''));
       return { h2: p.h2, steps: p.steps, photos: near ? [[near, p.caption || '']] : [] };
@@ -84,17 +86,18 @@ module.exports = function landingPages({ faq, M, P, T, TRADES, SUBS, AUTO, feeTa
 
   /* One entry per landing page: the service page's words, its photo and how it is booked. */
   const fromTrade = t => ({
-    key: t.slug, name: t.name, h1: t.h1, lead: t.lead, wa: t.wa, cases: casesOf(t.slug, t.rows), work: t.slug === 'disinfestazione' ? null : workOf(t.slug),
+    key: t.slug, name: t.name, h1: t.h1, lead: t.lead, wa: t.wa, cases: casesOf(t.slug, t.rows), work: t.slug === 'disinfestazione' ? null : workOf(t.slug, t.work),
     questions: questionsOf(t.faq), priceNote: priceAnswer(t.faq), pest: !!t.parent || t.slug === 'disinfestazione', steps: t.steps, pictos: t.pictos || P.STEP_PICTOS[t.slug],
     nowTitle: t.nowTitle, warning: t.warning, priceH2: t.priceH2, planned: !!t.planned,
     kind: t.planned ? 'planned' : t.bookable ? 'booked' : 'urgent',
     photo: M.HERO[t.slug], icon: M.TRADE_ICON[t.slug] || 'wrench',
     /* the dashboard's trade: the trades are its own, the pest pages are "Disinfestazione" */
-    trade: t.parent || t.slug,
+    trade: t.desk || t.parent || t.slug,
     waLabel: t.waLabel || 'Manda una foto su WhatsApp'
   });
   const LANDINGS = [
     ...TRADES.filter(t => t.slug !== 'disinfestazione').map(fromTrade),
+    ...NEW.map(fromTrade),
     {
       key: 'apertura-auto', name: AUTO.name, h1: 'Apertura auto a Milano, giorno e notte.',
       lead: 'Chiavi chiuse in macchina, perse o nel bagagliaio? Ti raggiungiamo dove si trova l’auto e la apriamo senza forzarla. Il prezzo del lavoro lo senti sul posto, prima di iniziare.',
@@ -108,7 +111,7 @@ module.exports = function landingPages({ faq, M, P, T, TRADES, SUBS, AUTO, feeTa
        word for word, so it takes the place of the fee of this hour and of the fee table. */
     {
       key: BATTERY.slug, name: BATTERY.name, h1: BATTERY.h1, lead: BATTERY.lead, wa: BATTERY.wa, waLabel: BATTERY.waLabel,
-      cases: casesOf(BATTERY.slug, BATTERY.rows), work: workOf(BATTERY.slug), questions: questionsOf(BATTERY.faq), kind: 'urgent', fixed: BATTERY,
+      cases: casesOf(BATTERY.slug, BATTERY.rows), work: workOf(BATTERY.slug), change: BATTERY.change, questions: questionsOf(BATTERY.faq), kind: 'urgent', fixed: BATTERY,
       points: [['phone-call', 'Risponde una persona, giorno e notte'], ['tag', 'Prezzo fisso, con l’uscita compresa'], ['receipt', 'Sempre la fattura']],
       steps: BATTERY.steps, pictos: BATTERY.pictos, nowTitle: BATTERY.nowTitle, warning: BATTERY.warning, priceH2: BATTERY.priceH2,
       photo: M.HERO[BATTERY.slug], icon: M.TRADE_ICON[BATTERY.slug], trade: ''
@@ -280,6 +283,16 @@ ${w.does.map(x => `          <li>${icon('check')}<span>${x}</span></li>`).join('
         </div>
       </div>` : `<div class="job">${words}</div>`));
     }
+
+    /* 5b. Batteria auto: the change of the battery (2026-12-29) */
+    if (l.change) sections.push(section(l.change.id, l.change.h2, `<div class="lp-work two">
+        <ol class="job-steps">
+${l.change.steps.map(([a, b]) => `          <li><strong>${a}</strong> ${b}</li>`).join('\n')}
+        </ol>
+        <div class="lp-pics">
+          ${l.change.photos.map(([n, cap]) => M.photo(n, cap, 'crop')).join('\n          ')}
+        </div>
+      </div>`));
 
     /* 6. While you wait */
     if (now && !danger) sections.push(now);

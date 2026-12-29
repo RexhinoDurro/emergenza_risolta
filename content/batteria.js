@@ -40,6 +40,17 @@ module.exports = {
     ['Batteria da cambiare? Decidi tu.', 'Prima la verifica e il prezzo. Senza il tuo sì non si cambia.'],
     ['Lavoro fatto, fattura.', 'Sempre.']
   ],
+  /* the change of the battery, a part of this page (2026-12-29): the same facts as `lead`, `know`, `flow` and `faq` */
+  change: {
+    id: 'cambio', h2: 'Batteria da cambiare? Prima la verifica, poi decidi tu.',
+    lead: 'Una batteria scarica non è sempre da buttare. Se non tiene più la carica, il tecnico te lo dice sul posto e la sostituisce solo con il tuo sì.',
+    steps: [
+      ['Verifica della batteria.', 'Il tecnico la controlla con lo strumento e ti mostra il risultato.'],
+      ['Prezzo prima del cambio.', 'La batteria nuova non è compresa nell’avviamento: il costo lo sai prima.'],
+      ['Sostituzione.', 'Togliamo la vecchia batteria, montiamo la nuova e controlliamo che l’auto riparta.']
+    ],
+    photos: [['svc-batteria-auto-cambio-1-ai', 'La batteria vecchia esce dal vano motore.'], ['svc-batteria-auto-cambio-2-ai', 'I morsetti si fissano sulla batteria nuova.']]
+  },
   faq: [
     ['Quanto costa l’avviamento?', 'L’avviamento costa <span class="fig">€ 70,00</span> + IVA, cioè <span class="fig">€ 85,40</span> IVA inclusa, con l’uscita del tecnico già compresa. Se la batteria non si trova nel vano motore, eventuali costi in più te li comunichiamo dopo aver visto l’auto.', true],
     ['E se la batteria è da cambiare?', 'Prima facciamo una verifica tecnica: una batteria scarica non è sempre da buttare. Se va sostituita te lo diciamo sul posto, con il prezzo, e decidi tu se procedere.'],

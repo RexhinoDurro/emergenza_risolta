@@ -37,6 +37,10 @@ const DIMS = {
   'team-squadra-ai': [1400, 939],
   'svc-elettricista-lavoro-1-v5-ai': [1400, 934], 'svc-elettricista-lavoro-2-ai': [1400, 934], 'svc-sgombero-lavoro-1-v4-ai': [1400, 934],
   'svc-sgombero-lavoro-2-ai': [1400, 934], 'svc-sgombero-v4-ai': [1400, 934], 'svc-spurghi-lavoro-2-ai': [1400, 934],
+  /* 29 December 2026: shop shutters, sewer cleaning, and the change of the car battery */
+  'svc-serrande-negozi-ai': [1400, 788], 'svc-serrande-negozi-lavoro-1-ai': [1400, 933], 'svc-serrande-negozi-lavoro-2-ai': [1400, 933],
+  'svc-pulizia-fognature-ai': [1400, 788], 'svc-pulizia-fognature-lavoro-1-ai': [1400, 933], 'svc-pulizia-fognature-lavoro-2-ai': [1400, 933],
+  'svc-batteria-auto-cambio-1-ai': [1400, 933], 'svc-batteria-auto-cambio-2-ai': [1400, 933],
   'video-hero-portrait-v5-ai': [1280, 1600], 'video-hero-v4-ai': [1400, 788], 'video-poster': [1280, 720]
 };
 
@@ -58,6 +62,14 @@ const ALT = {
   'svc-batteria-auto-ai': 'Un tecnico di Emergenza Risolta collega l’avviatore alla batteria di un’auto ferma in strada, accanto al proprietario',
   'svc-batteria-auto-lavoro-1-ai': 'Primo piano delle pinze rossa e nera dell’avviatore sui poli della batteria',
   'svc-batteria-auto-lavoro-2-ai': 'Un tecnico controlla la batteria con uno strumento e mostra il risultato alla proprietaria dell’auto',
+  'svc-serrande-negozi-ai': 'Un tecnico di Emergenza Risolta, di spalle, controlla la serranda di un negozio ferma a metà, in una strada di Milano',
+  'svc-serrande-negozi-lavoro-1-ai': 'Primo piano delle mani in guanti neri che stringono con la chiave la molla sul rullo di una serranda',
+  'svc-serrande-negozi-lavoro-2-ai': 'Una mano in guanto nero gira la chiave nella serratura a terra di una serranda chiusa',
+  'svc-pulizia-fognature-ai': 'Un tecnico di Emergenza Risolta, in ginocchio in un cortile milanese, cala il tubo ad alta pressione in un tombino aperto',
+  'svc-pulizia-fognature-lavoro-1-ai': 'Primo piano dei guanti verdi che guidano il tubo ad alta pressione nello scarico di un pozzetto in cantina',
+  'svc-pulizia-fognature-lavoro-2-ai': 'Un pozzetto aperto e pulito in cantina, con l’acqua che scorre libera',
+  'svc-batteria-auto-cambio-1-ai': 'Un tecnico di Emergenza Risolta, di spalle, toglie la batteria vecchia dal vano motore; quella nuova è pronta sul marciapiede',
+  'svc-batteria-auto-cambio-2-ai': 'Primo piano di una mano in guanto nero che stringe il morsetto sulla batteria nuova',
   'servizi-hero-ai': 'Gli attrezzi dei mestieri in ordine su un telo grigio: chiave per tubi, tester, cilindri delle serrature, sonda per scarichi, manometri, maschera da saldatore, chiave a bussola, nebulizzatore e coperta da trasloco',
   'ozono-macchina-ai': 'Il generatore di ozono Ozocid 400 visto di tre quarti: cassa in acciaio blu, maniglia in acciaio, pannello timer, spie e marchio CE',
   'real-idraulico-cassetta': 'Un idraulico di Emergenza Risolta, con il logo sulla felpa, lavora con il cacciavite sulla cassetta di scarico a incasso, dietro la placca del WC',
@@ -123,7 +135,8 @@ const ALT = {
 const HERO = {
   idraulico: 'real-idraulico-sifone', elettricista: 'real-elettricista-quadro', 'fabbro-serramenti': 'real-fabbro-cilindro',
   spurghi: 'real-spurghi-cucina', climatizzazione: 'svc-climatizzazione-v4-ai', 'carpenteria-metallica': 'svc-carpenteria-metallica-v4-ai',
-  disinfestazione: 'real-ozono-generatore', sgombero: 'svc-sgombero-v4-ai', 'batteria-auto': 'svc-batteria-auto-ai'
+  disinfestazione: 'real-ozono-generatore', sgombero: 'svc-sgombero-v4-ai', 'batteria-auto': 'svc-batteria-auto-ai',
+  'serrande-negozi': 'svc-serrande-negozi-ai', 'pulizia-fognature': 'svc-pulizia-fognature-ai'
 };
 /* The two photos of "Il lavoro", in the order of the captions in original.js. */
 const SHOTS = {
@@ -135,7 +148,9 @@ const SHOTS = {
   'carpenteria-metallica': ['svc-carpenteria-metallica-lavoro-1-v4-ai', 'svc-carpenteria-metallica-lavoro-2-ai'],
   disinfestazione: ['real-ozono-finestra', 'svc-disinfestazione-lavoro-2-ai'],
   sgombero: ['svc-sgombero-lavoro-1-v4-ai', 'svc-sgombero-lavoro-2-ai'],
-  'batteria-auto': ['svc-batteria-auto-lavoro-1-ai', 'svc-batteria-auto-lavoro-2-ai']
+  'batteria-auto': ['svc-batteria-auto-lavoro-1-ai', 'svc-batteria-auto-lavoro-2-ai'],
+  'serrande-negozi': ['svc-serrande-negozi-lavoro-1-ai', 'svc-serrande-negozi-lavoro-2-ai'],
+  'pulizia-fognature': ['svc-pulizia-fognature-lavoro-1-ai', 'svc-pulizia-fognature-lavoro-2-ai']
 };
 
 /* The nine disinfestation services: photographs of that very job, never a frame of a 3D film (2026-12-19).
@@ -154,6 +169,8 @@ try { Object.assign(OVR, require('./media-overrides.json')); } catch (e) { if (e
 for (const k of ['dims', 'alt', 'caption', 'films', 'focus', 'wide']) OVR[k] = OVR[k] || {};
 /* The first-screen photos remade on 20 December 2026 are landscape scenes: they stay 3:2 on wide screens. */
 for (const n of ['prezzi-hero-ai', 'team-porta-notte-ai', 'team-squadra-ai']) OVR.wide[n] = OVR.wide[n] ?? true;
+/* the technician stays in view when the wide first-screen photo is cut square under "Il lavoro" (29 December 2026) */
+Object.assign(OVR.focus, { 'svc-serrande-negozi-ai': '72% 50%', 'svc-pulizia-fognature-ai': '88% 50%', ...OVR.focus });
 Object.assign(DIMS, OVR.dims);
 Object.assign(ALT, OVR.alt);
 /* A slot that has its own picture in the asset manifest shows it once the file is in the site
@@ -259,7 +276,8 @@ const SHOT_FOCUS = {
   'svc-derattizzazione-4-ai': ['45% 50%', '45% 45%'], 'svc-blatte-scarafaggi-4-ai': ['60% 50%', '60% 55%'],
   'svc-formiche-insetti-striscianti-4-ai': ['65% 40%', '60% 35%'], 'svc-insetti-volanti-4-ai': ['40% 40%', '40% 40%'],
   'svc-cimici-dei-letti-4-ai': ['35% 45%', '35% 40%'], 'svc-pulci-zecche-acari-4-ai': ['45% 50%', '40% 45%'],
-  'svc-tarli-derrate-4-ai': ['60% 50%', '60% 50%'], 'svc-muffe-ozono-4-ai': ['50% 35%', '45% 35%']
+  'svc-tarli-derrate-4-ai': ['60% 50%', '60% 50%'], 'svc-muffe-ozono-4-ai': ['50% 35%', '45% 35%'],
+  'svc-serrande-negozi-ai': ['68% 50%', '66% 50%'], 'svc-pulizia-fognature-ai': ['78% 50%', '74% 50%']
 };
 /* A service whose first-screen photo also has its film (public/assets/video/<slug>-shot-loop.mp4, Media Production,
    20 December 2026): the same scene, a few seconds of the technician at work, played forward then back so it loops
@@ -303,7 +321,8 @@ const EXTRA_TILES = [['sanificazione-ozono/', 'ozono-macchina-ai', 'Sanificazion
 const TRADE_ICON = {
   idraulico: 'drop', elettricista: 'lightning', 'fabbro-serramenti': 'key', spurghi: 'toilet',
   disinfestazione: 'bug', derattizzazione: 'topo', 'blatte-scarafaggi': 'blatta', 'formiche-insetti-striscianti': 'formica', 'insetti-volanti': 'zanzara',
-  'vespe-calabroni': 'vespa', 'cimici-dei-letti': 'bed', 'pulci-zecche-acari': 'paw-print', 'tarli-derrate': 'grains', 'muffe-ozono': 'wall', climatizzazione: 'snowflake', 'carpenteria-metallica': 'hammer', sgombero: 'package', 'batteria-auto': 'car-battery'
+  'vespe-calabroni': 'vespa', 'cimici-dei-letti': 'bed', 'pulci-zecche-acari': 'paw-print', 'tarli-derrate': 'grains', 'muffe-ozono': 'wall', climatizzazione: 'snowflake', 'carpenteria-metallica': 'hammer', sgombero: 'package', 'batteria-auto': 'car-battery',
+  'serrande-negozi': 'storefront', 'pulizia-fognature': 'waves'
 };
 /* The animals Phosphor does not have (its "mouse" is a computer's), drawn in its Duotone style: a 256 grid, 16 px
    round strokes, the body filled at a quarter of the same colour (2026-12-19). */

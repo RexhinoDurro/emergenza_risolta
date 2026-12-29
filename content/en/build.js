@@ -26,6 +26,8 @@ const EN = {
   'servizi/sgombero': 'en/services/property-clearance',
   'servizi/apertura-auto': 'en/services/car-unlocking',
   'servizi/batteria-auto': 'en/services/car-battery',
+  'servizi/serrande-negozi': 'en/services/shop-shutters',
+  'servizi/pulizia-fognature': 'en/services/sewer-cleaning',
   'pronto-intervento': 'en/emergency',
   'videoassistenza': 'en/video-assistance',
   'videoassistenza/termini': 'en/video-assistance/terms',

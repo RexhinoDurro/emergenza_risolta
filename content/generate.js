@@ -12,6 +12,8 @@ const path = require('path');
 const TRADES = require('./trades.js');
 /* The nine disinfestation services (2026-12-17), pages under servizi/sanificazione-disinfestazione/ (GROUP) */
 const SUBS = require('./disinfestazione.js');
+/* Shop shutters and sewer cleaning (2026-12-29): pages of their own, not among the eight trades */
+const NEW = require('./new-services.js');
 const M = require('./media.js');
 const P = require('./pictos.js');
 const T = TRADES.T;
@@ -253,7 +255,7 @@ const ozonePart = () => [
 const PEST = require('./pest-page.js')({ M, P, hero, section, band, warning, faq, feeTable, callBtn, waBtn, reqBtn, feeNow, icon, waUrl, tradePath, bySlug, groupRows: GROUP_ROWS, ozonePart });
 
 /* ---------- trade pages (Landing) ---------- */
-for (const t of TRADES.concat(SUBS.filter(s => !s.merged))) {
+for (const t of TRADES.concat(SUBS.filter(s => !s.merged), NEW)) {
   const tp = tradePath(t);
   const parent = t.parent ? bySlug[t.parent] : null;
   const isPest = t.slug === 'disinfestazione' || !!t.parent;
@@ -296,7 +298,7 @@ for (const t of TRADES.concat(SUBS.filter(s => !s.merged))) {
   ${crumbs([['Home', ''], ['Servizi', 'servizi/'], [t.name]])}
 
   <!-- 1. Hero -->
-  ${hero({ h1: t.h1, lead: t.lead, actions: `${callBtn(true)}\n        ${waBtn()}`, fee: feeNow('Vale per Milano e tutta la provincia.'), media: M.heroFilm(t.slug) })}
+  ${hero({ h1: t.h1, lead: t.lead, actions: `${callBtn(true)}\n        ${waBtn()}`, fee: feeNow('Vale per Milano e tutta la provincia.'), ...(NEW.includes(t) ? { media: M.heroShot(t.slug), shot: true } : { media: M.heroFilm(t.slug) }) })}
 
   <!-- 2. Safety steps (S4 + S1) -->
   ${section('now', t.nowTitle, `<ol class="step-cards">
@@ -345,7 +347,7 @@ ${steps.map(([a, b], i) => `        <li><span class="flow-pic">${P.picto((t.plan
   ${X.coverage()}
 
   <!-- 6c. Guides and articles about this trade, when there are any (components/BlogStrip.jsx) -->
-  <!--BLOG_STRIP:${t.slug}-->
+  <!--BLOG_STRIP:${t.desk || t.slug}-->
 
   <!-- 7. Questions (S3) -->
   ${section('faq', t.faqTitle, faq(O.tradeFaq(t)))}
@@ -945,6 +947,14 @@ ${B.flow.map(([a, b], i) => `        <li><span class="flow-pic">${P.picto(P.FLOW
 
   ${O.tradeWork({ slug: B.slug })}
 
+  ${section(B.change.id, B.change.h2, `<p class="lead" style="margin-top: var(--s3)">${B.change.lead}</p>
+      <div class="job"><ol class="job-steps n3">
+${B.change.steps.map(([a, b]) => `        <li><strong>${a}</strong> ${b}</li>`).join('\n')}
+      </ol></div>
+      <div class="pair pair-phone">
+        ${B.change.photos.map(([n, cap]) => M.photo(n, cap, 'crop')).join('\n        ')}
+      </div>`)}
+
   ${X.coverage('Il prezzo dell’avviamento vale a Milano e in tutta la provincia.')}
 
   ${section('faq', 'Domande sulla batteria dell’auto', faq(B.faq))}
@@ -963,7 +973,7 @@ if (english.missing.length) console.warn(`content/en: ${english.missing.length} 
 
 /* ---------- the Google Ads landing pages (2026-12-19), /lp/<service>: content/landing.js ----------
    After the English pages: they have no English twin. Hidden from Google and from the menu. */
-pages.push(...require('./landing.js')({ faq, M, P, T, TRADES, SUBS, AUTO: AUTO_PAGE, feeTable, warning, privacyCheck, fText, waUrl })
+pages.push(...require('./landing.js')({ faq, M, P, T, TRADES, SUBS, NEW, AUTO: AUTO_PAGE, feeTable, warning, privacyCheck, fText, waUrl })
   .map(p => ({ ...p, html: ADS.place(relink(p.html), p.slug, M), ...(p.variants ? { variants: Object.fromEntries(Object.entries(p.variants).map(([k, v]) => [k, { ...v, html: ADS.place(relink(v.html), `${p.slug}?${k}`, M) }])) } : {}) })));
 
 /* ---------- draft markers (2026-12-20) ----------
