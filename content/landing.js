@@ -107,12 +107,12 @@ module.exports = function landingPages({ faq, M, P, T, TRADES, SUBS, NEW, AUTO, 
       warning: 'Bambino o animale chiuso in auto, soprattutto al caldo? Chiama subito il <a href="tel:112">112</a>.',
       photo: 'svc-apertura-auto-v1-ai', icon: 'car', trade: '', waLabel: 'Manda la posizione su WhatsApp'
     },
-    /* Batteria auto: the one service with a fixed price, the call-out included (`fixed`). The ad promises that price
+    /* Batteria auto: the one service with a fixed price (`fixed`). The ad promises that price
        word for word, so it takes the place of the fee of this hour and of the fee table. */
     {
       key: BATTERY.slug, name: BATTERY.name, h1: BATTERY.h1, lead: BATTERY.lead, wa: BATTERY.wa, waLabel: BATTERY.waLabel,
       cases: casesOf(BATTERY.slug, BATTERY.rows), work: workOf(BATTERY.slug), change: BATTERY.change, questions: questionsOf(BATTERY.faq), kind: 'urgent', fixed: BATTERY,
-      points: [['phone-call', 'Risponde una persona, giorno e notte'], ['tag', 'Prezzo fisso secondo l’orario, uscita compresa'], ['receipt', 'Sempre la fattura']],
+      points: [['phone-call', 'Risponde una persona, giorno e notte'], ['tag', 'Prezzo fisso, secondo l’orario'], ['receipt', 'Sempre la fattura']],
       steps: BATTERY.steps, pictos: BATTERY.pictos, nowTitle: BATTERY.nowTitle, warning: BATTERY.warning, priceH2: BATTERY.priceH2,
       photo: M.HERO[BATTERY.slug], icon: M.TRADE_ICON[BATTERY.slug], trade: ''
     }

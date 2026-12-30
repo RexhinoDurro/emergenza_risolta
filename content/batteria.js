@@ -1,8 +1,8 @@
 /* Batteria auto (2026-12-19, launch preparation): the original site's page, at its own address, and its ad page.
    The facts were the original site's (read 19 December 2026). On 30 December 2026 the client sent new ones: the
    jump-start now costs by the hour (70, 100 or 120 € + VAT), batteries are supplied for every make, Start&Stop included,
-   with a dedicated quote, and there are agreements for businesses. The jump-start is the only service whose price
-   includes the call-out. PRICE, its starting price, is written once, here, and shown on /servizi/batteria-auto
+   with a dedicated quote, and there are agreements for businesses. Whether these prices include the call-out is not
+   confirmed: the pages do not say, until the client answers. PRICE, its starting price, is written once, here, and shown on /servizi/batteria-auto
    (content/generate.js) and /lp/batteria-auto (content/landing.js); the page's own headline and first lines are `page`.
    Like Apertura auto, it is not one of the eight trades. */
 const PRICE = 'Avviamento: da 70 € + IVA (85,40 € IVA inclusa)';
@@ -18,8 +18,8 @@ module.exports = {
     lead: 'Nuovo servizio a Milano e provincia. Ti raggiungiamo a casa, al lavoro, nel parcheggio o nel garage in cui si trova l’auto. La rimettiamo in moto e, se serve, forniamo e sostituiamo la batteria sul posto.'
   },
   title: 'Batteria auto scarica a Milano, avviamento 24 ore su 24',
-  desc: 'L’auto non parte? Avviamento da € 85,40 IVA inclusa (€ 70 + IVA), uscita compresa, 24 ore su 24 a Milano e provincia. Batterie nuove fornite e montate sul posto.',
-  included: 'Uscita del tecnico compresa. Il prezzo cambia con l’orario.',
+  desc: 'L’auto non parte? Avviamento da € 85,40 IVA inclusa (€ 70 + IVA), 24 ore su 24 a Milano e provincia. Batterie nuove fornite e montate sul posto.',
+  included: 'Il prezzo cambia con l’orario.',
   nowTitle: 'Mentre aspetti, spegni tutto.',
   steps: [
     'Spegni luci, radio e clima e non insistere con l’avviamento: ogni tentativo scarica ancora di più la batteria.',
@@ -36,14 +36,14 @@ module.exports = {
   priceH2: 'Avviamento a prezzo fisso, secondo l’orario.',
   always: 'Disponibili tutti i giorni, compresi sabato, domenica e festivi.',
   know: [
-    ['La batteria nuova non è compresa.', 'L’avviamento copre l’uscita e la ripartenza.'],
+    ['La batteria nuova non è compresa.', 'L’avviamento serve a far ripartire l’auto.'],
     ['Batteria da cambiare?', 'Dopo aver visto l’auto ti diamo un preventivo dedicato, per la batteria e la sostituzione. Decidi tu.'],
     ['Batteria fuori dal vano motore?', 'Eventuali costi in più te li comunichiamo dopo aver visto l’auto.']
   ],
   flow: [
     ['Chiami o scrivi.', 'Ci dici dove si trova l’auto e cosa succede quando giri la chiave.'],
     ['Ti diciamo chi arriva e quando.', 'Il tecnico parte con l’avviatore.'],
-    ['Rimettiamo in moto l’auto.', 'Al prezzo fisso della fascia oraria, uscita compresa.'],
+    ['Rimettiamo in moto l’auto.', 'Al prezzo fisso della fascia oraria.'],
     ['Batteria da cambiare? Decidi tu.', 'Prima la verifica e il prezzo. Senza il tuo sì non si cambia.'],
     ['Lavoro fatto, fattura.', 'Sempre.']
   ],
@@ -65,7 +65,7 @@ module.exports = {
     who: ['Alberghi e residence', 'Parcheggi e autorimesse', 'Autonoleggi', 'Concessionarie', 'Amministratori condominiali', 'Aziende con flotte di veicoli']
   },
   faq: [
-    ['Quanto costa l’avviamento?', 'Dipende dall’orario: <span class="fig">€ 70,00</span> + IVA dalle 8:00 alle 19:00, <span class="fig">€ 100,00</span> + IVA dalle 19:00 a mezzanotte, <span class="fig">€ 120,00</span> + IVA da mezzanotte alle 8:00. Vale tutti i giorni, compresi sabato, domenica e festivi, con l’uscita del tecnico già compresa. Se la batteria non si trova nel vano motore, eventuali costi in più te li comunichiamo dopo aver visto l’auto.', true],
+    ['Quanto costa l’avviamento?', 'Dipende dall’orario: <span class="fig">€ 70,00</span> + IVA dalle 8:00 alle 19:00, <span class="fig">€ 100,00</span> + IVA dalle 19:00 a mezzanotte, <span class="fig">€ 120,00</span> + IVA da mezzanotte alle 8:00. Vale tutti i giorni, compresi sabato, domenica e festivi. Se la batteria non si trova nel vano motore, eventuali costi in più te li comunichiamo dopo aver visto l’auto.', true],
     ['E se la batteria è da cambiare?', 'Prima facciamo una verifica tecnica: una batteria scarica non è sempre da buttare. Se va sostituita ti diamo sul posto un preventivo dedicato, per la batteria e la sostituzione, e decidi tu se procedere.'],
     ['Venite in autostrada o in tangenziale?', 'No. In autostrada, in tangenziale e nelle piazzole di sosta può intervenire solo il soccorso stradale: chiama l’assistenza della tua assicurazione o della casa dell’auto. Noi veniamo in città, nei parcheggi, nei garage e nei cortili, a Milano e provincia.'],
     ['La mia auto ha lo start-stop: cambia qualcosa?', 'Forniamo batterie anche per le auto con start-stop, previa verifica tecnica. Su alcune la batteria nuova deve essere dello stesso tipo e va registrata nella centralina con uno strumento di diagnosi, in officina. Dicci modello e anno al telefono: ti diciamo prima cosa possiamo fare noi.'],

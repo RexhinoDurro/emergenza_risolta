@@ -902,7 +902,7 @@ ${AUTO.rows.map(([a, b]) => `        <div class="row"><span class="what">${a}</s
     dir: `servizi/${B.slug}`, title: B.title, wa: B.wa, desc: B.desc,
     ld: [
       { '@context': 'https://schema.org', '@type': 'Service', name: 'Batteria auto scarica a Milano', serviceType: B.name, url, description: B.desc,
-        provider: PROVIDER, /* the jump start by the hour, € 85,40 to € 146,40, call-out included (content/batteria.js) */
+        provider: PROVIDER, /* the jump start by the hour, € 85,40 to € 146,40 (content/batteria.js) */
         offers: { '@type': 'Offer', priceSpecification: { '@type': 'PriceSpecification', minPrice: 85.4, maxPrice: 146.4, priceCurrency: 'EUR', valueAddedTaxIncluded: true } },
         areaServed: { '@type': 'AdministrativeArea', name: 'Città metropolitana di Milano' } },
       { '@context': 'https://schema.org', '@type': 'BreadcrumbList',
