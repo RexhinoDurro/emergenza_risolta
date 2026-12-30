@@ -112,7 +112,7 @@ module.exports = function landingPages({ faq, M, P, T, TRADES, SUBS, NEW, AUTO, 
     {
       key: BATTERY.slug, name: BATTERY.name, h1: BATTERY.h1, lead: BATTERY.lead, wa: BATTERY.wa, waLabel: BATTERY.waLabel,
       cases: casesOf(BATTERY.slug, BATTERY.rows), work: workOf(BATTERY.slug), change: BATTERY.change, questions: questionsOf(BATTERY.faq), kind: 'urgent', fixed: BATTERY,
-      points: [['phone-call', 'Risponde una persona, giorno e notte'], ['tag', 'Prezzo fisso, con l’uscita compresa'], ['receipt', 'Sempre la fattura']],
+      points: [['phone-call', 'Risponde una persona, giorno e notte'], ['tag', 'Prezzo fisso secondo l’orario, uscita compresa'], ['receipt', 'Sempre la fattura']],
       steps: BATTERY.steps, pictos: BATTERY.pictos, nowTitle: BATTERY.nowTitle, warning: BATTERY.warning, priceH2: BATTERY.priceH2,
       photo: M.HERO[BATTERY.slug], icon: M.TRADE_ICON[BATTERY.slug], trade: ''
     }

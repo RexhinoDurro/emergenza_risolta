@@ -902,8 +902,8 @@ ${AUTO.rows.map(([a, b]) => `        <div class="row"><span class="what">${a}</s
     dir: `servizi/${B.slug}`, title: B.title, wa: B.wa, desc: B.desc,
     ld: [
       { '@context': 'https://schema.org', '@type': 'Service', name: 'Batteria auto scarica a Milano', serviceType: B.name, url, description: B.desc,
-        provider: PROVIDER, /* the fixed price of a jump start, call-out included (content/batteria.js) */
-        offers: { '@type': 'Offer', price: 85.4, priceCurrency: 'EUR', priceSpecification: { '@type': 'PriceSpecification', price: 85.4, priceCurrency: 'EUR', valueAddedTaxIncluded: true } },
+        provider: PROVIDER, /* the jump start by the hour, € 85,40 to € 146,40, call-out included (content/batteria.js) */
+        offers: { '@type': 'Offer', priceSpecification: { '@type': 'PriceSpecification', minPrice: 85.4, maxPrice: 146.4, priceCurrency: 'EUR', valueAddedTaxIncluded: true } },
         areaServed: { '@type': 'AdministrativeArea', name: 'Città metropolitana di Milano' } },
       { '@context': 'https://schema.org', '@type': 'BreadcrumbList',
         itemListElement: [['Home', ORIGIN], ['Servizi', `${ORIGIN}/servizi`], [B.name, url]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },
@@ -913,7 +913,7 @@ ${AUTO.rows.map(([a, b]) => `        <div class="row"><span class="what">${a}</s
     main: `
   ${crumbs([['Home', ''], ['Servizi', 'servizi/'], [B.name]])}
 
-  ${hero({ h1: B.h1, lead: B.lead, actions: `${callBtn(true)}\n        ${waBtn()}`, fee: `<p class="fee-now">
+  ${hero({ h1: B.page.h1, lead: B.page.lead, actions: `${callBtn(true)}\n        ${waBtn()}`, fee: `<p class="fee-now">
         <span class="amount">${B.PRICE}</span>
         <span>${B.included}</span>
       </p>`, photo: M.HERO[B.slug] })}
@@ -933,7 +933,7 @@ ${B.rows.map(([a, b]) => `        <div class="row"><span class="what">${a}</span
           ${B.table()}
         </div>
         <div class="agreement">
-          <p class="lead">Il prezzo dell’avviamento lo sai prima di chiamare. Se la batteria è da cambiare, il tecnico la controlla, ti dice quanto costa, e decidi tu.</p>
+          <p class="lead">Non restare a piedi: chiamaci subito. Il prezzo dell’avviamento lo sai già, a qualsiasi ora.</p>
           <div class="actions">${callBtn()}</div>
         </div>
       </div>
@@ -954,6 +954,12 @@ ${B.change.steps.map(([a, b]) => `        <li><strong>${a}</strong> ${b}</li>`).
       <div class="pair pair-phone">
         ${B.change.photos.map(([n, cap]) => M.photo(n, cap, 'crop')).join('\n        ')}
       </div>`)}
+
+  ${section(B.partners.id, B.partners.h2, `<p class="lead" style="margin-top: var(--s3)">${B.partners.lead}</p>
+      <ul class="plain cols">
+${B.partners.who.map(w => `        <li>${w}</li>`).join('\n')}
+      </ul>
+      <div class="actions" style="margin-top: var(--s5)">${callBtn()}</div>`)}
 
   ${X.coverage('Il prezzo dell’avviamento vale a Milano e in tutta la provincia.')}
 

@@ -244,3 +244,8 @@ Asked for by Rexhino after the SEO audit of the test site. No colour, word or la
 - **A tap plays the film in the card itself**, over its cover, with sound and the browser's controls: no window over the page. One film at a time: another film, or the card going out of view, stops it and its cover is back. The round play button is in the middle of the cover, the length in the corner.
 - **Nothing of a film loads before a tap**; phones get the files in `video/phone/`. The films are not in git: they are on the server in `~/emergenza-videos/web` and must be copied into `public/assets/video/` before a build in a fresh clone. A film whose files are missing is left out.
 - **Speed**: notes and indentation leave the pages' HTML in the build, small pictures no longer list the big copies, and the still picture of "Come funziona" and the bold italic font are no longer fetched ahead.
+
+## Battery page, new facts from the client (30 December 2026)
+
+- **Jump-start by the hour** (`content/batteria.js`): 70, 100 or 120 € + VAT, in the look of the call-out fee table, with the row of this hour marked. The starting price reads "Avviamento: da 70 € + IVA (85,40 € IVA inclusa)", on the service page and on `/lp/batteria-auto`.
+- **Service page only**: the client's headline, and the section "Collaborazioni e convenzioni" for businesses. No new styles.

@@ -85,8 +85,8 @@ async function run(base, bridge) {
     check(r.status === 200, `${p} answers ${r.status}`);
     check(/<meta name="robots"[^>]*noindex/.test(html), `${p}: must say noindex`);
   }
-  const price = 'Avviamento: 70 € + IVA (85,40 € IVA inclusa)';
-  for (const p of ['/lp/batteria-auto', '/servizi/batteria-auto']) check((await (await ask(p)).text()).includes(price), `${p}: the ad's price is missing`);
+  const price = 'Avviamento: da 70 € + IVA (85,40 € IVA inclusa)';
+  for (const p of ['/lp/batteria-auto', '/servizi/batteria-auto']) check((await (await ask(p)).text()).includes(price), `${p}: the jump-start's starting price is missing`);
   const menu = await (await ask('/')).text();
   check(!menu.includes('href="/lp/'), 'the home page or its menu links to a landing page');
 
